@@ -352,6 +352,7 @@ list.addEventListener("click", e => {
     card.dataset.mode = mode;
     card.classList.toggle("show-ref", mode === "copy");
     card.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+    card.querySelector('[data-role="ref"]').innerHTML = esc(item.target);
     drafts[item.id] = Object.assign({}, drafts[item.id], { mode: mode });
     saveDrafts();
   }
@@ -367,6 +368,7 @@ list.addEventListener("click", e => {
     res.className = "result"; res.textContent = "";
     delete drafts[item.id];
     saveDrafts();
+    updateSummary();
     card.classList.toggle("show-ref", card.dataset.mode === "copy");
     card.querySelector('[data-role="ref"]').innerHTML = esc(item.target);
   }
