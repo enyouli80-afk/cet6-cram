@@ -221,6 +221,12 @@
   .wrong-item b{color:var(--ok);margin-left:2px}
   .wrong-item .x{margin-left:auto;border:0;background:none;color:var(--muted);font-size:16px;padding:0 4px;line-height:1}
 
+  .pred{padding:18px;margin-bottom:10px}
+  .pred-title{font-size:17px;margin:8px 0 8px}
+  .pred-zh{font-size:14px;line-height:1.95;margin:0;text-align:justify}
+  .pred-en{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.8;margin:8px 0;color:var(--ink)}
+  .pred-en-box{margin-top:6px}
+
   /* ---------- tabbar ---------- */
   .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .tabbar-in{max-width:820px;margin:0 auto;display:flex}
@@ -269,6 +275,10 @@
     <button class="tab" data-tab="quiz">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
       自测
+    </button>
+    <button class="tab" data-tab="pred">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>
+      押题
     </button>
     <button class="tab" data-tab="methods">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -559,6 +569,8 @@ const DATA = {
   ]
 };
 
+const PRED = [{"teacher": "梁伟", "n": 1, "title": "平陆运河", "zh": "被誉为“世纪工程”的平陆运河(Pinglu Canal)位于广西壮族自治区，全长约 134 公里。在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。这条连接河流与海洋的运河可以将中国西南地区的货物直接运往海外市场，大幅度缩短了运输距离，显著降低了运输成本。运河的开通不仅带动沿线经济发展，还为当地居民创造了更多就业机会。作为一项重要的基础设施工程，平陆运河进一步增强了中国西南地区与世界之间的联系，为该地区对外开放注入了新活力。", "en": "The Pinglu Canal, hailed as the \"project of the century\", is located in the Guangxi Zhuang Autonomous Region, with a total length of about 134 kilometers. During the construction of the canal from 2022 to 2026, the local government attached great importance to ecological protection and took a series of measures to reduce the impact of construction on the environment and wildlife. This canal, which links rivers with the sea, can ship goods from southwestern China directly to overseas markets, considerably shortening the transport distance and significantly reducing the transport costs. The opening of the canal has not only promoted economic development along the route, but also created more job opportunities for local residents. The Pinglu Canal, a key infrastructure project, has further strengthened the connection between southwestern China and the world, injecting new vitality into the opening-up of this region."}, {"teacher": "梁伟", "n": 2, "title": "智慧养老", "zh": "近年来，随着老龄化社会的到来，养老服务受到广泛关注。为了让老年人安享晚年，越来越多的智能产品走进了他们的生活。智能手表等设备能够实时监测老人的健康状况，在发现异常时通知家人和社区。社区搭建的养老服务平台，让老人足不出户就能预约上门护理、助餐等服务。智能机器人能提醒老人按时服药，还能与他们聊天，缓解独居生活的孤独。这些科技产品不仅减轻了他们子女的照护负担，也显著提升了他们的生活质量，在养老服务中发挥着重要作用。科技与养老服务的深度融合，为这一领域的高质量发展注入了新动能。", "en": "In recent years, with the arrival of an aging society, elderly care services have received widespread attention. In order to enable senior citizens to enjoy a happy life in their later years, an increasing number of smart products have entered their life. Devices such as smart watches can monitor elderly people's health status in real time, informing their family and the community when something unusual is found. The elderly care service platforms built by communities allow elderly people to book services like home care and meal assistance without leaving their homes. Intelligent robots can remind the elderly to take medicine on time and chat with them, easing the loneliness of living alone. These technological products have not only reduced their children's care burden, but also considerably improved their quality of life, playing a significant role in elderly care services. The deep integration of technology and elderly care services has injected new impetus into the high-quality development of this sector."}, {"teacher": "梁伟", "n": 3, "title": "长征精神", "zh": "长征精神(Long March spirit)是中华民族的宝贵精神财富，深深植根于中国人民的心中，是激励人们不畏艰难、奋勇前进的强大力量。1934 年至 1936 年，红军战士跨越万水千山，在极其艰苦的条件下坚持前进，最终胜利完成长征。如今，长征沿线已建起纪念馆，也保存了众多历史遗址，成为了解革命历史的重要场所。近年来，红色旅游逐渐兴起，越来越多的游客参观革命老区，体验红色文化，感受长征精神。在新时代，我们仍要弘扬长征精神，保持坚定的信念，为实现民族复兴(rejuvenation)的中国梦不懈努力。", "en": "The Long March spirit, a precious spiritual treasure of the Chinese nation, is deeply rooted in the Chinese people's hearts, serving as a strong force that inspires people to fear no hardships and move forward bravely. From 1934 to 1936, the Red Army soldiers crossed numerous rivers and mountains, kept moving forward under extremely hard conditions, and finally successfully completed the Long March. Nowadays, memorial halls have been built and many historical sites have been preserved along the route, becoming important places for learning about revolutionary history. In recent years, red tourism has gradually gained popularity, with an increasing number of tourists visiting old revolutionary base areas to experience red culture and feel the Long March spirit. In the new era, we should still carry forward the Long March spirit, keep firm beliefs, and make relentless efforts to realize the Chinese Dream of national rejuvenation."}, {"teacher": "梁伟", "n": 4, "title": "科创焕新春", "zh": "春节是中华民族最重要的传统节日，已列入人类非物质文化遗产名录(Representative List of the Intangible Cultural Heritage of Humanity)，承载着深厚的民族文化底蕴，彰显着国人的文化自信。近些年，数字技术为这一古老节日注入全新活力。春节联欢晚会借助先进影像技术和人工智能，带给观众一场绝佳体验。网络平台还可以展示传统戏曲与手工技艺，让全国民众足不出户便能感受浓厚年味。数字科技与传统节日的融合，既能更好地保护民俗文化，也能拓宽传播渠道，这对增强文化认同具有重要意义。", "en": "The Spring Festival, the most important traditional festival of the Chinese nation, has been included in the Representative List of the Intangible Cultural Heritage of Humanity, carrying profound national cultural depth and demonstrating the Chinese people's cultural confidence. In recent years, digital technology has injected new vitality into this ancient festival. With advanced imaging technology and artificial intelligence, the Spring Festival Gala brings audiences a remarkable experience. In addition, online platforms can display traditional operas and handicraft skills, allowing people nationwide to feel the strong festive atmosphere without leaving their homes. The integration of digital technology and traditional festivals can not only better preserve folk culture but also expand communication channels, which plays a significant role in strengthening cultural identity."}, {"teacher": "梁伟", "n": 5, "title": "中医药", "zh": "中医药(Traditional Chinese Medicine)是中华传统文化的重要瑰宝，历经数千年的传承与发展，形成了一套完整的诊断与治疗方法。它以阴阳五行为根基，通过望、闻(auscultation and olfaction)、问、切(pulse-taking)的四诊手段判断病情。如今，中医药在传承经典诊疗技艺的同时不断融合现代医学技术，在疾病预防、健康养护等领域展现出独特优势。中医药的国际化传播不仅为全球卫生治理做出了贡献，也成为中国与外国之间文化交流的重要纽带。", "en": "With thousands of years of inheritance and development, Traditional Chinese Medicine, a key treasure of traditional Chinese culture, has formed a complete set of diagnostic and therapeutic methods. Based on yin-yang and the five elements, it diagnoses diseases through four diagnostic methods including inspection, auscultation and olfaction, inquiry and pulse-taking. Nowadays, while passing down classic diagnostic and therapeutic skills, Traditional Chinese Medicine continuously integrates modern medical technology, demonstrating unique advantages in fields such as disease prevention and health maintenance. The international spread of TCM has not only made significant contributions to global health governance, but also become an important bond for cultural exchange between China and foreign countries."}, {"teacher": "梁伟", "n": 6, "title": "光伏产业", "zh": "近年来，中国光伏产业(photovoltaic industry)实现了跨越式发展，产业链规模与核心技术水平均稳居全球首位。中国光伏组件占据全球七成以上的市场份额，覆盖大型地面电站、分布式发电、民用储能等多个应用领域。凭借持续的研发投入，中国光伏产品的成本已大幅下降，为全球清洁能源的普及提供了有力支撑。光伏产业的发展不仅助力中国稳步推进双碳目标，也为全球能源转型与气候治理做出重大贡献。", "en": "In recent years, China's photovoltaic industry has achieved leapfrog development, with its industrial chain scale and core technology level both ranking first in the world. Accounting for more than 70% of the global market share, China's PV modules cover a wide range of application fields including large-scale ground power stations, distributed power generation and civilian energy storage. Through the investment of continuous research and development, the cost of China's photovoltaic products has dropped significantly, which has provided strong support for the popularization of clean energy worldwide. The development of the PV industry not only helps China steadily advance the dual carbon goals, but also makes significant contributions to global energy transition and climate governance."}, {"teacher": "瑞斯拜", "n": 1, "title": "中国传统家训", "zh": "中国传统家训记录了长辈对后代的期望，内容常涉及勤奋、诚信、节俭和待人处事。它们既是家庭教育材料，也为了解过去的社会生活提供了线索。不同家训产生于不同环境，其中某些观念具有时代局限，不能不加分析地应用于今天。现代家庭在借鉴传统时，可以重视尊重他人、承担责任等原则，同时鼓励孩子独立思考和表达意见。家庭教育的效果不仅取决于说了什么，也取决于成年人如何在生活中示范。", "en": "Traditional Chinese family precepts record the expectations that elders held for later generations, and their content often concerns diligence, integrity, thrift and how to deal with others. They are both materials for family education and clues for understanding social life in the past. Different precepts emerged in different circumstances, and some of the ideas in them bear the limitations of their times, so they cannot be applied to the present without analysis. In drawing on tradition, modern families can value principles such as respecting others and taking responsibility, while encouraging children to think independently and express their views. The effectiveness of family education depends not only on what is said but also on how adults set an example in daily life."}, {"teacher": "瑞斯拜", "n": 2, "title": "人形机器人", "zh": "近年来，人形机器人已成为全球科技竞争的新焦点。与普通工业机器人不同，人形机器人拥有与人类相似的外形和运动能力，能够适应为人类设计的各种环境和工具。在中国，人形机器人正加速从实验室走向实际应用，在养老陪护、危险环境作业、教育展示等场景中展现出巨大潜力。人形机器人的核心挑战在于运动控制、感知交互与能源续航等技术的深度融合。随着人工智能和高端制造技术的不断突破，人形机器人有望成为未来智能社会的重要组成部分，深刻改变人们的生产生活方式。", "en": "In recent years, humanoid robots have become a new focus of global technological competition. Unlike ordinary industrial robots, humanoid robots have a human-like appearance and movement capability, enabling them to adapt to the various environments and tools designed for humans. In China, humanoid robots are speeding up their transition from laboratories to practical applications, showing enormous potential in scenarios such as elderly care, operations in hazardous environments and educational exhibitions. The core challenge for humanoid robots lies in the deep integration of technologies such as motion control, perception and interaction, and energy endurance. With continuous breakthroughs in artificial intelligence and high-end manufacturing, humanoid robots are expected to become an important part of the future intelligent society and to profoundly change the way people produce and live."}, {"teacher": "瑞斯拜", "n": 3, "title": "县城的作用", "zh": "县城在中国城乡发展中承担着连接周边乡村与较大城市的作用。农产品在这里集散，居民也能在县城获得教育、医疗和商业服务。与单纯扩大建筑面积相比，完善就业机会和公共设施更能增强县城的吸引力。一些地方根据当地产业特点发展加工、物流和技术培训，使乡村居民不必远离家庭也能获得工作。与此同时，县城发展需要把人口变化、财政能力和居民实际需求结合起来，形成能够长期维持的建设与管理方式。", "en": "County towns play a role in China's urban-rural development by connecting the surrounding countryside with larger cities. Agricultural products are gathered and distributed here, and residents can also obtain education, medical care and commercial services in county towns. Compared with simply expanding building areas, improving employment opportunities and public facilities is more effective in enhancing the appeal of county towns. Some places have developed processing, logistics and technical training in line with local industrial features, enabling rural residents to find work without moving far from their families. At the same time, the development of county towns requires combining population changes, fiscal capacity and the actual needs of residents, so as to form approaches to construction and management that can be sustained over the long term."}, {"teacher": "瑞斯拜", "n": 4, "title": "长征", "zh": "长征是中国共产党领导的中国工农红军在 1934 年至 1936 年间进行的一次伟大战略转移。长征途中，红军将士穿越了荒无人烟的雪山草地，跨越了十余个省，行程约两万五千里。长征的胜利，不仅保存了中国革命的有生力量，更铸就了伟大的长征精神。这种精神是中华民族百折不挠的民族精神的最高体现，也是激励中国人民不断前进的强大力量。如今，长征精神依然激励着中国人克服各种困难，为实现中华民族的伟大复兴而努力奋斗。", "en": "The Long March was a great strategic transfer carried out between 1934 and 1936 by the Chinese Workers' and Peasants' Red Army under the leadership of the Communist Party of China. On the way, the Red Army soldiers crossed uninhabited snow-capped mountains and marshlands, passed through more than ten provinces and covered a distance of about 25,000 li. The victory of the Long March not only preserved the effective forces of the Chinese revolution but also forged the great Long March spirit. This spirit is the highest embodiment of the Chinese nation's indomitable character and a powerful force that inspires the Chinese people to keep moving forward. Today, the Long March spirit still inspires the Chinese people to overcome all kinds of difficulties and strive for the great rejuvenation of the Chinese nation."}, {"teacher": "瑞斯拜", "n": 5, "title": "人工智能与实体经济", "zh": "近年来，人工智能技术的突破性进展正在深刻重塑中国的制造业与服务业。越来越多的传统企业正加速数字化转型，利用智能机器人和大数据分析来优化生产流程、提高产品质量并降低运营成本。与此同时，人工智能也在医疗诊断、智慧农业和金融服务等领域展现出巨大潜力。通过将科技创新与实体经济深度融合，中国正致力于培育新质生产力，为经济高质量发展提供强劲动力。", "en": "In recent years, breakthrough progress in artificial intelligence technology has been profoundly reshaping China's manufacturing and service industries. A growing number of traditional enterprises are accelerating their digital transformation, using intelligent robots and big data analysis to optimize production processes, improve product quality and reduce operating costs. Meanwhile, artificial intelligence has also shown enormous potential in fields such as medical diagnosis, smart agriculture and financial services. By deeply integrating technological innovation with the real economy, China is committed to cultivating new quality productive forces and providing strong momentum for high- quality economic development."}];
+
 /* ================= 状态（v2：间隔调度 + 错题本 + 计划） ================= */
 const KEY = "cet6-cram-2026-12";
 const GAP = [8 * 60 * 1000, 45 * 60 * 1000, 6 * 60 * 60 * 1000]; // 不会 / 模糊 / 会了
@@ -568,7 +580,7 @@ let storageOK = true;
 let state = loadState();
 let queue = [], qi = 0, cardOpen = false, hintOn = false;
 let quiz = null;
-const view = { tab: "home", subject: "all", forceAll: false };
+const view = { tab: "home", subject: "all", forceAll: false, predTeacher: "all" };
 
 function freshState(){
   return { ratings: {}, theme: "light", p0: false, wrong: [], reviews: 0, plan: {} };
@@ -630,12 +642,13 @@ function isDue(c, now){ const x = rec(c.id); return !!(x && x.due <= now); }
 function mask(s){
   return String(s).replace(/[A-Za-z][A-Za-z'-]*/g, w => w.length <= 3 ? w : w[0] + "_".repeat(Math.min(w.length - 1, 10)));
 }
-function speak(text){
+function speak(text, lang){
   if(!("speechSynthesis" in window)) return;
   try{
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = 0.88;
+    u.lang = lang || "en-US";
+    u.rate = (lang === "zh-CN") ? 0.95 : 0.88;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -702,6 +715,7 @@ function render(){
   if(view.tab === "home") renderHome();
   else if(view.tab === "study") renderStudy();
   else if(view.tab === "quiz") renderQuiz();
+  else if(view.tab === "pred") renderPred();
   else if(view.tab === "methods") renderMethods();
   else renderReview();
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === view.tab));
@@ -1176,6 +1190,52 @@ function renderQuizResult(){
   app.querySelector('[data-act="study"]').addEventListener("click", ()=> setTab("study"));
 }
 
+/* ================= 押题原文 ================= */
+function renderPred(){
+  const list = PRED.filter(p => view.predTeacher === "all" || p.teacher === view.predTeacher);
+  app.innerHTML = `
+    <div class="section-title">2026.12 六级翻译 · 名师预测原文</div>
+    <div class="seg" id="predSeg">
+      <button data-t="all" class="${view.predTeacher === "all" ? "on" : ""}">全部 ${PRED.length}</button>
+      <button data-t="梁伟" class="${view.predTeacher === "梁伟" ? "on" : ""}">梁伟 6</button>
+      <button data-t="瑞斯拜" class="${view.predTeacher === "瑞斯拜" ? "on" : ""}">瑞斯拜 5</button>
+    </div>
+    <p class="small muted" style="margin:12px 0 14px">原文与参考译文来自你提供的《六级翻译预测26篇》。先自己译一遍，再展开对照；每篇都能 🔊 朗读。</p>
+    ${list.map(p=>`
+      <article class="card pred">
+        <div class="sc-top">
+          <span class="pill ${p.teacher === "梁伟" ? "amber" : "blue"}">${esc(p.teacher)}</span>
+          <span class="badge">预测 ${p.n}</span>
+          <span class="badge" style="margin-left:auto">${p.zh.length} 字</span>
+        </div>
+        <h3 class="pred-title">${esc(p.title)}</h3>
+        <p class="pred-zh">${esc(p.zh)}</p>
+        <div class="reveal-row">
+          <button class="speak" data-zh="${attr(p.zh)}">🔊 朗读原文</button>
+        </div>
+        <details class="pred-en-box">
+          <summary class="small">参考译文</summary>
+          <p class="pred-en">${esc(p.en)}</p>
+          <button class="speak" data-speak="${attr(p.en)}">🔊 朗读译文</button>
+        </details>
+      </article>
+    `).join("")}
+    <p class="small muted" style="margin-top:16px">共 ${PRED.length} 篇：梁伟 6 篇、瑞斯拜 5 篇。译文为 PDF 原文，未作改写。</p>
+  `;
+  $("#predSeg").addEventListener("click", e=>{
+    const b = e.target.closest("button[data-t]");
+    if(!b) return;
+    view.predTeacher = b.dataset.t;
+    renderPred();
+  });
+  app.querySelectorAll("[data-speak]").forEach(b=>{
+    b.addEventListener("click", ()=> speak(b.dataset.speak));
+  });
+  app.querySelectorAll("[data-zh]").forEach(b=>{
+    b.addEventListener("click", ()=> speak(b.dataset.zh, "zh-CN"));
+  });
+}
+
 /* ================= 方法 ================= */
 function renderMethods(){
   const methods = [
@@ -1282,19 +1342,9 @@ function renderReview(){
       </table>
     </div>
 
-    <div class="section-title">2026.12 名师翻译预测（可核实部分）</div>
+    <div class="section-title">名师预测原文</div>
     <div class="card tpl">
-      <h3>瑞斯拜 · 5 篇</h3>
-      <p class="small" style="margin:4px 0 10px">① 春晚机器人　② 人形机器人　③ 县城的发展　④ 长征　⑤ 人工智能与实体经济</p>
-      <h3>梁伟 · 8 篇（公开可见 5 个题目）</h3>
-      <p class="small" style="margin:4px 0 6px">① 西电东送　② 科创焕新春　③ 敦煌月牙泉　④ 长江经济带　⑤ 中国天眼</p>
-      <details>
-        <summary class="small">展开公开节选（非完整原文）</summary>
-        <p class="small" style="margin:10px 0 6px"><b>瑞斯拜 · 春晚机器人</b><br>近年来，随着人工智能技术的发展，机器人在春节联欢晚会上的应用越来越广泛。它们不仅能进行歌舞表演，还能与主持人互动，甚至辅助节目制作。机器人技术的应用不仅增加了春晚的科技感，也提升了观众的观看体验，使节目更加生动有趣。</p>
-        <p class="small" style="margin:10px 0 6px"><b>梁伟 · 西电东送</b><br>西电东送工程（West-to-East Power Transmission Project）是我国重大战略性能源工程，对优化国家能源格局发挥了关键作用。我国西部地区蕴藏着丰富的风能、水能等清洁能源，但本地电力需求有限。反观经济发达的东部地区，工业密集、人口众多，面临电力供应不足。为此，中国搭建了跨区域电力输送体系，将西部富余的清洁电力源源不断输送至东部。</p>
-        <p class="small" style="margin:10px 0 6px"><b>梁伟 · 敦煌月牙泉</b><br>敦煌月牙泉（the Crescent Moon Spring）是丝绸之路上最神奇的自然景观之一，被称为“沙漠第一泉”。这处如月牙的泉水，被高高的鸣沙山（Singing Sand Mountains）包围，在金黄的沙漠中像一块绿色宝石。……月牙泉不仅是古代商队（caravans）的重要水源，如今也代表着环境保护。</p>
-      </details>
-      <p class="small muted" style="margin-top:10px">说明：完整原文属付费讲义内容，公开渠道只能拿到题目与节选；如需全文，请提供 PDF 或截图，可直接补进本站。</p>
+      <p class="small" style="margin:0">梁伟 6 篇 + 瑞斯拜 5 篇的完整原文与参考译文，已放到最右侧「押题」页。</p>
     </div>
 
     <div class="section-title">通用模板</div>
