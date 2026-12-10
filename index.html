@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>六级写译 · 48 小时背诵台</title>
+<title>六级押题 · 抄写默写台</title>
 <style>
   :root{
-    --bg:#f4f6fb; --surface:#ffffff; --surface-2:#f8fafc; --ink:#0f172a; --muted:#64748b;
+    --bg:#f4f6fb; --surface:#fff; --surface-2:#f8fafc; --ink:#0f172a; --muted:#64748b;
     --line:#e2e8f0; --brand:#2563eb; --brand-2:#1d4ed8; --brand-soft:#dbeafe;
     --ok:#059669; --ok-soft:#d1fae5; --warn:#d97706; --warn-soft:#fef3c7;
     --bad:#dc2626; --bad-soft:#fee2e2; --amber:#b45309;
-    --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 30px rgba(15,23,42,.07);
+    --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07);
     --radius:18px;
   }
   [data-theme="dark"]{
@@ -18,7 +18,7 @@
     --line:#22304a; --brand:#7aa2ff; --brand-2:#93b4ff; --brand-soft:#1e2c4d;
     --ok:#34d399; --ok-soft:#0d3327; --warn:#fbbf24; --warn-soft:#3a2a09;
     --bad:#f87171; --bad-soft:#3b1414; --amber:#fbbf24;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -34,1392 +34,381 @@
     line-height:1.6;
   }
   button{font:inherit;color:inherit;cursor:pointer}
-  .wrap{max-width:820px;margin:0 auto;padding:14px 16px 104px}
-
-  /* ---------- top bar ---------- */
-  .topbar{
-    position:sticky;top:0;z-index:30;background:var(--bg);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar-in{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
   .brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand b{font-size:15px}
   .brand span{font-size:11px;color:var(--muted)}
   .cd{margin-left:auto;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
   .cd small{font-size:10px;color:var(--muted)}
-  .cd b{font-size:18px;letter-spacing:.5px;color:var(--brand)}
-  .icon-btn{
-    width:36px;height:36px;border-radius:12px;border:1px solid var(--line);
-    background:var(--surface);display:grid;place-items:center;flex:none;
-  }
+  .cd b{font-size:18px;color:var(--brand);letter-spacing:.5px}
+  .icon-btn{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
   .icon-btn:hover{border-color:var(--brand)}
-
-  /* ---------- generic ---------- */
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .muted{color:var(--muted)}
-  .small{font-size:12px}
-  .row{display:flex;align-items:center;gap:8px}
-  .pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;line-height:1.6}
-  .pill.blue{background:var(--brand-soft);color:var(--brand-2)}
-  .pill.amber{background:var(--warn-soft);color:var(--amber)}
-  .pill.red{background:var(--bad-soft);color:var(--bad)}
-  .pill.green{background:var(--ok-soft);color:var(--ok)}
-  .stars{color:#f59e0b;font-size:12px;letter-spacing:1px}
-  h1,h2,h3,h4{margin:0}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    border-radius:14px;padding:12px 16px;border:1px solid var(--line);background:var(--surface);
-    font-size:14px;font-weight:600;transition:.15s;text-decoration:none;
-  }
-  .btn:hover{border-color:var(--brand);color:var(--brand)}
-  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-  .btn.primary:hover{background:var(--brand-2);color:#fff}
-  .btn.ghost{background:transparent}
-  .btn.wide{width:100%}
-  .kbd{font-size:10px;padding:1px 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;color:var(--muted);background:var(--surface-2)}
-
-  /* ---------- home ---------- */
-  .hero{padding:22px 20px;border-radius:22px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
-  .hero .lab{font-size:12px;opacity:.85;letter-spacing:.4px}
-  .hero .big{font-size:40px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.15;margin:4px 0 2px}
-  .hero .sub{font-size:12px;opacity:.85}
-  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-  .stat{padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:center}
-  .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-  .stat span{font-size:11px;color:var(--muted)}
-  .progress-wrap{margin:6px 0 2px}
-  .bar{height:9px;border-radius:999px;background:var(--line);overflow:hidden}
-  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),#22c55e);transition:width .4s}
-  .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-  .quick .btn{padding:14px 12px;font-size:14px}
-  .quick .btn.primary{grid-column:1/-1}
-  .section-title{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.4px}
-  .check-list{display:flex;flex-direction:column;gap:8px}
-  .check-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14px;width:100%;text-align:left}
-  .check-item .dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
-  .check-item[data-state="2"] .dot{background:var(--ok)}
-  .check-item[data-state="1"] .dot{background:var(--warn)}
-  .check-item .go{margin-left:auto;color:var(--muted);font-size:12px}
-  .check-item:hover{border-color:var(--brand)}
-
-  /* ---------- study ---------- */
-  .seg{display:flex;gap:6px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-  .seg button{flex:1;border:0;background:transparent;padding:8px 0;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted)}
+  .wrap{max-width:860px;margin:0 auto;padding:14px 16px 60px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .seg{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  .seg button{border:0;background:transparent;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
   .seg button.on{background:var(--brand);color:#fff}
-  .study-top{display:flex;align-items:center;gap:8px;margin:12px 0}
-  .study-top .counter{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
-  .switch input{accent-color:var(--brand);width:15px;height:15px}
-  .study-card{padding:20px;margin-top:4px}
-  .sc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .sc-top .stars{margin-left:auto}
-  .study-card h2{font-size:22px;margin:12px 0 8px;letter-spacing:.3px}
-  .open{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--muted);font-size:15px;margin:0 0 14px;line-height:1.65}
-  .zh-prompt{margin:0 0 6px;padding-left:12px;border-left:3px solid var(--line);font-size:14px;color:var(--ink)}
-  .reveal-wrap{margin:6px 0 0}
-  .reveal-wrap .btn{width:100%}
-  .sc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
-  .study-card.open .sc-body{grid-template-rows:1fr}
-  .sc-body>div{overflow:hidden}
-  .sc-inner{padding-top:16px;border-top:1px dashed var(--line);margin-top:16px}
-  .sc-inner h4{font-size:12px;letter-spacing:.6px;color:var(--muted);margin:14px 0 6px}
-  .sc-inner h4:first-child{margin-top:0}
-  .outline{margin:0;padding-left:20px}
-  .outline li{margin:5px 0;font-size:14px}
-  .phrases{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .phrase{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:1px}
-  .phrase b{font-family:Georgia,serif;font-weight:600;color:var(--brand-2)}
-  [data-theme="dark"] .phrase b{color:var(--brand)}
-  .phrase span{color:var(--muted);font-size:11px}
-  blockquote{margin:6px 0 0;padding:10px 12px;background:var(--brand-soft);border-radius:10px;font-family:Georgia,serif;font-style:italic;font-size:13.5px;color:var(--ink)}
-  .tip{font-size:12.5px;color:var(--muted);margin:12px 0 0}
-  .speak{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:4px 10px;font-size:11.5px;color:var(--muted);margin-top:6px;display:inline-flex;align-items:center;gap:5px}
-  .speak:hover{border-color:var(--brand);color:var(--brand)}
-  .rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-  .rate .btn{padding:11px 8px;font-size:13px}
-  .rate .btn[data-r="0"]:hover{border-color:var(--bad);color:var(--bad)}
-  .rate .btn[data-r="1"]:hover{border-color:var(--warn);color:var(--warn)}
-  .rate .btn[data-r="2"]:hover{border-color:var(--ok);color:var(--ok)}
-  .done{padding:28px 20px;text-align:center}
-  .done .big{font-size:34px;margin:4px 0}
-  .nav-row{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
-
-  /* ---------- quiz ---------- */
-  .q-card{padding:20px}
-  .q-type{font-size:11px;letter-spacing:.6px;color:var(--muted);font-weight:700}
-  .q-prompt{font-size:20px;margin:10px 0 4px;font-weight:700}
-  .q-sentence{font-family:Georgia,serif;font-size:16px;line-height:1.8;margin:10px 0}
-  .blank{color:var(--brand);font-weight:700;letter-spacing:1px}
-  .options{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-  .opt{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px;transition:.12s}
-  .opt:hover{border-color:var(--brand)}
-  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
-  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-  .opt:disabled{cursor:default}
-  .input-row{display:flex;gap:8px;margin-top:14px}
-  .input-row input{
-    flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
-    background:var(--surface);color:var(--ink);font-size:15px;outline:none;
-  }
-  .input-row input:focus{border-color:var(--brand)}
-  .feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:13.5px}
-  .feedback.ok{background:var(--ok-soft);color:var(--ok)}
-  .feedback.no{background:var(--bad-soft);color:var(--bad)}
-  .q-foot{display:flex;align-items:center;gap:10px;margin-top:16px}
-  .q-foot .muted{font-size:12px}
-  .q-foot .btn{margin-left:auto}
-  .result{padding:24px 20px;text-align:center}
-  .score{font-size:52px;font-weight:800;line-height:1;margin:6px 0}
-  .wrong-list{margin:16px 0 0;padding:0;list-style:none;text-align:left}
-  .wrong-list li{padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:6px;font-size:13px}
-  .wrong-list b{color:var(--ok)}
-
-  /* ---------- review ---------- */
-  .rev-topic{font-weight:700;font-size:14px}
-  .rev-open{font-family:Georgia,serif;font-style:italic;font-size:12.5px;color:var(--muted)}
-  .rev-terms{font-size:12px;color:var(--muted);line-height:1.7}
-  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-  table{border-collapse:collapse;width:100%;min-width:560px}
-  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12.5px}
-  th{background:var(--surface-2);font-size:11px;letter-spacing:.4px;color:var(--muted)}
-  tr:last-child td{border-bottom:0}
-  .tpl{padding:16px 18px;margin-bottom:12px}
-  .tpl h3{font-size:15px;margin-bottom:8px}
-  details{margin-top:10px}
-  summary{cursor:pointer;color:var(--brand);font-weight:600}
-  summary:hover{text-decoration:underline}
-  .tpl ol,.tpl ul{margin:0;padding-left:20px;font-size:13.5px}
-  .tpl li{margin:4px 0}
-  .chip{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:3px 4px 0 0;font-size:11.5px;font-family:Georgia,serif}
-
-  /* ---------- v2 additions ---------- */
-  .study-meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+  .seg.teachers button{padding:6px 10px;font-size:12px}
+  .summary{font-size:12px;color:var(--muted);margin:2px 0 14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
+  .item-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px}
+  .pill.amber{background:var(--warn-soft);color:var(--amber)}
+  .pill.blue{background:var(--brand-soft);color:var(--brand-2)}
+  [data-theme="dark"] .pill.blue{color:var(--brand)}
   .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
-  .badge.hot{background:var(--bad-soft);border-color:transparent;color:var(--bad);font-weight:600}
-  .reveal-row{display:flex;gap:8px;margin-top:6px}
-  .reveal-row .btn{flex:1}
-  .reveal-row .btn.hintbtn{flex:0 0 auto;padding:12px 14px;font-size:13px}
-  .rate .btn:disabled{opacity:.4;cursor:not-allowed}
-  .rate-gate{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
-  .plan{display:flex;flex-direction:column;gap:6px}
-  .plan-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);width:100%;text-align:left}
-  .plan-item.done{opacity:.55}
-  .plan-item .tick{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;flex:none;margin-top:1px;color:transparent}
-  .plan-item.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
-  .plan-item b{font-size:13px}
-  .plan-item span span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
-  .weak-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13px}
-  .weak-item .go{margin-left:auto;color:var(--muted);font-size:12px}
-  .weak-item:hover{border-color:var(--brand)}
-  .method{padding:16px 18px;margin-bottom:10px}
-  .method h3{font-size:14.5px;margin-bottom:3px}
-  .method .src{font-size:10.5px;color:var(--muted);margin-bottom:6px}
-  .method p{font-size:13px;margin:6px 0}
-  .method .how{font-size:12.5px;background:var(--surface-2);border-radius:8px;padding:8px 10px;margin-top:8px;color:var(--ink)}
-  .wrong-item{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;margin-bottom:6px}
-  .wrong-item b{color:var(--ok);margin-left:2px}
-  .wrong-item .x{margin-left:auto;border:0;background:none;color:var(--muted);font-size:16px;padding:0 4px;line-height:1}
-
-  .pred{padding:18px;margin-bottom:10px}
-  .pred-title{font-size:17px;margin:8px 0 8px}
-  .pred-zh{font-size:14px;line-height:1.95;margin:0;text-align:justify}
-  .pred-en{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.8;margin:8px 0;color:var(--ink)}
-  .pred-en-box{margin-top:6px}
-
-  /* ---------- tabbar ---------- */
-  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-  .tabbar-in{max-width:820px;margin:0 auto;display:flex}
-  .tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;color:var(--muted);font-size:10.5px;font-weight:600}
-  .tab svg{width:21px;height:21px}
-  .tab.on{color:var(--brand)}
-
-  @media (max-width:520px){
-    .phrases{grid-template-columns:1fr}
-    .hero .big{font-size:34px}
-    .brand span{display:none}
+  .item-head .sp{margin-left:auto}
+  h2{font-size:19px;margin:10px 0 6px;letter-spacing:.3px}
+  .sub{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:13px;margin:0 0 8px}
+  .label{font-size:11px;letter-spacing:.6px;color:var(--muted);font-weight:700;margin:14px 0 5px}
+  .source{font-size:14px;line-height:1.9;margin:0;text-align:justify}
+  .source.en{font-family:Georgia,serif;font-size:13.5px;line-height:1.75;font-style:italic;color:var(--muted)}
+  .practice{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  .modebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .modebar .mode{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .modebar .mode.on{background:var(--brand-soft);border-color:transparent;color:var(--brand-2)}
+  [data-theme="dark"] .modebar .mode.on{color:var(--brand)}
+  .modebar .sp{margin-left:auto}
+  .mini{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:4px}
+  .mini:hover{color:var(--brand)}
+  .ref{display:none;margin-top:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .item[data-mode="copy"] .ref,.item.show-ref .ref{display:block}
+  .ref .label{margin:0 0 4px}
+  .ref-text{font-family:Georgia,serif;font-size:13.5px;line-height:1.85;margin:0}
+  .ref-text.zh{font-family:inherit;font-size:13px}
+  mark.miss{background:transparent;color:var(--bad);border-bottom:2px solid var(--bad);padding:0 1px;border-radius:2px}
+  textarea{
+    width:100%;min-height:140px;margin-top:10px;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font-size:14px;line-height:1.8;resize:vertical;outline:none;
+    font-family:Georgia,"Times New Roman",serif;
   }
-  [data-theme="dark"] .hero{background:linear-gradient(135deg,#1e3a8a,#1d4ed8)}
+  textarea:focus{border-color:var(--brand)}
+  .pfoot{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .pfoot .count{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .pfoot .check{margin-left:auto}
+  .btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
   [data-theme="dark"] .btn.primary{color:#081020}
-  [data-theme="dark"] .tabbar{background:var(--surface)}
   .btn:disabled{opacity:.45;cursor:not-allowed}
+  .item[data-mode="copy"] .check,.item[data-mode="free"] .check{display:none}
+  .result{margin-top:10px;font-size:12.5px;padding:9px 12px;border-radius:10px;display:none}
+  .result.on{display:block}
+  .result.good{background:var(--ok-soft);color:var(--ok)}
+  .result.mid{background:var(--warn-soft);color:var(--warn)}
+  .result.bad{background:var(--bad-soft);color:var(--bad)}
+  details{margin-top:12px}
+  summary{cursor:pointer;color:var(--brand);font-size:12.5px;font-weight:600}
+  summary:hover{text-decoration:underline}
+  .extra-zh{font-size:13px;line-height:1.9;margin:8px 0 0}
+  .phrases{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.9;columns:2;column-gap:20px}
+  .phrases li{margin:0 0 2px;break-inside:avoid}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;font-size:13px}
+  footer{margin-top:24px;font-size:11.5px;color:var(--muted);line-height:1.8}
+  .speak{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:3px 9px;font-size:11.5px;color:var(--muted)}
+  .speak:hover{border-color:var(--brand);color:var(--brand)}
+  @media (max-width:520px){
+    .phrases{columns:1}
+    .brand span{display:none}
+    .card{padding:15px}
+  }
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <b>六级写译 · 背诵台</b>
-      <span>2026.12.12 · 48 小时冲刺</span>
+      <b>六级押题 · 抄写默写台</b>
+      <span>梁伟 6 篇翻译 + 瑞斯拜 5 篇翻译 + 7 篇作文</span>
     </div>
-    <div class="cd" title="距 12 月 12 日 15:00 六级开考">
-      <small>距开考</small><b id="cd">--:--:--</b>
-    </div>
-    <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>
+    <div class="cd"><small>距开考</small><b id="cd">--:--:--</b></div>
+    <button class="icon-btn" id="themeBtn" title="切换深浅色">◐</button>
   </div>
 </header>
 
-<main class="wrap" id="app"></main>
-
-<nav class="tabbar">
-  <div class="tabbar-in" id="tabbar">
-    <button class="tab" data-tab="home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
-      首页
-    </button>
-    <button class="tab" data-tab="study">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>
-      背诵
-    </button>
-    <button class="tab" data-tab="quiz">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-      自测
-    </button>
-    <button class="tab" data-tab="pred">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>
-      押题
-    </button>
-    <button class="tab" data-tab="methods">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      方法
-    </button>
-    <button class="tab" data-tab="review">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      速览
-    </button>
+<main class="wrap">
+  <div class="controls">
+    <div class="seg" id="typeSeg">
+      <button data-type="all">全部 18</button>
+      <button data-type="trans">翻译 11</button>
+      <button data-type="essay">作文 7</button>
+    </div>
+    <div class="seg teachers" id="teacherSeg">
+      <button data-teacher="all">全部老师</button>
+      <button data-teacher="梁伟">梁伟</button>
+      <button data-teacher="瑞斯拜">瑞斯拜</button>
+    </div>
   </div>
-</nav>
+  <div class="summary" id="summary"></div>
+  <div id="list"></div>
+  <footer>
+    原文与译文来自你提供的 PDF（《六级翻译预测26篇》《更新 梁伟作文预测5-6》《瑞斯拜六级作文预测》），未作改写。<br>
+    练习草稿保存在本机浏览器；换设备不会同步。默写的评分按英文词覆盖计算，只作自查参考。
+  </footer>
+</main>
 
 <script>
-/* ================= 数据 ================= */
-const DATA = {
-  meta: { exam: "2026-12-12T15:00:00+08:00" },
-  writing: [
-    {
-      id: "w1", level: "P0", stars: 5, topic: "AI 的理性使用",
-      open: "The rapid advancement of artificial intelligence has sparked heated debate about its impact on our daily lives.",
-      outline: [
-        "现象：AI 已进入学习、工作、医疗各场景，便利与担忧并存。",
-        "论证：AI 提供个性化资源、提升效率；但过度依赖会削弱独立思考，甚至触碰学术诚信。",
-        "主张：AI 是助手而非替代品，需要伦理规范与数字素养。"
-      ],
-      phrases: [
-        ["algorithmic bias","算法偏见"], ["digital literacy","数字素养"], ["academic integrity","学术诚信"],
-        ["stifle critical thinking","抑制批判性思维"], ["human oversight","人类监督"], ["personalized learning","个性化学习"]
-      ],
-      key: "AI is a powerful assistant rather than a substitute for independent thinking.",
-      tip: "别写成“AI 万能”或“AI 威胁论”，落到“工具 + 伦理 + 人的主体性”。"
-    },
-    {
-      id: "w2", level: "P0", stars: 5, topic: "短视频与专注力",
-      open: "Short videos have become an indispensable part of college students' daily life.",
-      outline: [
-        "现象：刷短视频成为主要娱乐方式，算法投喂让人停不下来。",
-        "双刃：降低知识获取门槛、给小商家流量；但导致无休止刷屏、注意力碎片化。",
-        "主张：关键在自律——设定使用时长、保留深度阅读。"
-      ],
-      phrases: [
-        ["addictive nature","成瘾性"], ["endless scrolling","无休止刷屏"], ["attention span","注意力时长"],
-        ["fragmented time","碎片化时间"], ["digital detox","数字断食"], ["self-discipline","自律"]
-      ],
-      key: "The value of a tool lies not in itself but in the way we use it.",
-      tip: "“专注力”是瑞斯拜的押题角度，可并入本题第二段。"
-    },
-    {
-      id: "w3", level: "P0", stars: 5, topic: "传统文化传承",
-      open: "With the rapid development of modern society, the inheritance of traditional culture has become a hot topic.",
-      outline: [
-        "重要性：文化是民族的根基，承载身份认同。",
-        "创新：非遗传承人用短视频教学、故宫文创、国潮服饰，让传统“活”在当下。",
-        "责任：青年既是受益者也是传播者。"
-      ],
-      phrases: [
-        ["cultural heritage","文化遗产"], ["intangible cultural heritage","非物质文化遗产"], ["cultural confidence","文化自信"],
-        ["national identity","民族认同"], ["carry forward","发扬"], ["integrate tradition with modernity","传统与现代融合"]
-      ],
-      key: "Inheriting tradition does not mean sticking to the past, but innovating its forms in line with the times.",
-      tip: "2026.6 六级刚考过“文化自信”，12 月若再考，角度多半是“传承/创新”。"
-    },
-    {
-      id: "w4", level: "P0", stars: 4, topic: "经济与环保",
-      open: "Economic growth and environmental protection are often portrayed as conflicting goals.",
-      outline: [
-        "矛盾表象：工业化曾以环境为代价。",
-        "实则互补：新能源、绿色制造成为新增长点，创造就业。",
-        "双向发力：政策引导 + 个人低碳生活。"
-      ],
-      phrases: [
-        ["sustainable development","可持续发展"], ["renewable energy","可再生能源"], ["carbon neutrality","碳中和"],
-        ["green innovation","绿色创新"], ["trade-off","取舍"], ["resource depletion","资源枯竭"]
-      ],
-      key: "Lucid waters and lush mountains are invaluable assets.",
-      tip: "万能句是“绿水青山就是金山银山”的官方译法，结尾可直接用。"
-    },
-    {
-      id: "w5", level: "P1", stars: 4, topic: "理性消费",
-      open: "In an era of material abundance, college students are increasingly exposed to the temptation of over-consumption.",
-      outline: [
-        "现象：直播带货、分期付款让“种草—下单”只需三秒。",
-        "危害：冲动消费带来负债与浪费，也扭曲价值观。",
-        "主张：记账、区分“需要”与“想要”、培养财商。"
-      ],
-      phrases: [
-        ["impulse buying","冲动消费"], ["live-streaming commerce","直播电商"], ["financial literacy","财商"],
-        ["frugality","节俭"], ["sustainable consumption","可持续消费"], ["peer pressure","同辈压力"]
-      ],
-      key: "Think twice before you click ‘pay’.",
-      tip: "瑞斯拜 12 月重点，前两年没考过，属于“反预测题”候选。"
-    },
-    {
-      id: "w6", level: "P1", stars: 4, topic: "走出舒适区",
-      open: "Growth often begins where comfort ends.",
-      outline: [
-        "舒适区的隐性代价：稳定但停滞。",
-        "挑战的价值：新技能、抗挫力、适应力。",
-        "做法：小步试错，把“失败”当反馈。"
-      ],
-      phrases: [
-        ["comfort zone","舒适区"], ["resilience","韧性"], ["adaptability","适应力"],
-        ["embrace challenges","拥抱挑战"], ["untapped potential","未开发的潜力"], ["step out of","走出"]
-      ],
-      key: "The greatest risk is not failure but never trying.",
-      tip: "首句短，适合练“接句 + 举例”的开头。"
-    },
-    {
-      id: "w7", level: "P1", stars: 3, topic: "文科的价值",
-      open: "In an age dominated by technology, the value of liberal arts is sometimes questioned.",
-      outline: [
-        "质疑：技术时代“文科无用论”。",
-        "反驳：批判思维、沟通、同理心是 AI 难以替代的软技能；人文学科为技术提供伦理框架。",
-        "结论：科技告诉我们要“怎么做”，人文告诉我们“为什么做”。"
-      ],
-      phrases: [
-        ["liberal arts","人文学科"], ["critical thinking","批判性思维"], ["ethical framework","伦理框架"],
-        ["empathy","同理心"], ["social cohesion","社会凝聚力"], ["humanistic perspective","人文视角"]
-      ],
-      key: "Technology tells us how; the humanities tell us why.",
-      tip: "新东方特色题，和“AI 伦理”可以共用素材。"
-    },
-    {
-      id: "w8", level: "P2", stars: 3, topic: "中国梦与青年责任",
-      open: "Young people are expected to shoulder the responsibility of national rejuvenation.",
-      outline: [
-        "时代机遇：创业扶持、乡村振兴、数字创作等多元通道。",
-        "个人奋斗：毅力与适应力是把机遇变成现实的关键。",
-        "责任：把个人理想对接国家需要。"
-      ],
-      phrases: [
-        ["national rejuvenation","民族复兴"], ["rural revitalization","乡村振兴"], ["perseverance","毅力"],
-        ["sense of responsibility","责任感"], ["shared vision","共同愿景"], ["shoulder","肩负"]
-      ],
-      key: "Personal dreams shine brightest when they converge with the needs of the nation.",
-      tip: "六级 2025.12 考过“中国梦”，重复概率略低，但素材可迁移到“青年责任”。"
-    }
-  ],
-  translation: [
-    {
-      id: "t1", level: "P0", stars: 5, topic: "汉字与书法",
-      prompt: [
-        "汉字是世界上最古老的文字之一，已有六千多年历史。",
-        "书法将书写升华为艺术，体现了中国人的审美追求。"
-      ],
-      terms: [
-        ["Chinese characters","汉字"], ["calligraphy","书法"], ["oracle bone script","甲骨文"],
-        ["regular script","楷书"], ["brush","毛笔"], ["ink","墨"], ["stroke","笔画"],
-        ["cultural heritage","文化遗产"], ["national identity","民族认同"], ["simplified characters","简体字"]
-      ],
-      sentences: [
-        ["汉字是世界上最古老的文字之一，已有六千多年历史。","Chinese characters, one of the oldest writing systems in the world, date back more than 6,000 years."],
-        ["书法不仅是书写技艺，更是一门艺术，体现了中国人的审美追求。","Calligraphy is not merely a technique of writing but an art form that embodies Chinese aesthetic pursuits."]
-      ],
-      pitfall: "汉字用复数 characters；“书法”不是 handwriting。"
-    },
-    {
-      id: "t2", level: "P0", stars: 5, topic: "数字消费与数字经济",
-      prompt: [
-        "移动支付已渗透到日常生活的方方面面。",
-        "数字经济已成为中国经济增长的重要引擎。"
-      ],
-      terms: [
-        ["digital economy","数字经济"], ["mobile payment","移动支付"], ["QR code payment","扫码支付"],
-        ["e-commerce","电子商务"], ["livestreaming","直播"], ["sharing economy","共享经济"],
-        ["consumption upgrade","消费升级"], ["high-quality development","高质量发展"], ["digital transformation","数字化转型"]
-      ],
-      sentences: [
-        ["移动支付已渗透到日常生活的方方面面。","Mobile payment has penetrated every aspect of daily life."],
-        ["数字经济已成为中国经济增长的重要引擎。","The digital economy has become a major engine of China's economic growth."]
-      ],
-      pitfall: "“扫码支付”别写成 scan code pay，用 QR code payment。"
-    },
-    {
-      id: "t3", level: "P0", stars: 5, topic: "AI 与人形机器人",
-      prompt: [
-        "人工智能正在深刻改变人们的生产和生活方式。",
-        "人形机器人可以代替人类完成危险环境中的任务。"
-      ],
-      terms: [
-        ["artificial intelligence","人工智能"], ["humanoid robot","人形机器人"], ["algorithm","算法"],
-        ["big data","大数据"], ["smart manufacturing","智能制造"], ["telemedicine","远程医疗"],
-        ["drone","无人机"], ["autonomous driving","自动驾驶"], ["digital literacy","数字素养"]
-      ],
-      sentences: [
-        ["人工智能正在深刻改变人们的生产和生活方式。","Artificial intelligence is profoundly changing the way people work and live."],
-        ["人形机器人可以代替人类完成危险环境中的任务。","Humanoid robots can perform tasks in dangerous environments on behalf of humans."]
-      ],
-      pitfall: "“代替”用 on behalf of 或 replace，别用 instead of 接动词。"
-    },
-    {
-      id: "t4", level: "P0", stars: 4, topic: "传统节日与非遗",
-      prompt: [
-        "春节是中国最重要的传统节日，象征团圆和新的开始。",
-        "越来越多的年轻人开始学习传统手工艺，这有助于非遗的传承。"
-      ],
-      terms: [
-        ["Spring Festival","春节"], ["Lantern Festival","元宵节"], ["Dragon Boat Festival","端午节"],
-        ["Mid-Autumn Festival","中秋节"], ["lunar calendar","农历"], ["intangible cultural heritage","非物质文化遗产"],
-        ["custom","习俗"], ["reunion","团圆"], ["inheritor","传承人"]
-      ],
-      sentences: [
-        ["春节是中国最重要的传统节日，象征团圆和新的开始。","The Spring Festival, the most important traditional festival in China, symbolizes reunion and a new beginning."],
-        ["越来越多的年轻人开始学习传统手工艺，这有助于非遗的传承。","More and more young people are learning traditional crafts, which helps pass on intangible cultural heritage."]
-      ],
-      pitfall: "节日名前一般不加 the（The Spring Festival 除外，固定搭配）。"
-    },
-    {
-      id: "t5", level: "P1", stars: 4, topic: "全民健身与体育强国",
-      prompt: [
-        "随着健康意识增强，越来越多的人参加体育锻炼。",
-        "政府不断完善公共体育设施，为群众健身提供便利。"
-      ],
-      terms: [
-        ["national fitness","全民健身"], ["a strong sporting nation","体育强国"], ["public sports facilities","公共体育设施"],
-        ["fitness trails","健身步道"], ["mass sports events","群众性体育赛事"], ["Healthy China","健康中国"],
-        ["participation rate","参与率"], ["well-being","幸福感"]
-      ],
-      sentences: [
-        ["随着健康意识增强，越来越多的人参加体育锻炼。","As health awareness grows, more and more people are taking part in physical exercise."],
-        ["政府不断完善公共体育设施，为群众健身提供便利。","The government has kept improving public sports facilities to make fitness more accessible."]
-      ],
-      pitfall: "“体育强国”用 a strong sporting nation，不要逐字译成 sports power country。"
-    },
-    {
-      id: "t6", level: "P1", stars: 4, topic: "绿色低碳",
-      prompt: [
-        "中国力争 2030 年前实现碳达峰，2060 年前实现碳中和。",
-        "垃圾分类有助于资源循环利用。"
-      ],
-      terms: [
-        ["green development","绿色发展"], ["carbon peak","碳达峰"], ["carbon neutrality","碳中和"],
-        ["renewable energy","可再生能源"], ["waste sorting","垃圾分类"], ["low-carbon lifestyle","低碳生活"],
-        ["ecological civilization","生态文明"], ["solar and wind power","太阳能和风能"]
-      ],
-      sentences: [
-        ["中国力争 2030 年前实现碳达峰，2060 年前实现碳中和。","China aims to peak carbon emissions by 2030 and achieve carbon neutrality by 2060."],
-        ["垃圾分类有助于资源循环利用。","Waste sorting contributes to the recycling of resources."]
-      ],
-      pitfall: "“碳达峰”是动词短语 peak carbon emissions，不是 carbon peak 直接作谓语。"
-    },
-    {
-      id: "t7", level: "P1", stars: 3, topic: "乡村振兴与文旅国潮",
-      prompt: [
-        "乡村旅游带动了当地经济发展，增加了农民收入。",
-        "国潮的兴起反映出年轻人对传统文化的认同。"
-      ],
-      terms: [
-        ["rural revitalization","乡村振兴"], ["urban-rural integration","城乡融合"], ["rural tourism","乡村旅游"],
-        ["cultural tourism","文旅融合"], ["time-honored brand","老字号"], ["China-chic","国潮"],
-        ["homestay","民宿"], ["per capita income","人均收入"]
-      ],
-      sentences: [
-        ["乡村旅游带动了当地经济发展，增加了农民收入。","Rural tourism has boosted the local economy and increased farmers' incomes."],
-        ["国潮的兴起反映出年轻人对传统文化的认同。","The rise of China-chic reflects young people's identification with traditional culture."]
-      ],
-      pitfall: "“国潮”可写 China-chic，首次出现可加引号或解释。"
-    },
-    {
-      id: "t8", level: "P2", stars: 3, topic: "养老与健康中国",
-      prompt: [
-        "中国正快速进入老龄化社会，养老服务需求持续增长。",
-        "社区食堂为老年人提供了便利的就餐服务。"
-      ],
-      terms: [
-        ["aging population","人口老龄化"], ["elderly care","养老服务"], ["community-based care","社区养老"],
-        ["pension system","养老金体系"], ["filial piety","孝道"], ["life expectancy","预期寿命"],
-        ["public health","公共卫生"], ["social security","社会保障"]
-      ],
-      sentences: [
-        ["中国正快速进入老龄化社会，养老服务需求持续增长。","China is rapidly entering an aging society, and the demand for elderly care keeps growing."],
-        ["社区食堂为老年人提供了便利的就餐服务。","Community canteens provide convenient dining services for the elderly."]
-      ],
-      pitfall: "“老龄化社会”用 an aging society，aging 不作 old。"
-    }
-  ],
-  cloze: [
-    { q: "AI is a powerful assistant rather than a ___ for independent thinking.", a: "substitute", zh: "AI 是助手，而非独立思考的替代品。" },
-    { q: "The value of a tool lies not in itself but in the ___ we use it.", a: "way", zh: "工具的价值不在工具本身，而在我们使用它的方式。" },
-    { q: "Inheriting tradition does not mean sticking to the past, but ___ its forms in line with the times.", a: "innovating", zh: "传承传统不是固守过去，而是与时俱进地创新形式。" },
-    { q: "Lucid waters and lush mountains are ___ assets.", a: "invaluable", zh: "绿水青山就是金山银山。" },
-    { q: "Growth often begins where ___ ends.", a: "comfort", zh: "成长往往始于舒适区之外。" },
-    { q: "Only by taking effective ___ can we solve the problem.", a: "measures", zh: "只有采取有效措施，才能解决问题。" },
-    { q: "China aims to peak carbon ___ by 2030.", a: "emissions", zh: "中国力争 2030 年前实现碳达峰。" },
-    { q: "The digital economy has become a major ___ of China's economic growth.", a: "engine", zh: "数字经济已成为中国经济增长的重要引擎。" },
-    { q: "More and more young people are learning traditional crafts, which helps ___ on intangible cultural heritage.", a: "pass", zh: "越来越多年轻人学习传统手工艺，有助于非遗传承。" },
-    { q: "Technology tells us how; the humanities tell us ___.", a: "why", zh: "科技告诉我们怎么做，人文告诉我们为什么做。" }
-  ]
-};
+const TRANS = /*__TRANS__*/[{"teacher":"梁伟","n":1,"title":"平陆运河","zh":"被誉为“世纪工程”的平陆运河(Pinglu Canal)位于广西壮族自治区，全长约 134 公里。在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。这条连接河流与海洋的运河可以将中国西南地区的货物直接运往海外市场，大幅度缩短了运输距离，显著降低了运输成本。运河的开通不仅带动沿线经济发展，还为当地居民创造了更多就业机会。作为一项重要的基础设施工程，平陆运河进一步增强了中国西南地区与世界之间的联系，为该地区对外开放注入了新活力。","en":"The Pinglu Canal, hailed as the \"project of the century\", is located in the Guangxi Zhuang Autonomous Region, with a total length of about 134 kilometers. During the construction of the canal from 2022 to 2026, the local government attached great importance to ecological protection and took a series of measures to reduce the impact of construction on the environment and wildlife. This canal, which links rivers with the sea, can ship goods from southwestern China directly to overseas markets, considerably shortening the transport distance and significantly reducing the transport costs. The opening of the canal has not only promoted economic development along the route, but also created more job opportunities for local residents. The Pinglu Canal, a key infrastructure project, has further strengthened the connection between southwestern China and the world, injecting new vitality into the opening-up of this region.","id":"t-1"},{"teacher":"梁伟","n":2,"title":"智慧养老","zh":"近年来，随着老龄化社会的到来，养老服务受到广泛关注。为了让老年人安享晚年，越来越多的智能产品走进了他们的生活。智能手表等设备能够实时监测老人的健康状况，在发现异常时通知家人和社区。社区搭建的养老服务平台，让老人足不出户就能预约上门护理、助餐等服务。智能机器人能提醒老人按时服药，还能与他们聊天，缓解独居生活的孤独。这些科技产品不仅减轻了他们子女的照护负担，也显著提升了他们的生活质量，在养老服务中发挥着重要作用。科技与养老服务的深度融合，为这一领域的高质量发展注入了新动能。","en":"In recent years, with the arrival of an aging society, elderly care services have received widespread attention. In order to enable senior citizens to enjoy a happy life in their later years, an increasing number of smart products have entered their life. Devices such as smart watches can monitor elderly people's health status in real time, informing their family and the community when something unusual is found. The elderly care service platforms built by communities allow elderly people to book services like home care and meal assistance without leaving their homes. Intelligent robots can remind the elderly to take medicine on time and chat with them, easing the loneliness of living alone. These technological products have not only reduced their children's care burden, but also considerably improved their quality of life, playing a significant role in elderly care services. The deep integration of technology and elderly care services has injected new impetus into the high-quality development of this sector.","id":"t-2"},{"teacher":"梁伟","n":3,"title":"长征精神","zh":"长征精神(Long March spirit)是中华民族的宝贵精神财富，深深植根于中国人民的心中，是激励人们不畏艰难、奋勇前进的强大力量。1934 年至 1936 年，红军战士跨越万水千山，在极其艰苦的条件下坚持前进，最终胜利完成长征。如今，长征沿线已建起纪念馆，也保存了众多历史遗址，成为了解革命历史的重要场所。近年来，红色旅游逐渐兴起，越来越多的游客参观革命老区，体验红色文化，感受长征精神。在新时代，我们仍要弘扬长征精神，保持坚定的信念，为实现民族复兴(rejuvenation)的中国梦不懈努力。","en":"The Long March spirit, a precious spiritual treasure of the Chinese nation, is deeply rooted in the Chinese people's hearts, serving as a strong force that inspires people to fear no hardships and move forward bravely. From 1934 to 1936, the Red Army soldiers crossed numerous rivers and mountains, kept moving forward under extremely hard conditions, and finally successfully completed the Long March. Nowadays, memorial halls have been built and many historical sites have been preserved along the route, becoming important places for learning about revolutionary history. In recent years, red tourism has gradually gained popularity, with an increasing number of tourists visiting old revolutionary base areas to experience red culture and feel the Long March spirit. In the new era, we should still carry forward the Long March spirit, keep firm beliefs, and make relentless efforts to realize the Chinese Dream of national rejuvenation.","id":"t-3"},{"teacher":"梁伟","n":4,"title":"科创焕新春","zh":"春节是中华民族最重要的传统节日，已列入人类非物质文化遗产名录(Representative List of the Intangible Cultural Heritage of Humanity)，承载着深厚的民族文化底蕴，彰显着国人的文化自信。近些年，数字技术为这一古老节日注入全新活力。春节联欢晚会借助先进影像技术和人工智能，带给观众一场绝佳体验。网络平台还可以展示传统戏曲与手工技艺，让全国民众足不出户便能感受浓厚年味。数字科技与传统节日的融合，既能更好地保护民俗文化，也能拓宽传播渠道，这对增强文化认同具有重要意义。","en":"The Spring Festival, the most important traditional festival of the Chinese nation, has been included in the Representative List of the Intangible Cultural Heritage of Humanity, carrying profound national cultural depth and demonstrating the Chinese people's cultural confidence. In recent years, digital technology has injected new vitality into this ancient festival. With advanced imaging technology and artificial intelligence, the Spring Festival Gala brings audiences a remarkable experience. In addition, online platforms can display traditional operas and handicraft skills, allowing people nationwide to feel the strong festive atmosphere without leaving their homes. The integration of digital technology and traditional festivals can not only better preserve folk culture but also expand communication channels, which plays a significant role in strengthening cultural identity.","id":"t-4"},{"teacher":"梁伟","n":5,"title":"中医药","zh":"中医药(Traditional Chinese Medicine)是中华传统文化的重要瑰宝，历经数千年的传承与发展，形成了一套完整的诊断与治疗方法。它以阴阳五行为根基，通过望、闻(auscultation and olfaction)、问、切(pulse-taking)的四诊手段判断病情。如今，中医药在传承经典诊疗技艺的同时不断融合现代医学技术，在疾病预防、健康养护等领域展现出独特优势。中医药的国际化传播不仅为全球卫生治理做出了贡献，也成为中国与外国之间文化交流的重要纽带。","en":"With thousands of years of inheritance and development, Traditional Chinese Medicine, a key treasure of traditional Chinese culture, has formed a complete set of diagnostic and therapeutic methods. Based on yin-yang and the five elements, it diagnoses diseases through four diagnostic methods including inspection, auscultation and olfaction, inquiry and pulse-taking. Nowadays, while passing down classic diagnostic and therapeutic skills, Traditional Chinese Medicine continuously integrates modern medical technology, demonstrating unique advantages in fields such as disease prevention and health maintenance. The international spread of TCM has not only made significant contributions to global health governance, but also become an important bond for cultural exchange between China and foreign countries.","id":"t-5"},{"teacher":"梁伟","n":6,"title":"光伏产业","zh":"近年来，中国光伏产业(photovoltaic industry)实现了跨越式发展，产业链规模与核心技术水平均稳居全球首位。中国光伏组件占据全球七成以上的市场份额，覆盖大型地面电站、分布式发电、民用储能等多个应用领域。凭借持续的研发投入，中国光伏产品的成本已大幅下降，为全球清洁能源的普及提供了有力支撑。光伏产业的发展不仅助力中国稳步推进双碳目标，也为全球能源转型与气候治理做出重大贡献。","en":"In recent years, China's photovoltaic industry has achieved leapfrog development, with its industrial chain scale and core technology level both ranking first in the world. Accounting for more than 70% of the global market share, China's PV modules cover a wide range of application fields including large-scale ground power stations, distributed power generation and civilian energy storage. Through the investment of continuous research and development, the cost of China's photovoltaic products has dropped significantly, which has provided strong support for the popularization of clean energy worldwide. The development of the PV industry not only helps China steadily advance the dual carbon goals, but also makes significant contributions to global energy transition and climate governance.","id":"t-6"},{"teacher":"瑞斯拜","n":1,"title":"中国传统家训","zh":"中国传统家训记录了长辈对后代的期望，内容常涉及勤奋、诚信、节俭和待人处事。它们既是家庭教育材料，也为了解过去的社会生活提供了线索。不同家训产生于不同环境，其中某些观念具有时代局限，不能不加分析地应用于今天。现代家庭在借鉴传统时，可以重视尊重他人、承担责任等原则，同时鼓励孩子独立思考和表达意见。家庭教育的效果不仅取决于说了什么，也取决于成年人如何在生活中示范。","en":"Traditional Chinese family precepts record the expectations that elders held for later generations, and their content often concerns diligence, integrity, thrift and how to deal with others. They are both materials for family education and clues for understanding social life in the past. Different precepts emerged in different circumstances, and some of the ideas in them bear the limitations of their times, so they cannot be applied to the present without analysis. In drawing on tradition, modern families can value principles such as respecting others and taking responsibility, while encouraging children to think independently and express their views. The effectiveness of family education depends not only on what is said but also on how adults set an example in daily life.","id":"t-7"},{"teacher":"瑞斯拜","n":2,"title":"人形机器人","zh":"近年来，人形机器人已成为全球科技竞争的新焦点。与普通工业机器人不同，人形机器人拥有与人类相似的外形和运动能力，能够适应为人类设计的各种环境和工具。在中国，人形机器人正加速从实验室走向实际应用，在养老陪护、危险环境作业、教育展示等场景中展现出巨大潜力。人形机器人的核心挑战在于运动控制、感知交互与能源续航等技术的深度融合。随着人工智能和高端制造技术的不断突破，人形机器人有望成为未来智能社会的重要组成部分，深刻改变人们的生产生活方式。","en":"In recent years, humanoid robots have become a new focus of global technological competition. Unlike ordinary industrial robots, humanoid robots have a human-like appearance and movement capability, enabling them to adapt to the various environments and tools designed for humans. In China, humanoid robots are speeding up their transition from laboratories to practical applications, showing enormous potential in scenarios such as elderly care, operations in hazardous environments and educational exhibitions. The core challenge for humanoid robots lies in the deep integration of technologies such as motion control, perception and interaction, and energy endurance. With continuous breakthroughs in artificial intelligence and high-end manufacturing, humanoid robots are expected to become an important part of the future intelligent society and to profoundly change the way people produce and live.","id":"t-8"},{"teacher":"瑞斯拜","n":3,"title":"县城的作用","zh":"县城在中国城乡发展中承担着连接周边乡村与较大城市的作用。农产品在这里集散，居民也能在县城获得教育、医疗和商业服务。与单纯扩大建筑面积相比，完善就业机会和公共设施更能增强县城的吸引力。一些地方根据当地产业特点发展加工、物流和技术培训，使乡村居民不必远离家庭也能获得工作。与此同时，县城发展需要把人口变化、财政能力和居民实际需求结合起来，形成能够长期维持的建设与管理方式。","en":"County towns play a role in China's urban-rural development by connecting the surrounding countryside with larger cities. Agricultural products are gathered and distributed here, and residents can also obtain education, medical care and commercial services in county towns. Compared with simply expanding building areas, improving employment opportunities and public facilities is more effective in enhancing the appeal of county towns. Some places have developed processing, logistics and technical training in line with local industrial features, enabling rural residents to find work without moving far from their families. At the same time, the development of county towns requires combining population changes, fiscal capacity and the actual needs of residents, so as to form approaches to construction and management that can be sustained over the long term.","id":"t-9"},{"teacher":"瑞斯拜","n":4,"title":"长征","zh":"长征是中国共产党领导的中国工农红军在 1934 年至 1936 年间进行的一次伟大战略转移。长征途中，红军将士穿越了荒无人烟的雪山草地，跨越了十余个省，行程约两万五千里。长征的胜利，不仅保存了中国革命的有生力量，更铸就了伟大的长征精神。这种精神是中华民族百折不挠的民族精神的最高体现，也是激励中国人民不断前进的强大力量。如今，长征精神依然激励着中国人克服各种困难，为实现中华民族的伟大复兴而努力奋斗。","en":"The Long March was a great strategic transfer carried out between 1934 and 1936 by the Chinese Workers' and Peasants' Red Army under the leadership of the Communist Party of China. On the way, the Red Army soldiers crossed uninhabited snow-capped mountains and marshlands, passed through more than ten provinces and covered a distance of about 25,000 li. The victory of the Long March not only preserved the effective forces of the Chinese revolution but also forged the great Long March spirit. This spirit is the highest embodiment of the Chinese nation's indomitable character and a powerful force that inspires the Chinese people to keep moving forward. Today, the Long March spirit still inspires the Chinese people to overcome all kinds of difficulties and strive for the great rejuvenation of the Chinese nation.","id":"t-10"},{"teacher":"瑞斯拜","n":5,"title":"人工智能与实体经济","zh":"近年来，人工智能技术的突破性进展正在深刻重塑中国的制造业与服务业。越来越多的传统企业正加速数字化转型，利用智能机器人和大数据分析来优化生产流程、提高产品质量并降低运营成本。与此同时，人工智能也在医疗诊断、智慧农业和金融服务等领域展现出巨大潜力。通过将科技创新与实体经济深度融合，中国正致力于培育新质生产力，为经济高质量发展提供强劲动力。","en":"In recent years, breakthrough progress in artificial intelligence technology has been profoundly reshaping China's manufacturing and service industries. A growing number of traditional enterprises are accelerating their digital transformation, using intelligent robots and big data analysis to optimize production processes, improve product quality and reduce operating costs. Meanwhile, artificial intelligence has also shown enormous potential in fields such as medical diagnosis, smart agriculture and financial services. By deeply integrating technological innovation with the real economy, China is committed to cultivating new quality productive forces and providing strong momentum for high- quality economic development.","id":"t-11"}];
+const ESSAY = /*__ESSAY__*/[{"kind":"essay","teacher":"梁伟","n":5,"title":"个人成长-深度阅读","subtitle":"","prompt":"For this part, you are allowed 30 minutes to write an essay that begins with the sentence: “In an era of fragmented information, it is vitally important for college students to develop the habit of deep reading.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.","promptZh":"本部分限时 30 分钟完成一篇作文，作文须以句子“在碎片化信息时代，大学生养成深度阅读的习惯至关重要”开头。你可以发表评论、援引例证，或结合个人经历展开写作；词数不少于 150、不多于 200，且须在作文开头照抄引号内所给的英文原句。","sample":"In an era of fragmented information, it is vitally important for college students to develop the habit of deep reading. This statement, from my perspective, can be justified from the following two aspects. First and foremost, deep reading serves as the cornerstone of students’ academic and cognitive development. For instance, students who stick to deep reading can build a systematic knowledge framework, cultivate critical thinking and develop the capacity to analyze problems independently. By contrast, those who only browse fragmented online information often form superficial cognition, failing to grasp the underlying logic of professional knowledge. Furthermore, deep reading plays an indispensable role in maintaining students’ mental well-being. Many college students who are faced with overwhelming fragmented information every day tend to feel anxious and exhausted. Deep reading can help them relieve such anxiety, enrich their inner spiritual world and obtain lasting spiritual fulfillment, thus keeping a peaceful and focused mindset. To make sure we get these desirable results, some measures involving both colleges and individuals are needed. At the institutional level, it is advisable for universities to organize classic reading activities and advocate the habit of deep reading. On a personal level, students are supposed to set aside regular time for deep reading consciously. It can be envisioned that an increasing number of college students will benefit from deep reading, achieving steady academic progress and rich spiritual growth in the foreseeable future.","zh":"在碎片化信息时代，大学生养成深度阅读的习惯至关重要。在我看来，这一观点可从以下两个方面得到论证。首先，深度阅读是学生学业与认知发展的基石。例如，坚持深度阅读的学生能够搭建系统的知识体系，培养批判性思维，锻炼独立分析问题的能力。相反，那些只浏览碎片化网络信息的学生往往会形成肤浅的认知，无法掌握专业知识的底层逻辑。其次，深度阅读对维护学生的心理健康有着不可或缺的作用。许多大学生每天都要面对海量的碎片化信息，容易感到焦虑与疲惫。深度阅读能帮助他们缓解这类焦虑，丰富内在精神世界，获得持久的精神满足，进而保持平和专注的心态。要实现这些良好成效，需要高校与个人共同采取措施。在学校层面，高校应当组织经典阅读活动，倡导深度阅读的习惯。在个人层面，学生应当有意识地预留固定时间，主动进行深度阅读。可以预见，未来会有越来越多的大学生从深度阅读中受益，实现学业的稳步进步与精神世界的富足成长。","phrases":["in an era of fragmented information 在碎片化信息时代","it is vitally important for sb. to do sth. 对某人而言，做某事至关重要","develop the habit of deep reading 养成深度阅读的习惯","from my perspective 在我看来","First and foremost 首先，最重要的是","serve as 充当；作为","cornerstone 基石；基础","stick to deep reading 坚持深度阅读","build a systematic knowledge","framework","搭建系统的知识体系","cultivate critical thinking 培养批判性思维","by contrast 相比之下","browse fragmented online information 浏览碎片化的网络信息","grasp the underlying logic 掌握底层逻辑","play an indispensable role in 在……中起不可或缺的作用","mental well-being 心理健康；心理福祉","be faced with 面对……","enrich their inner spiritual world 丰富内在精神世界","It can be envisioned that 可以预见……","in the foreseeable future 在可预见的未来"],"tip":""},{"kind":"essay","teacher":"梁伟","n":6,"title":"个人成长-理性消费","subtitle":"","prompt":"For this part, you are allowed 30 minutes to write an essay that begins with the sentence: “As various online shopping platforms develop rapidly, college students need to form a rational consumption concept.\" You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words. You should copy the sentence given in quotes at the beginning of your essay.","promptZh":"本部分限时 30 分钟完成一篇作文，作文须以句子“随着各类网购平台的快速发展，大学生需要树立理性的消费观念”开头。你可以发表评论、援引例证，或结合个人经历展开写作；词数不少于 150、不多于 200，且须在作文开头照抄引号内所给的英文原句。","sample":"As various online shopping platforms develop rapidly, college students need to form a rational consumption concept. This statement, from my perspective, can be justified from the following two aspects. First and foremost, rational consumption serves as the cornerstone of students' financial stability and mental health. For instance, students who make shopping plans and avoid impulsive purchases can manage their living expenses reasonably and relieve financial anxiety, which helps them concentrate on study and maintain a positive mindset. By contrast, those who blindly follow online shopping trends tend to overspend, feeling anxious and exhausted. Furthermore, it has become a necessary demand of modern society, because sustainable development requires young people to practice thrifty and rational consumption. For example, numerous students now buy only what they need and take part in second-hand exchanges, which contributes to reducing waste and building a more sustainable campus. To make sure we get these desirable results, some measures involving both colleges and individuals are needed. At the institutional level, it is advisable for universities to organize lectures on financial management and advocate rational consumption. On a personal level, students are supposed to keep spending records and avoid blind comparisons. It can be envisioned that an increasing number of college students will form a rational consumption concept and enjoy a healthier campus life in the foreseeable future.","zh":"随着各类网购平台的快速发展，大学生需要树立理性的消费观念。在我看来，这一观点可从以下两个方面得到论证。首先，理性消费是保障学生财务稳定与心理健康的基石。例如，制定购物计划、避免冲动消费的学生能够合理支配生活费，缓解经济焦虑，从而专注于学业、保持积极心态。相反，那些盲目跟风网购潮流的学生往往会过度消费，陷入焦虑与疲惫的状态。其次，理性消费也是当代社会的必然要求，因为可持续发展需要年轻人践行节俭理性的消费理念。比如，如今许多学生只购买所需物品，并参与二手物品交换活动，这有助于减少浪费，建设更具可持续性的校园。要实现这些良好成效，需要高校与个人共同采取措施。在学校层面，高校应当组织理财知识讲座，倡导理性消费。在个人层面，学生应当养成记账习惯，拒绝盲目攀比。可以预见，未来会有越来越多的大学生树立起理性消费观，拥有更加健康的校园生活。","phrases":["develop rapidly 快速发展","form a rational consumption concept 树立理性消费观念","from my perspective 在我看来","can be justified from the following two","aspects","可从以下两个方面得到论证","First and foremost 首先，最重要的是","serve as 充当；作为","cornerstone 基石；基础","financial stability and mental health 财务稳定与心理健康","make shopping plans 制定购物计划","avoid impulsive purchases 避免冲动消费","relieve financial anxiety 缓解经济焦虑","concentrate on study 专注于学业","maintain a positive mindset 保持积极心态","by contrast 相比之下","blindly follow online shopping trends 盲目跟风网购潮流","tend to overspend 往往过度消费","a necessary demand of modern society 现代社会的必然要求","sustainable development 可持续发展","take part in second-hand exchanges 参与二手物品交换","in the foreseeable future 在可预见的未来","漫画作文写作方法","模板句","The picture clearly portrays that 描述漫画. This phenomenon, as a matter of","fact, reflects the significance of 主题名词.","图 1 漫画示例：父母榜样，助力成长","示例范文","The picture clearly portrays that parents take part in community volunteer","work like helping seniors use mobile phones, with the kid following her parents","and joining in the service. This phenomenon, as a matter of fact, reflects the","significance of positive examples set by parents.","图表作文写作方法","动态图写法","第 1 句：总体解读","The given chart apparently shows some changes which have taken place in","the past years with regard to 表头.","第 2 句：具体数据","Based on the data provided by this chart, the number/percentage of 事物 1","surged considerably, rising from 数据 1 in 年份 1 to 数据 2 in 年份 2. Over the","same period, a decline could be observed in rural population, which decreased to","最终数据.","图 2 动态图表示例（城乡人口变化）","示例范文","The given chart apparently shows some changes which have taken place in","the past years with regard to population in different areas. Based on the data","provided by this chart, the number/percentage of urban residents surged","considerably, rising from 300 million in 1990 to 666 million in 2010. Over the","same period, a decline could be observed in rural population, which decreased to","674 million.","静态图写法","第 1 句：总体解读","The given chart obviously shows a set of statistics about 表头.","第 2 句：具体数据","Based on the data provided by this chart, 事物 1 ranks first among all","categories, accounting for 数据 1, followed by 事物 2 (数据 2), with 事物 3 and 事物","4 taking up 数据 3 and 数据 4 respectively.","图 3 静态图表示例（学生手机阅读目的占比）","示例范文","The pie chart above clearly shows a set of statistics about students’ reading","purposes when they use mobile phones. Based on the data provided, we can","notice that obtaining knowledge ranks first among all categories, accounting for","59.5%, with killing time and acquiring information taking up 21.3% and 17%","respectively."],"tip":""},{"kind":"essay","teacher":"瑞斯拜","n":1,"title":"明智使用人工智能","subtitle":"Using AI Wisely at School","prompt":"For this part, you are allowed 30 minutes to write an essay. Begin your essay with the following sentence: “As AI becomes part of school life, students need to learn how to use it wisely instead of depending on it too much.” Copy this sentence exactly at the beginning of your essay. You should write at least 150 words but no more than 200 words.","promptZh":"本部分限时 30 分钟写一篇短文。文章须以下列句子开头，并将该句原样抄录在文章开头：“As AI becomes part of school life, students need to learn how to use it wisely instead of depending on it too much.”（随着人工智能逐渐融入校园生活，学生需要学会明智地使用它，而不是过度依赖它。）词数不少于 150 词，不超过 200 词。","sample":"As AI becomes part of school life, students need to learn how to use it wisely instead of depending on it too much. Using AI as a helper rather than a substitute is, therefore, of great necessity. The following factors can account for this issue. Firstly, due to the busy schedule of university life, college students—who are engaged in studying, club work and job hunting—are especially susceptible to omnipresent stress. Through handing routine tasks to AI, their long-standing pressure can be effectively reduced. Moreover, emotional factors do play an important role in learning with AI. When students work out the key steps by themselves, the positive emotion of achievement can be triggered. At last, using AI wisely protects our physical and mental health in the long run. A recent survey shows that students who keep this habit report lower stress and better sleep, because they are no longer pushed around by endless notifications. Admittedly, using AI wisely may take time and effort, but its long-term benefits are worth it. Once we spare no efforts to keep our own thinking alive, it can benefit not only us but also the whole class.","zh":"随着人工智能逐渐融入校园生活，学生需要学会明智地使用它，而不是过度依赖它。因此，将人工智能作为辅助工具而非替代品，显得尤为必要。以下因素可以解释这一问题。首先，由于大学生活节奏紧张，忙于学业、社团工作和求职的大学生尤其容易受到无处不在的压力的影响。将日常任务交给人工智能处理，可以有效减轻他们长期承受的压力。此外，情感因素在借助人工智能学习的过程中确实发挥着重要作用。当学生自己理清关键步骤时，成就感这一积极情绪便会被激发出来。最后，从长远来看，明智地使用人工智能有助于保护我们的身心健康。最近一项调查显示，保持这一习惯的学生报告称压力更小、睡眠更好，因为他们不再被无休止的通知牵着走。诚然，明智地使用人工智能可能需要付出时间和精力，但其长期收益是值得的。只要我们不遗余力地保持独立思考，它不仅能让我们受益，也能让整个班级受益。","phrases":[],"tip":""},{"kind":"essay","teacher":"瑞斯拜","n":2,"title":"深度专注的重要性","subtitle":"The Importance of Deep Focus","prompt":"For this part, you are allowed 30 minutes to write an essay beginning with the sentence: “In a fast-paced society, the ability to focus deeply has become a rare and valuable skill.” You should write at least 150 words but no more than 200 words.","promptZh":"本部分限时 30 分钟写一篇短文，须以句子 “In a fast-paced society, the ability to focus deeply has become a rare and valuable skill.”（在快节奏的社会中，深度专注的能力已成为一种稀缺而宝贵的技能。）开头。词数不少于 150 词，不超过 200 词。","sample":"In a fast-paced society, the ability to focus deeply has become a rare and valuable skill. Training this ability is, therefore, of great necessity. The following factors can account for this issue. Firstly, due to the busy schedule of university life, college students—who are engaged in studying, club work and job hunting—are especially susceptible to omnipresent stress. Through focusing on one task at a time, their long-standing pressure can be effectively reduced. Moreover, emotional factors do play an important role in deep work. When students finish a difficult chapter in one sitting, the positive emotion of achievement can be triggered. At last, deep focus protects our physical and mental health in the long run. A recent survey shows that students who keep this habit report lower stress and better sleep, because they are no longer pushed around by endless notifications. Admittedly, training deep focus may take time and effort, but its long-term benefits are worth it. Once we spare no efforts to guard one quiet hour each day, it can benefit not only us but also our future careers.","zh":"在快节奏的社会中，深度专注的能力已成为一种稀缺而宝贵的技能。因此，培养这种能力十分必要。以下因素可以解释这一问题。首先，由于大学生活节奏紧张，忙于学业、社团工作和求职的大学生尤其容易受到无处不在的压力影响。通过一次只专注于一项任务，他们长期积累的压力可以得到有效缓解。此外，情绪因素在深度工作中确实发挥着重要作用。当学生一次性完成一章难度较大的内容时，成就感等积极情绪便会被激发出来。最后，从长远来看，深度专注有助于保护我们的身心健康。最近一项调查显示，保持这一习惯的学生报告称压力更小、睡眠更好，因为他们不再被无休止的通知牵着走。诚然，培养深度专注可能需要时间和努力，但其长期收益是值得的。只要我们不遗余力地守护每天一段安静的时光，它不仅能让我们受益，也将惠及我们的未来职业生涯。","phrases":[],"tip":""},{"kind":"essay","teacher":"瑞斯拜","n":3,"title":"AI 时代批判性思维的重要性","subtitle":"The Importance of Critical Thinking in the AI Age","prompt":"For this part, you are allowed 30 minutes to write an essay that begins with the sentence “In the age of artificial intelligence, critical thinking has become more valuable than ever.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.","promptZh":"本部分限时 30 分钟写一篇短文，须以句子 “In the age of artificial intelligence, critical thinking has become more valuable than ever.”（在人工智能时代，批判性思维比以往任何时候都更有价值。）开头。可通过发表评论、列举事例或结合个人经历展开文章。词数不少于 150 词，不超过 200 词。","sample":"In the age of artificial intelligence, critical thinking has become more valuable than ever. Developing critical thinking ability is, therefore, of great necessity. The following factors can account for this issue. Firstly, owing to the prosperity of China’s economy, the whole country is promoting the education of independent thinking. Therefore, critical thinking is increasingly valued in almost every field. Moreover, emotional factors do play an important role in critical thinking. When students question an answer and finally find the truth, the positive emotion of achievement can be triggered. At last, thinking critically protects our physical and mental health in the long run. A recent survey shows that students who keep this habit report lower stress and better sleep, because they are no longer pushed around by endless notifications. Admittedly, thinking critically may take time and effort, but its long-term benefits are worth it. Once we spare no efforts to check before we believe, it can benefit not only us but also the whole society.","zh":"在人工智能时代，批判性思维比以往任何时候都更有价值。因此，发展批判性思维能力至关重要，以下因素可以解释这一现象。首先，随着中国经济的繁荣，全国都在推进独立思考教育。因此，批判性思维在几乎所有领域都越来越受到重视。此外，情感因素在批判性思维中确实发挥着重要作用。当学生质疑一个答案并最终发现真相时，成就感这一积极情绪便会被激发出来。最后，从长远来看，批判性思维有助于保护我们的身心健康。最近一项调查显示，保持这一习惯的学生报告称压力更小、睡眠更好，因为他们不再被无休止的通知牵着走。诚然，批判性思维可能需要付出时间和精力，但其长期收益是值得的。一旦我们竭尽全力，在相信之前先加以核实，它不仅能造福我们自身，也能造福整个社会。","phrases":[],"tip":""},{"kind":"essay","teacher":"瑞斯拜","n":4,"title":"消费之前多想一步","subtitle":"Think Twice Before Spending","prompt":"For this part, you are allowed 30 minutes to write an essay. Begin your essay with the following sentence: “Before buying something new, it is helpful to ask whether we will really use it.” Copy this sentence exactly at the beginning of your essay. You should write at least 150 words but no more than 200 words. Write your answer on Answer Sheet 1.","promptZh":"本部分限时 30 分钟写一篇短文。文章须以下列句子开头，并将该句原样抄录在文章开头：“Before buying something new, it is helpful to ask whether we will really use it.”（在购买新东西之前，问问自己是否真的会用到它，是很有帮助的。）词数不少于 150 词，不超过 200 词。答案写在答题卡 1 上。","sample":"Before buying something new, it is helpful to ask whether we will really use it. Thinking twice before paying is, therefore, of great necessity. The following factors can account for this issue. Firstly, with the increasing awareness of environmental protection, more and more people start to realize that it is more environmentally friendly to buy only what we truly need. As a result, the simple lifestyle is becoming popular among young people. Moreover, emotional factors do play an important role in rational spending. When students buy something they really use, the positive emotion of satisfaction can be triggered. At last, buying wisely protects our physical and mental health in the long run. A recent survey shows that students who keep this habit report lower stress and better sleep, because they are no longer pushed around by endless notifications. Admittedly, thinking twice may take time and effort, but its long-term benefits are worth it. Once we spare no efforts to ask that one question before each order, it can benefit not only us but also the planet.","zh":"在购买新东西之前，问问自己是否真的会用到它，是很有帮助的。因此，付款前三思而后行十分必要。以下因素可以解释这一点。首先，随着环保意识的增强，越来越多的人开始意识到，只购买真正需要的东西更环保。因此，简约生活方式在年轻人中越来越受欢迎。此外，情感因素在理性消费中确实发挥着重要作用。当学生购买真正需要的东西时，满足感等积极情绪便会油然而生。最后，从长远来看，明智消费有助于保护我们的身心健康。最近一项调查显示，保持这一习惯的学生压力更小、睡眠更好，因为他们不再被无休止的促销活动牵着走。诚然，三思而后行可能需要花费时间和精力，但其长远益处是值得的。一旦我们每次下单前都尽力问自己这个问题，它不仅能让我们受益，也能让地球受益。","phrases":[],"tip":""},{"kind":"essay","teacher":"瑞斯拜","n":5,"title":"走出舒适区","subtitle":"Stepping Out of Our Comfort Zone","prompt":"For this part, you are allowed 30 minutes to write an essay. Begin your essay with the following sentence: “Stepping out of our comfort zone often feels uncomfortable before it feels rewarding.” Copy this sentence exactly at the beginning of your essay. You should write at least 150 words but no more than 200 words. Write your answer on Answer Sheet 1.","promptZh":"本部分限时 30 分钟写一篇短文。文章须以下列句子开头，并将该句原样抄录在文章开头：“Stepping out of our comfort zone often feels uncomfortable before it feels rewarding.”（走出舒适区，往往先让人感到不适，而后才体会到收获。）词数不少于 150 词，不超过 200 词。答案写在答题卡 1 上。","sample":"Stepping out of our comfort zone often feels uncomfortable before it feels rewarding. Trying new things is, therefore, of great necessity. The following factors can account for this issue. Firstly, owing to the prosperity of China’s economy, the whole country is promoting innovation among young people. Therefore, the courage to try unfamiliar things is increasingly valued. Moreover, emotional factors do play an important role in personal growth. When students speak in public for the first time and get through it, the positive emotion of achievement can be triggered. At last, facing challenges protects our physical and mental health in the long run. A recent survey shows that students who keep this habit report lower stress and better sleep, because they are no longer held back by the fear of failure. Admittedly, stepping out of the comfort zone may take time and effort, but its long-term benefits are worth it. Once we spare no efforts to accept one small challenge each week, it can benefit not only us but also the people around us.","zh":"走出舒适区，往往先让人感到不适，而后才体会到收获。因此，尝试新事物至关重要。以下因素可以解释这一现象。首先，得益于中国经济的繁荣，全国上下都在鼓励年轻人创新。因此，敢于尝试陌生事物的勇气越来越受到重视。此外，情感因素在个人成长中确实发挥着重要作用。当学生第一次公开演讲并成功完成时，成就感这种积极情绪便会被激发出来。最后，从长远来看，迎接挑战有助于维护身心健康。最近一项调查显示，保持这一习惯的学生压力更小、睡眠更好，因为他们不再被对失败的恐惧所束缚。诚然，走出舒适区可能需要付出时间和精力，但其长远收益是值得的。只要我们不遗余力地每周接受一项小挑战，它不仅能让我们受益，也能让身边的人受益。","phrases":[],"tip":""}];
 
-const PRED = [{"teacher": "梁伟", "n": 1, "title": "平陆运河", "zh": "被誉为“世纪工程”的平陆运河(Pinglu Canal)位于广西壮族自治区，全长约 134 公里。在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。这条连接河流与海洋的运河可以将中国西南地区的货物直接运往海外市场，大幅度缩短了运输距离，显著降低了运输成本。运河的开通不仅带动沿线经济发展，还为当地居民创造了更多就业机会。作为一项重要的基础设施工程，平陆运河进一步增强了中国西南地区与世界之间的联系，为该地区对外开放注入了新活力。", "en": "The Pinglu Canal, hailed as the \"project of the century\", is located in the Guangxi Zhuang Autonomous Region, with a total length of about 134 kilometers. During the construction of the canal from 2022 to 2026, the local government attached great importance to ecological protection and took a series of measures to reduce the impact of construction on the environment and wildlife. This canal, which links rivers with the sea, can ship goods from southwestern China directly to overseas markets, considerably shortening the transport distance and significantly reducing the transport costs. The opening of the canal has not only promoted economic development along the route, but also created more job opportunities for local residents. The Pinglu Canal, a key infrastructure project, has further strengthened the connection between southwestern China and the world, injecting new vitality into the opening-up of this region."}, {"teacher": "梁伟", "n": 2, "title": "智慧养老", "zh": "近年来，随着老龄化社会的到来，养老服务受到广泛关注。为了让老年人安享晚年，越来越多的智能产品走进了他们的生活。智能手表等设备能够实时监测老人的健康状况，在发现异常时通知家人和社区。社区搭建的养老服务平台，让老人足不出户就能预约上门护理、助餐等服务。智能机器人能提醒老人按时服药，还能与他们聊天，缓解独居生活的孤独。这些科技产品不仅减轻了他们子女的照护负担，也显著提升了他们的生活质量，在养老服务中发挥着重要作用。科技与养老服务的深度融合，为这一领域的高质量发展注入了新动能。", "en": "In recent years, with the arrival of an aging society, elderly care services have received widespread attention. In order to enable senior citizens to enjoy a happy life in their later years, an increasing number of smart products have entered their life. Devices such as smart watches can monitor elderly people's health status in real time, informing their family and the community when something unusual is found. The elderly care service platforms built by communities allow elderly people to book services like home care and meal assistance without leaving their homes. Intelligent robots can remind the elderly to take medicine on time and chat with them, easing the loneliness of living alone. These technological products have not only reduced their children's care burden, but also considerably improved their quality of life, playing a significant role in elderly care services. The deep integration of technology and elderly care services has injected new impetus into the high-quality development of this sector."}, {"teacher": "梁伟", "n": 3, "title": "长征精神", "zh": "长征精神(Long March spirit)是中华民族的宝贵精神财富，深深植根于中国人民的心中，是激励人们不畏艰难、奋勇前进的强大力量。1934 年至 1936 年，红军战士跨越万水千山，在极其艰苦的条件下坚持前进，最终胜利完成长征。如今，长征沿线已建起纪念馆，也保存了众多历史遗址，成为了解革命历史的重要场所。近年来，红色旅游逐渐兴起，越来越多的游客参观革命老区，体验红色文化，感受长征精神。在新时代，我们仍要弘扬长征精神，保持坚定的信念，为实现民族复兴(rejuvenation)的中国梦不懈努力。", "en": "The Long March spirit, a precious spiritual treasure of the Chinese nation, is deeply rooted in the Chinese people's hearts, serving as a strong force that inspires people to fear no hardships and move forward bravely. From 1934 to 1936, the Red Army soldiers crossed numerous rivers and mountains, kept moving forward under extremely hard conditions, and finally successfully completed the Long March. Nowadays, memorial halls have been built and many historical sites have been preserved along the route, becoming important places for learning about revolutionary history. In recent years, red tourism has gradually gained popularity, with an increasing number of tourists visiting old revolutionary base areas to experience red culture and feel the Long March spirit. In the new era, we should still carry forward the Long March spirit, keep firm beliefs, and make relentless efforts to realize the Chinese Dream of national rejuvenation."}, {"teacher": "梁伟", "n": 4, "title": "科创焕新春", "zh": "春节是中华民族最重要的传统节日，已列入人类非物质文化遗产名录(Representative List of the Intangible Cultural Heritage of Humanity)，承载着深厚的民族文化底蕴，彰显着国人的文化自信。近些年，数字技术为这一古老节日注入全新活力。春节联欢晚会借助先进影像技术和人工智能，带给观众一场绝佳体验。网络平台还可以展示传统戏曲与手工技艺，让全国民众足不出户便能感受浓厚年味。数字科技与传统节日的融合，既能更好地保护民俗文化，也能拓宽传播渠道，这对增强文化认同具有重要意义。", "en": "The Spring Festival, the most important traditional festival of the Chinese nation, has been included in the Representative List of the Intangible Cultural Heritage of Humanity, carrying profound national cultural depth and demonstrating the Chinese people's cultural confidence. In recent years, digital technology has injected new vitality into this ancient festival. With advanced imaging technology and artificial intelligence, the Spring Festival Gala brings audiences a remarkable experience. In addition, online platforms can display traditional operas and handicraft skills, allowing people nationwide to feel the strong festive atmosphere without leaving their homes. The integration of digital technology and traditional festivals can not only better preserve folk culture but also expand communication channels, which plays a significant role in strengthening cultural identity."}, {"teacher": "梁伟", "n": 5, "title": "中医药", "zh": "中医药(Traditional Chinese Medicine)是中华传统文化的重要瑰宝，历经数千年的传承与发展，形成了一套完整的诊断与治疗方法。它以阴阳五行为根基，通过望、闻(auscultation and olfaction)、问、切(pulse-taking)的四诊手段判断病情。如今，中医药在传承经典诊疗技艺的同时不断融合现代医学技术，在疾病预防、健康养护等领域展现出独特优势。中医药的国际化传播不仅为全球卫生治理做出了贡献，也成为中国与外国之间文化交流的重要纽带。", "en": "With thousands of years of inheritance and development, Traditional Chinese Medicine, a key treasure of traditional Chinese culture, has formed a complete set of diagnostic and therapeutic methods. Based on yin-yang and the five elements, it diagnoses diseases through four diagnostic methods including inspection, auscultation and olfaction, inquiry and pulse-taking. Nowadays, while passing down classic diagnostic and therapeutic skills, Traditional Chinese Medicine continuously integrates modern medical technology, demonstrating unique advantages in fields such as disease prevention and health maintenance. The international spread of TCM has not only made significant contributions to global health governance, but also become an important bond for cultural exchange between China and foreign countries."}, {"teacher": "梁伟", "n": 6, "title": "光伏产业", "zh": "近年来，中国光伏产业(photovoltaic industry)实现了跨越式发展，产业链规模与核心技术水平均稳居全球首位。中国光伏组件占据全球七成以上的市场份额，覆盖大型地面电站、分布式发电、民用储能等多个应用领域。凭借持续的研发投入，中国光伏产品的成本已大幅下降，为全球清洁能源的普及提供了有力支撑。光伏产业的发展不仅助力中国稳步推进双碳目标，也为全球能源转型与气候治理做出重大贡献。", "en": "In recent years, China's photovoltaic industry has achieved leapfrog development, with its industrial chain scale and core technology level both ranking first in the world. Accounting for more than 70% of the global market share, China's PV modules cover a wide range of application fields including large-scale ground power stations, distributed power generation and civilian energy storage. Through the investment of continuous research and development, the cost of China's photovoltaic products has dropped significantly, which has provided strong support for the popularization of clean energy worldwide. The development of the PV industry not only helps China steadily advance the dual carbon goals, but also makes significant contributions to global energy transition and climate governance."}, {"teacher": "瑞斯拜", "n": 1, "title": "中国传统家训", "zh": "中国传统家训记录了长辈对后代的期望，内容常涉及勤奋、诚信、节俭和待人处事。它们既是家庭教育材料，也为了解过去的社会生活提供了线索。不同家训产生于不同环境，其中某些观念具有时代局限，不能不加分析地应用于今天。现代家庭在借鉴传统时，可以重视尊重他人、承担责任等原则，同时鼓励孩子独立思考和表达意见。家庭教育的效果不仅取决于说了什么，也取决于成年人如何在生活中示范。", "en": "Traditional Chinese family precepts record the expectations that elders held for later generations, and their content often concerns diligence, integrity, thrift and how to deal with others. They are both materials for family education and clues for understanding social life in the past. Different precepts emerged in different circumstances, and some of the ideas in them bear the limitations of their times, so they cannot be applied to the present without analysis. In drawing on tradition, modern families can value principles such as respecting others and taking responsibility, while encouraging children to think independently and express their views. The effectiveness of family education depends not only on what is said but also on how adults set an example in daily life."}, {"teacher": "瑞斯拜", "n": 2, "title": "人形机器人", "zh": "近年来，人形机器人已成为全球科技竞争的新焦点。与普通工业机器人不同，人形机器人拥有与人类相似的外形和运动能力，能够适应为人类设计的各种环境和工具。在中国，人形机器人正加速从实验室走向实际应用，在养老陪护、危险环境作业、教育展示等场景中展现出巨大潜力。人形机器人的核心挑战在于运动控制、感知交互与能源续航等技术的深度融合。随着人工智能和高端制造技术的不断突破，人形机器人有望成为未来智能社会的重要组成部分，深刻改变人们的生产生活方式。", "en": "In recent years, humanoid robots have become a new focus of global technological competition. Unlike ordinary industrial robots, humanoid robots have a human-like appearance and movement capability, enabling them to adapt to the various environments and tools designed for humans. In China, humanoid robots are speeding up their transition from laboratories to practical applications, showing enormous potential in scenarios such as elderly care, operations in hazardous environments and educational exhibitions. The core challenge for humanoid robots lies in the deep integration of technologies such as motion control, perception and interaction, and energy endurance. With continuous breakthroughs in artificial intelligence and high-end manufacturing, humanoid robots are expected to become an important part of the future intelligent society and to profoundly change the way people produce and live."}, {"teacher": "瑞斯拜", "n": 3, "title": "县城的作用", "zh": "县城在中国城乡发展中承担着连接周边乡村与较大城市的作用。农产品在这里集散，居民也能在县城获得教育、医疗和商业服务。与单纯扩大建筑面积相比，完善就业机会和公共设施更能增强县城的吸引力。一些地方根据当地产业特点发展加工、物流和技术培训，使乡村居民不必远离家庭也能获得工作。与此同时，县城发展需要把人口变化、财政能力和居民实际需求结合起来，形成能够长期维持的建设与管理方式。", "en": "County towns play a role in China's urban-rural development by connecting the surrounding countryside with larger cities. Agricultural products are gathered and distributed here, and residents can also obtain education, medical care and commercial services in county towns. Compared with simply expanding building areas, improving employment opportunities and public facilities is more effective in enhancing the appeal of county towns. Some places have developed processing, logistics and technical training in line with local industrial features, enabling rural residents to find work without moving far from their families. At the same time, the development of county towns requires combining population changes, fiscal capacity and the actual needs of residents, so as to form approaches to construction and management that can be sustained over the long term."}, {"teacher": "瑞斯拜", "n": 4, "title": "长征", "zh": "长征是中国共产党领导的中国工农红军在 1934 年至 1936 年间进行的一次伟大战略转移。长征途中，红军将士穿越了荒无人烟的雪山草地，跨越了十余个省，行程约两万五千里。长征的胜利，不仅保存了中国革命的有生力量，更铸就了伟大的长征精神。这种精神是中华民族百折不挠的民族精神的最高体现，也是激励中国人民不断前进的强大力量。如今，长征精神依然激励着中国人克服各种困难，为实现中华民族的伟大复兴而努力奋斗。", "en": "The Long March was a great strategic transfer carried out between 1934 and 1936 by the Chinese Workers' and Peasants' Red Army under the leadership of the Communist Party of China. On the way, the Red Army soldiers crossed uninhabited snow-capped mountains and marshlands, passed through more than ten provinces and covered a distance of about 25,000 li. The victory of the Long March not only preserved the effective forces of the Chinese revolution but also forged the great Long March spirit. This spirit is the highest embodiment of the Chinese nation's indomitable character and a powerful force that inspires the Chinese people to keep moving forward. Today, the Long March spirit still inspires the Chinese people to overcome all kinds of difficulties and strive for the great rejuvenation of the Chinese nation."}, {"teacher": "瑞斯拜", "n": 5, "title": "人工智能与实体经济", "zh": "近年来，人工智能技术的突破性进展正在深刻重塑中国的制造业与服务业。越来越多的传统企业正加速数字化转型，利用智能机器人和大数据分析来优化生产流程、提高产品质量并降低运营成本。与此同时，人工智能也在医疗诊断、智慧农业和金融服务等领域展现出巨大潜力。通过将科技创新与实体经济深度融合，中国正致力于培育新质生产力，为经济高质量发展提供强劲动力。", "en": "In recent years, breakthrough progress in artificial intelligence technology has been profoundly reshaping China's manufacturing and service industries. A growing number of traditional enterprises are accelerating their digital transformation, using intelligent robots and big data analysis to optimize production processes, improve product quality and reduce operating costs. Meanwhile, artificial intelligence has also shown enormous potential in fields such as medical diagnosis, smart agriculture and financial services. By deeply integrating technological innovation with the real economy, China is committed to cultivating new quality productive forces and providing strong momentum for high- quality economic development."}];
+const ITEMS = TRANS.map((x, i) => Object.assign({}, x, {
+  id: "t" + (i + 1), kind: "trans", subtitle: "",
+  source: x.zh, target: x.en, sourceLabel: "中文原文", targetLabel: "参考译文",
+  extra: []
+})).concat(ESSAY.map((x, i) => Object.assign({}, x, {
+  id: "e" + (i + 1), kind: "essay",
+  source: x.prompt, target: x.sample, sourceLabel: "题目要求", targetLabel: "参考范文",
+  extra: [{ title: "中文翻译", text: x.zh, zh: true }].concat(
+    (x.phrases && x.phrases.length) ? [{ title: "固定搭配", list: x.phrases }] : []
+  )
+})));
 
-/* ================= 状态（v2：间隔调度 + 错题本 + 计划） ================= */
-const KEY = "cet6-cram-2026-12";
-const GAP = [8 * 60 * 1000, 45 * 60 * 1000, 6 * 60 * 60 * 1000]; // 不会 / 模糊 / 会了
-const DEFAULTS = { ratings: {}, theme: "light", p0: false, wrong: [], reviews: 0, plan: {} };
+const $ = s => document.querySelector(s);
+const list = $("#list");
+const state = { type: "all", teacher: "all" };
+const DRAFT_KEY = "cet6-practice-v1";
+let drafts = {};
+try { drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}"); } catch(e){ drafts = {}; }
 
-let storageOK = true;
-let state = loadState();
-let queue = [], qi = 0, cardOpen = false, hintOn = false;
-let quiz = null;
-const view = { tab: "home", subject: "all", forceAll: false, predTeacher: "all" };
-
-function freshState(){
-  return { ratings: {}, theme: "light", p0: false, wrong: [], reviews: 0, plan: {} };
+function saveDrafts(){
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch(e){}
 }
-function loadState(){
-  const s = freshState();
-  try{
-    const raw = localStorage.getItem(KEY);
-    if(raw){
-      const parsed = JSON.parse(raw);
-      Object.assign(s, parsed);
-      const nr = {};
-      Object.keys(s.ratings || {}).forEach(id=>{
-        const v = s.ratings[id];
-        nr[id] = (typeof v === "number") ? { r: v, due: 0, n: 1 } : v;
-      });
-      s.ratings = nr;
-      if(!Array.isArray(s.wrong)) s.wrong = [];
-      if(!s.plan) s.plan = {};
-      if(typeof s.reviews !== "number") s.reviews = 0;
-    }
-  }catch(e){ storageOK = false; }
-  return s;
-}
-function saveState(){
-  if(!storageOK) return;
-  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ storageOK = false; }
-}
-
-const CARDS = [
-  ...DATA.writing.map(c => Object.assign({}, c, { kind: "writing" })),
-  ...DATA.translation.map(c => Object.assign({}, c, { kind: "translation" }))
-];
-const TOTAL = CARDS.length;
-
-const PLAN = [
-  { id: "p1", t: "今晚 20:00", d: "新学 P0 八张：先在心里回想，再展开评分" },
-  { id: "p2", t: "今晚睡前 30 分钟", d: "过一遍到期卡 + 朗读万能句，然后去睡（睡眠会帮你固化）" },
-  { id: "p3", t: "明早 09:00", d: "复习到期 + 自测 20 题，错题自动入库" },
-  { id: "p4", t: "12/12 考前 2 小时", d: "只看速览和方法页，不写新题" }
-];
-
-/* ================= 工具 ================= */
-const $ = sel => document.querySelector(sel);
-const app = $("#app");
-
-function shuffle(arr){
-  const a = arr.slice();
-  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  return a;
-}
-function stars(n){ return "★".repeat(n) + "☆".repeat(5-n); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function attr(s){ return esc(s).replace(/"/g,"&quot;"); }
-function norm(s){ return String(s).toLowerCase().trim().replace(/[.,!?;:'"“”‘’]/g,"").replace(/\s+/g," "); }
-function rec(id){ return state.ratings[id]; }
-function rOf(id){ const x = rec(id); return x ? x.r : -1; }
-function isDue(c, now){ const x = rec(c.id); return !!(x && x.due <= now); }
-function mask(s){
-  return String(s).replace(/[A-Za-z][A-Za-z'-]*/g, w => w.length <= 3 ? w : w[0] + "_".repeat(Math.min(w.length - 1, 10)));
-}
 function speak(text, lang){
   if(!("speechSynthesis" in window)) return;
   try{
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang || "en-US";
-    u.rate = (lang === "zh-CN") ? 0.95 : 0.88;
+    u.rate = lang === "zh-CN" ? 0.95 : 0.88;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
 
-function counts(){
-  const now = Date.now();
-  let known = 0, due = 0, unseen = 0;
-  CARDS.forEach(c=>{
-    const x = rec(c.id);
-    if(!x){ unseen++; return; }
-    if(x.r === 2) known++;
-    if(x.due <= now) due++;
-  });
-  return { known, due, unseen, wrong: state.wrong.length };
+function modeOf(id){ return (drafts[id] && drafts[id].mode) || "dictation"; }
+function textOf(id){ return (drafts[id] && drafts[id].text) || ""; }
+
+function countUnits(item, text){
+  if(item.kind === "essay") return (text.match(/[A-Za-z][A-Za-z'-]*/g) || []).length + " 词";
+  return text.replace(/\s/g, "").length + " 字";
 }
 
-function weakCards(n){
-  const score = id => { const r = rOf(id); return r === -1 ? 1.4 : r === 0 ? 3 : r === 1 ? 2 : 0; };
-  return CARDS.slice().sort((a,b)=>{
-    const d = score(b.id) - score(a.id);
-    if(d) return d;
-    return b.stars - a.stars;
-  }).slice(0, n);
-}
+function cardHTML(item){
+  const mode = modeOf(item.id);
+  const text = textOf(item.id);
+  const showRef = mode === "copy";
+  const extra = item.extra.map(e=>{
+    if(e.list){
+      return `<details><summary>${esc(e.title)}（${e.list.length} 条）</summary>
+        <ul class="phrases">${e.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
+    }
+    return `<details><summary>${esc(e.title)}</summary>
+      <p class="extra-zh">${esc(e.text)}</p></details>`;
+  }).join("");
 
-function buildList(){
-  let list = CARDS.filter(c => view.subject === "all" || c.kind === view.subject);
-  if(state.p0) list = list.filter(c => c.level === "P0");
-  return list;
-}
-function interleave(list){
-  const w = list.filter(x => x.kind === "writing");
-  const t = list.filter(x => x.kind === "translation");
-  const out = [];
-  while(w.length || t.length){
-    if(w.length && (out.length % 2 === 0 || !t.length)) out.push(w.shift());
-    else if(t.length) out.push(t.shift());
-    else out.push(w.shift());
-  }
-  return out;
-}
-function buildQueue(){
-  const list = buildList();
-  const now = Date.now();
-  const due = list.filter(c => isDue(c, now)).sort((a,b)=> rec(a.id).due - rec(b.id).due);
-  const fresh = shuffle(list.filter(c => !rec(c.id)));
-  const later = list.filter(c => rec(c.id) && rec(c.id).due > now).sort((a,b)=> rec(a.id).due - rec(b.id).due);
-  let base = due.concat(fresh);
-  if(view.forceAll) base = due.concat(fresh).concat(later);
-  if(!base.length) base = later;
-  queue = interleave(base);
-  qi = 0;
-}
-
-/* ================= 路由 ================= */
-function setTab(tab){
-  view.tab = tab;
-  if(tab === "study"){ buildQueue(); cardOpen = false; hintOn = false; }
-  if(tab === "quiz" && (!quiz || quiz.stage === "result")) quiz = { stage: "start" };
-  render();
-  window.scrollTo(0, 0);
-}
-function render(){
-  if(view.tab === "home") renderHome();
-  else if(view.tab === "study") renderStudy();
-  else if(view.tab === "quiz") renderQuiz();
-  else if(view.tab === "pred") renderPred();
-  else if(view.tab === "methods") renderMethods();
-  else renderReview();
-  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === view.tab));
-}
-
-/* ================= 首页 ================= */
-function renderHome(){
-  const c = counts();
-  const pct = Math.round(c.known / TOTAL * 100);
-  const p0 = CARDS.filter(x => x.level === "P0");
-  app.innerHTML = `
-    <section class="hero">
-      <div class="lab">距 2026.12.12 六级笔试</div>
-      <div class="big" id="heroCd">--:--:--</div>
-      <div class="sub">15:00 开考 · 先写译，再阅读</div>
-    </section>
-
-    <div class="stat-grid">
-      <div class="stat"><b>${c.known}</b><span>已掌握</span></div>
-      <div class="stat"><b>${c.due}</b><span>待复习</span></div>
-      <div class="stat"><b>${c.wrong}</b><span>错题</span></div>
-    </div>
-
-    <div class="card" style="padding:16px">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <b style="font-size:13px">总进度</b><span class="small muted">${c.known} / ${TOTAL} · ${pct}%</span>
-      </div>
-      <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="small muted" style="margin-top:8px">${storageOK ? "进度自动保存在本机浏览器" : "当前浏览器禁止本地存储，进度不会保存"}</div>
-    </div>
-
-    <div class="quick">
-      <button class="btn primary" data-act="smart">智能复习（到期 ${c.due} · 新卡 ${c.unseen}）</button>
-      <button class="btn" data-act="all">强制过全部 ${TOTAL} 张</button>
-      <button class="btn" data-act="quiz">自测 10 题</button>
-    </div>
-
-    <div class="section-title">今晚到考前</div>
-    <div class="plan">
-      ${PLAN.map(p=>`
-        <button class="plan-item ${state.plan[p.id] ? "done" : ""}" data-plan="${p.id}">
-          <span class="tick">${state.plan[p.id] ? "✓" : ""}</span>
-          <span><b>${p.t}</b><span>${p.d}</span></span>
-        </button>`).join("")}
-    </div>
-
-    <div class="section-title">最该先补的三张</div>
-    <div class="check-list">
-      ${weakCards(3).map(x=>{
-        const r = rOf(x.id);
-        const label = r === 2 ? "已掌握" : r === 1 ? "模糊" : r === 0 ? "不会" : "未学";
-        return `<button class="weak-item" data-open="${x.id}">
-          <span class="pill ${x.kind === "writing" ? "amber" : "blue"}">${x.kind === "writing" ? "作文" : "翻译"}</span>
-          <span>${esc(x.topic)}</span>
-          <span class="go">${label} ›</span>
-        </button>`;
-      }).join("")}
-    </div>
-
-    <div class="section-title">P0 清单 · 八张</div>
-    <div class="check-list">
-      ${p0.map(x=>{
-        const r = rOf(x.id);
-        const label = r === 2 ? "会了" : r === 1 ? "再看看" : "未学";
-        return `<button class="check-item" data-state="${r}" data-open="${x.id}">
-          <span class="dot"></span>
-          <span>${esc(x.topic)}</span>
-          <span class="pill ${x.kind === "writing" ? "amber" : "blue"}">${x.kind === "writing" ? "作文" : "翻译"}</span>
-          <span class="go">${label} ›</span>
-        </button>`;
-      }).join("")}
-    </div>
-
-    <div style="text-align:center;margin-top:22px">
-      <button class="btn ghost small" data-act="reset">重置全部进度</button>
-    </div>
-  `;
-  bindHome();
-  tick();
-}
-
-function bindHome(){
-  app.querySelectorAll("[data-act]").forEach(b=>{
-    b.addEventListener("click", ()=>{
-      const a = b.dataset.act;
-      if(a === "smart"){ view.forceAll = false; state.p0 = false; saveState(); view.subject = "all"; setTab("study"); }
-      if(a === "all"){ view.forceAll = true; state.p0 = false; saveState(); view.subject = "all"; setTab("study"); }
-      if(a === "quiz"){ quiz = { stage: "start" }; setTab("quiz"); }
-      if(a === "reset"){
-        if(confirm("确定清空所有背诵进度和错题？")){ state.ratings = {}; state.wrong = []; state.reviews = 0; state.plan = {}; saveState(); render(); }
-      }
-    });
-  });
-  app.querySelectorAll("[data-plan]").forEach(b=>{
-    b.addEventListener("click", ()=>{
-      const id = b.dataset.plan;
-      state.plan[id] = !state.plan[id];
-      saveState(); renderHome();
-    });
-  });
-  app.querySelectorAll("[data-open]").forEach(b=>{
-    b.addEventListener("click", ()=>{
-      const id = b.dataset.open;
-      state.p0 = false; view.forceAll = true; view.subject = "all"; saveState();
-      queue = buildList();
-      const idx = queue.findIndex(x => x.id === id);
-      qi = idx >= 0 ? idx : 0;
-      view.tab = "study"; cardOpen = false; hintOn = false;
-      render();
-    });
-  });
-}
-
-/* ================= 背诵 ================= */
-function cardBody(c){
-  const show = s => hintOn ? mask(s) : s;
-  if(c.kind === "writing"){
-    return `
-      <h4>三段提纲</h4>
-      <ol class="outline">${c.outline.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
-      <h4>高分表达${hintOn ? "（首字母提示中）" : ""}</h4>
-      <div class="phrases">
-        ${c.phrases.map(([en,zh])=>`<div class="phrase"><b>${esc(show(en))}</b><span>${esc(zh)}</span></div>`).join("")}
-      </div>
-      <h4>万能句</h4>
-      <blockquote>${esc(c.key)}</blockquote>
-      <button class="speak" data-speak="${attr(c.key)}">🔊 朗读万能句</button>
-      ${c.tip ? `<p class="tip">💡 ${esc(c.tip)}</p>` : ""}
-    `;
-  }
   return `
-    <h4>核心术语${hintOn ? "（首字母提示中）" : ""}</h4>
-    <div class="phrases">
-      ${c.terms.map(([en,zh])=>`<div class="phrase"><b>${esc(show(en))}</b><span>${esc(zh)}</span></div>`).join("")}
+  <article class="card item ${showRef ? "show-ref" : ""}" data-id="${item.id}" data-mode="${mode}">
+    <div class="item-head">
+      <span class="pill ${item.teacher === "梁伟" ? "amber" : "blue"}">${esc(item.teacher)}</span>
+      <span class="badge">${item.kind === "trans" ? "翻译" : "作文"} · 预测 ${item.n}</span>
+      <span class="badge">${esc(item.title)}</span>
+      <span class="sp"></span>
+      <button class="speak" data-act="speak-zh" data-text="${attr(item.source)}">🔊 原文</button>
+      <button class="speak" data-act="speak-en" data-text="${attr(item.target)}">🔊 范文</button>
     </div>
-    <h4>参考译文</h4>
-    ${c.sentences.map(([zh,en])=>`
-      <p class="small muted" style="margin:8px 0 2px">${esc(zh)}</p>
-      <blockquote>${esc(en)}</blockquote>
-      <button class="speak" data-speak="${attr(en)}">🔊 朗读译文</button>
-    `).join("")}
-    ${c.pitfall ? `<p class="tip">⚠️ ${esc(c.pitfall)}</p>` : ""}
-  `;
-}
+    <h2>${esc(item.title)}</h2>
+    ${item.subtitle ? `<p class="sub">${esc(item.subtitle)}</p>` : ""}
+    <div class="label">${esc(item.sourceLabel)}</div>
+    <p class="source ${item.kind === "essay" ? "en" : ""}">${esc(item.source)}</p>
 
-function renderStudy(){
-  if(!queue.length) buildQueue();
-  const c = queue[qi];
-  if(!c) return renderDone();
-
-  const isW = c.kind === "writing";
-  const x = rec(c.id);
-  const cts = counts();
-  const front = isW
-    ? `<p class="open">${esc(c.open)}</p><button class="speak" data-speak="${attr(c.open)}">🔊 朗读首句</button>`
-    : c.prompt.map(p => `<p class="zh-prompt">${esc(p)}</p>`).join("");
-
-  app.innerHTML = `
-    <div class="seg" id="seg">
-      <button data-subject="all" class="${view.subject === "all" ? "on" : ""}">全部</button>
-      <button data-subject="writing" class="${view.subject === "writing" ? "on" : ""}">作文</button>
-      <button data-subject="translation" class="${view.subject === "translation" ? "on" : ""}">翻译</button>
-    </div>
-    <div class="study-top">
-      <label class="switch"><input type="checkbox" id="p0only" ${state.p0 ? "checked" : ""}> 只看 P0</label>
-      <span class="counter">${qi + 1} / ${queue.length}</span>
-    </div>
-    <div class="study-meta">
-      <span class="badge hot">到期 ${cts.due}</span>
-      <span class="badge">新卡 ${cts.unseen}</span>
-      <span class="badge">第 ${x ? (x.n || 0) + 1 : 1} 次见面</span>
-    </div>
-
-    <article class="card study-card ${cardOpen ? "open" : ""}" id="studyCard">
-      <div class="sc-top">
-        <span class="pill ${isW ? "amber" : "blue"}">${isW ? "作文" : "翻译"}</span>
-        <span class="pill ${c.level === "P0" ? "red" : "green"}">${c.level}</span>
-        <span class="stars">${stars(c.stars)}</span>
+    <div class="practice">
+      <div class="modebar">
+        <button class="mode ${mode === "copy" ? "on" : ""}" data-act="mode" data-mode="copy">抄写</button>
+        <button class="mode ${mode === "dictation" ? "on" : ""}" data-act="mode" data-mode="dictation">默写</button>
+        <button class="mode ${mode === "free" ? "on" : ""}" data-act="mode" data-mode="free">自由写</button>
+        <span class="sp"></span>
+        <button class="mini" data-act="reveal">显示原文</button>
+        <button class="mini" data-act="clear">清空</button>
       </div>
-      <h2>${esc(c.topic)}</h2>
-      ${front}
-      <div class="reveal-row">
-        <button class="btn" id="revealBtn">${cardOpen ? "收起" : "显示" + (isW ? "提纲与表达" : "术语与译文")} <span class="kbd">空格</span></button>
-        <button class="btn hintbtn" id="hintBtn">${hintOn ? "关闭提示" : "首字母"}</button>
-      </div>
-      <div class="sc-body"><div><div class="sc-inner">${cardBody(c)}</div></div></div>
-      <div class="rate">
-        <button class="btn" data-r="0" ${cardOpen ? "" : "disabled"}>不会 <span class="kbd">1</span></button>
-        <button class="btn" data-r="1" ${cardOpen ? "" : "disabled"}>模糊 <span class="kbd">2</span></button>
-        <button class="btn" data-r="2" ${cardOpen ? "" : "disabled"}>会了 <span class="kbd">3</span></button>
-      </div>
-      <div class="rate-gate" id="rateGate">${cardOpen ? "按真实情况评分：不会 8 分钟后再见，模糊 45 分钟，会了 6 小时后" : "先在心里过一遍 → 展开答案 → 再评分"}</div>
-    </article>
 
-    <div class="nav-row">
-      <button class="btn ghost" id="prevBtn" ${qi === 0 ? "disabled" : ""}>← 上一个</button>
-      <button class="btn ghost" id="skipBtn">跳过 →</button>
+      <div class="ref">
+        <div class="label">${esc(item.targetLabel)}</div>
+        <p class="ref-text" data-role="ref">${esc(item.target)}</p>
+      </div>
+
+      <textarea data-role="input" placeholder="${item.kind === "trans" ? "先自己译一遍，卡住再点「显示原文」。" : "按题目要求写 150–200 词，写完点「检查默写」对照范文。"}">${esc(text)}</textarea>
+
+      <div class="pfoot">
+        <span class="count" data-role="count">${countUnits(item, text)}</span>
+        <button class="btn primary check" data-act="check">检查默写</button>
+      </div>
+      <div class="result" data-role="result"></div>
     </div>
-  `;
 
-  $("#seg").addEventListener("click", e=>{
-    const b = e.target.closest("button[data-subject]");
-    if(!b) return;
-    view.subject = b.dataset.subject;
-    buildQueue(); cardOpen = false; hintOn = false; renderStudy();
-  });
-  $("#p0only").addEventListener("change", e=>{
-    state.p0 = e.target.checked; saveState();
-    buildQueue(); cardOpen = false; hintOn = false; renderStudy();
-  });
-  $("#revealBtn").addEventListener("click", e=>{ e.stopPropagation(); toggleCard(); });
-  $("#hintBtn").addEventListener("click", e=>{
-    e.stopPropagation();
-    hintOn = !hintOn;
-    renderStudy();
-  });
-  $("#studyCard").addEventListener("click", e=>{
-    if(e.target.closest(".reveal-row") || e.target.closest(".rate")) return;
-    if(!cardOpen) toggleCard();
-  });
-  app.querySelectorAll(".rate [data-r]").forEach(b=>{
-    b.addEventListener("click", ()=> rate(Number(b.dataset.r)));
-  });
-  $("#prevBtn").addEventListener("click", ()=>{ if(qi > 0){ qi--; cardOpen = false; hintOn = false; renderStudy(); } });
-  $("#skipBtn").addEventListener("click", ()=>{ qi++; cardOpen = false; hintOn = false; renderStudy(); });
-  app.querySelectorAll("[data-speak]").forEach(b=>{
-    b.addEventListener("click", e=>{ e.stopPropagation(); speak(b.dataset.speak); });
-  });
+    ${extra}
+  </article>`;
 }
 
-function toggleCard(){
-  cardOpen = !cardOpen;
-  const card = $("#studyCard");
-  if(card) card.classList.toggle("open", cardOpen);
-  const c = queue[qi];
-  const isW = c && c.kind === "writing";
-  const btn = $("#revealBtn");
-  if(btn) btn.innerHTML = (cardOpen ? "收起" : "显示" + (isW ? "提纲与表达" : "术语与译文")) + ' <span class="kbd">空格</span>';
-  document.querySelectorAll(".rate [data-r]").forEach(b=>{ b.disabled = !cardOpen; });
-  const gate = $("#rateGate");
-  if(gate) gate.textContent = cardOpen
-    ? "按真实情况评分：不会 8 分钟后再见，模糊 45 分钟，会了 6 小时后"
-    : "先在心里过一遍 → 展开答案 → 再评分";
+function updateSummary(){
+  const visible = ITEMS.filter(x =>
+    (state.type === "all" || x.kind === state.type) &&
+    (state.teacher === "all" || x.teacher === state.teacher)
+  ).length;
+  const done = ITEMS.filter(x => (textOf(x.id) || "").trim().length > 0).length;
+  $("#summary").textContent = `当前 ${visible} 篇 · 已动笔 ${done} / ${ITEMS.length}`;
 }
 
-function rate(r){
-  if(!cardOpen) return;
-  const c = queue[qi];
-  if(!c) return;
-  const prev = rec(c.id);
-  const nextN = (prev && prev.n ? prev.n : 0) + 1;
-  state.ratings[c.id] = { r: r, due: Date.now() + GAP[r], n: nextN };
-  state.reviews = (state.reviews || 0) + 1;
-  saveState();
-  qi++; cardOpen = false; hintOn = false;
-  renderStudy();
+function render(){
+  const items = ITEMS.filter(x =>
+    (state.type === "all" || x.kind === state.type) &&
+    (state.teacher === "all" || x.teacher === state.teacher)
+  );
+  $("#typeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
+  $("#teacherSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.teacher === state.teacher));
+  updateSummary();
+  list.innerHTML = items.length ? items.map(cardHTML).join("") : `<div class="empty">没有匹配的内容</div>`;
 }
 
-function renderDone(){
-  const c = counts();
-  app.innerHTML = `
-    <div class="card done">
-      <div class="muted small">本轮完成</div>
-      <div class="big">🎉</div>
-      <p style="margin:6px 0 2px">已掌握 <b>${c.known}</b> / ${TOTAL}</p>
-      <p class="muted small">待复习 ${c.due} · 错题 ${c.wrong}</p>
-      <div style="display:grid;gap:8px;margin-top:18px">
-        <button class="btn primary wide" data-act="again">再来一轮（优先到期/未掌握）</button>
-        <button class="btn wide" data-act="goQuiz">去做 10 道自测</button>
-        <button class="btn ghost wide" data-act="home">回首页</button>
-      </div>
-    </div>
-  `;
-  app.querySelector('[data-act="again"]').addEventListener("click", ()=>{ buildQueue(); cardOpen = false; hintOn = false; renderStudy(); });
-  app.querySelector('[data-act="goQuiz"]').addEventListener("click", ()=>{ quiz = { stage: "start" }; setTab("quiz"); });
-  app.querySelector('[data-act="home"]').addEventListener("click", ()=> setTab("home"));
+/* ---- 默写检查 ---- */
+function tokenize(s){
+  return (String(s).toLowerCase().match(/[a-z][a-z'-]*/g) || []);
 }
-
-/* ================= 自测 ================= */
-function termPool(){
-  const seen = new Set(); const out = [];
-  CARDS.forEach(c => (c.terms || []).concat(c.phrases || []).forEach(([en,zh])=>{
-    if(!seen.has(en)){ seen.add(en); out.push({ en: en, zh: zh, topic: c.topic }); }
-  }));
-  return out;
-}
-function makeTermQ(term, pool){
-  const others = shuffle(pool.filter(x => x.en !== term.en)).slice(0, 3);
-  const options = shuffle([term].concat(others));
-  return { type: "term", prompt: term.zh, answer: term.en, topic: term.topic, options: options.map(o => o.en) };
-}
-function addWrong(item){
-  const key = item.prompt + "|" + item.answer;
-  state.wrong = state.wrong.filter(w => (w.prompt + "|" + w.answer) !== key);
-  state.wrong.unshift(Object.assign({ ts: Date.now() }, item));
-  if(state.wrong.length > 40) state.wrong.length = 40;
-  saveState();
-}
-function startQuiz(n){
-  const pool = termPool();
-  const termCount = Math.min(pool.length, Math.round(n * 0.6));
-  const terms = shuffle(pool).slice(0, termCount).map(t => makeTermQ(t, pool));
-  const closes = shuffle(DATA.cloze).slice(0, Math.max(0, n - terms.length))
-    .map(c => ({ type: "cloze", prompt: c.zh, sentence: c.q, answer: c.a }));
-  quiz = { stage: "play", qs: shuffle(terms.concat(closes)), i: 0, score: 0, wrong: [], answered: false, picked: "" };
-  renderQuiz();
-}
-function startWrongQuiz(){
-  if(!state.wrong.length) return;
-  const pool = termPool();
-  const qs = state.wrong.map(w=>{
-    if(w.type === "term"){
-      const term = pool.find(t => t.en === w.answer) || { en: w.answer, zh: w.prompt, topic: w.topic || "" };
-      return makeTermQ(term, pool);
+function lcsMatched(target, input){
+  const n = target.length, m = input.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for(let i = n - 1; i >= 0; i--){
+    for(let j = m - 1; j >= 0; j--){
+      dp[i][j] = target[i] === input[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
     }
-    return { type: "cloze", prompt: w.prompt, sentence: w.sentence, answer: w.answer };
-  });
-  quiz = { stage: "play", qs: shuffle(qs), i: 0, score: 0, wrong: [], answered: false, picked: "" };
-  renderQuiz();
-}
-
-function renderQuiz(){
-  if(!quiz || quiz.stage === "start") return renderQuizStart();
-  if(quiz.stage === "result") return renderQuizResult();
-
-  const q = quiz.qs[quiz.i];
-  const isTerm = q.type === "term";
-  const progress = `${quiz.i + 1}/${quiz.qs.length}`;
-
-  let body = "";
-  if(isTerm){
-    body = `
-      <div class="q-prompt">${esc(q.prompt)}</div>
-      <div class="small muted">选出对应的英文</div>
-      <div class="options">
-        ${q.options.map(o=>{
-          let cls = "opt";
-          if(quiz.answered){
-            if(o === q.answer) cls += " correct";
-            else if(o === quiz.picked) cls += " wrong";
-          }
-          return `<button class="${cls}" data-opt="${attr(o)}" ${quiz.answered ? "disabled" : ""}>${esc(o)}</button>`;
-        }).join("")}
-      </div>
-    `;
-  }else{
-    body = `
-      <div class="q-prompt">${esc(q.prompt)}</div>
-      <div class="q-sentence">${esc(q.sentence).replace("___", '<span class="blank">＿＿＿</span>')}</div>
-      <div class="input-row">
-        <input id="clozeInput" placeholder="填入缺失的词" autocomplete="off" spellcheck="false"
-          value="${quiz.answered ? attr(quiz.picked || "") : ""}" ${quiz.answered ? "disabled" : ""}>
-        <button class="btn primary" id="submitCloze" ${quiz.answered ? "disabled" : ""}>提交</button>
-      </div>
-    `;
   }
-
-  const ok = quiz.answered && (isTerm ? quiz.picked === q.answer : norm(quiz.picked) === norm(q.answer));
-  const feedback = quiz.answered
-    ? `<div class="feedback ${ok ? "ok" : "no"}">${ok ? "✓ 正确" : "✗ 正确答案：" + esc(q.answer)}</div>`
-    : "";
-
-  app.innerHTML = `
-    <div class="card q-card">
-      <div class="row" style="justify-content:space-between">
-        <span class="q-type">${isTerm ? "术语中译英" : "句子填空"}</span>
-        <span class="small muted">${progress} · 得分 ${quiz.score}</span>
-      </div>
-      ${body}
-      ${feedback}
-      <div class="q-foot">
-        <span class="muted">${quiz.answered ? (ok ? "保持住" : "已加入错题本") : ""}</span>
-        ${quiz.answered ? `<button class="btn primary" id="nextQ">${quiz.i + 1 >= quiz.qs.length ? "看结果" : "下一题"}</button>` : ""}
-      </div>
-    </div>
-  `;
-
-  if(isTerm && !quiz.answered){
-    app.querySelectorAll("[data-opt]").forEach(b=>{
-      b.addEventListener("click", ()=> answer(b.dataset.opt));
-    });
+  const matched = new Array(n).fill(false);
+  let i = 0, j = 0;
+  while(i < n && j < m){
+    if(target[i] === input[j]){ matched[i] = true; i++; j++; }
+    else if(dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
   }
-  if(!isTerm && !quiz.answered){
-    const input = $("#clozeInput");
-    input.focus();
-    const submit = ()=>{ if(input.value.trim()) answer(input.value); };
-    $("#submitCloze").addEventListener("click", submit);
-    input.addEventListener("keydown", e=>{ if(e.key === "Enter") submit(); });
+  return matched;
+}
+function highlight(target, matched){
+  let out = "", last = 0, k = 0;
+  target.replace(/[A-Za-z][A-Za-z'-]*/g, (w, idx) => {
+    out += esc(target.slice(last, idx));
+    out += matched[k] ? esc(w) : `<mark class="miss">${esc(w)}</mark>`;
+    last = idx + w.length; k++;
+    return w;
+  });
+  return out + esc(target.slice(last));
+}
+
+function check(item, card){
+  const ta = card.querySelector('[data-role="input"]');
+  const res = card.querySelector('[data-role="result"]');
+  const input = ta.value.trim();
+  if(!input){
+    res.className = "result bad on";
+    res.textContent = "先写点内容，再检查。";
+    return;
   }
-  if(quiz.answered){
-    $("#nextQ").addEventListener("click", ()=>{
-      if(quiz.i + 1 >= quiz.qs.length){ quiz.stage = "result"; }
-      else { quiz.i++; quiz.answered = false; quiz.picked = ""; }
-      renderQuiz();
-    });
+  const tToks = tokenize(item.target);
+  const iToks = tokenize(input);
+  const matched = lcsMatched(tToks, iToks);
+  const hit = matched.filter(Boolean).length;
+  const recall = Math.round(hit / Math.max(1, tToks.length) * 100);
+  const precision = Math.round(hit / Math.max(1, iToks.length) * 100);
+  const cls = recall >= 85 ? "good" : recall >= 60 ? "mid" : "bad";
+  res.className = "result on " + cls;
+  res.textContent = `原文覆盖 ${recall}%（${hit}/${tToks.length} 词）· 你的内容有效 ${precision}% · ${recall >= 85 ? "很接近了" : recall >= 60 ? "再补一遍红色缺失词" : "差距较大，先抄写一遍再默写"}`;
+  const ref = card.querySelector('[data-role="ref"]');
+  ref.innerHTML = highlight(item.target, matched);
+  card.classList.add("show-ref");
+}
+
+/* ---- 事件 ---- */
+list.addEventListener("input", e => {
+  if(!e.target.matches('[data-role="input"]')) return;
+  const card = e.target.closest(".item");
+  const item = ITEMS.find(x => x.id === card.dataset.id);
+  const text = e.target.value;
+  card.querySelector('[data-role="count"]').textContent = countUnits(item, text);
+  drafts[item.id] = Object.assign({}, drafts[item.id], { text: text });
+  updateSummary();
+  clearTimeout(card._t);
+  card._t = setTimeout(saveDrafts, 300);
+});
+
+list.addEventListener("click", e => {
+  const btn = e.target.closest("[data-act]");
+  if(!btn) return;
+  const card = btn.closest(".item");
+  if(!card) return;
+  const item = ITEMS.find(x => x.id === card.dataset.id);
+  const act = btn.dataset.act;
+
+  if(act === "mode"){
+    const mode = btn.dataset.mode;
+    card.dataset.mode = mode;
+    card.classList.toggle("show-ref", mode === "copy");
+    card.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+    drafts[item.id] = Object.assign({}, drafts[item.id], { mode: mode });
+    saveDrafts();
   }
-}
-
-function answer(val){
-  const q = quiz.qs[quiz.i];
-  const ok = q.type === "term" ? val === q.answer : norm(val) === norm(q.answer);
-  quiz.answered = true;
-  quiz.picked = val;
-  if(ok) quiz.score++;
-  else {
-    quiz.wrong.push({ prompt: q.type === "term" ? q.prompt : q.sentence, answer: q.answer });
-    addWrong(q.type === "term"
-      ? { type: "term", prompt: q.prompt, answer: q.answer, topic: q.topic || "" }
-      : { type: "cloze", prompt: q.prompt, sentence: q.sentence, answer: q.answer });
+  if(act === "reveal"){
+    card.classList.add("show-ref");
+    card.querySelector('[data-role="ref"]').innerHTML = esc(item.target);
   }
-  renderQuiz();
-}
+  if(act === "clear"){
+    if(!confirm("清空这一篇的练习内容？")) return;
+    card.querySelector('[data-role="input"]').value = "";
+    card.querySelector('[data-role="count"]').textContent = countUnits(item, "");
+    const res = card.querySelector('[data-role="result"]');
+    res.className = "result"; res.textContent = "";
+    delete drafts[item.id];
+    saveDrafts();
+    card.classList.toggle("show-ref", card.dataset.mode === "copy");
+    card.querySelector('[data-role="ref"]').innerHTML = esc(item.target);
+  }
+  if(act === "check") check(item, card);
+  if(act === "speak-zh") speak(btn.dataset.text, "zh-CN");
+  if(act === "speak-en") speak(btn.dataset.text, "en-US");
+});
 
-function renderQuizStart(){
-  const wrongN = state.wrong.length;
-  app.innerHTML = `
-    <div class="card" style="padding:22px">
-      <h2 style="font-size:20px">写译自测</h2>
-      <p class="muted small" style="margin:8px 0 16px">术语中译英 + 句子填空，随机抽题。答错自动进错题本。</p>
-      <div style="display:grid;gap:8px">
-        <button class="btn primary wide" data-n="10">开始 10 题（约 5 分钟）</button>
-        <button class="btn wide" data-n="20">开始 20 题（约 10 分钟）</button>
-        ${wrongN ? `<button class="btn wide" data-wrong="1">重测错题（${wrongN} 道）</button>` : ""}
-      </div>
-      ${wrongN ? `
-        <div class="section-title" style="margin:18px 0 8px">错题本</div>
-        ${state.wrong.slice(0, 6).map(w=>`
-          <div class="wrong-item">
-            <span>${esc(w.prompt)}</span>
-            <b>${esc(w.answer)}</b>
-            <button class="x" data-del="${attr(w.prompt + "|" + w.answer)}" title="移除">×</button>
-          </div>`).join("")}
-        ${wrongN > 6 ? `<p class="small muted">还有 ${wrongN - 6} 道，重测时全部出现。</p>` : ""}
-      ` : `<p class="small muted" style="margin-top:16px">还错题本是空的——先做一轮自测吧。</p>`}
-    </div>
-  `;
-  app.querySelectorAll("[data-n]").forEach(b => b.addEventListener("click", ()=> startQuiz(Number(b.dataset.n))));
-  const wb = app.querySelector("[data-wrong]");
-  if(wb) wb.addEventListener("click", startWrongQuiz);
-  app.querySelectorAll("[data-del]").forEach(b=>{
-    b.addEventListener("click", ()=>{
-      const key = b.dataset.del;
-      state.wrong = state.wrong.filter(w => (w.prompt + "|" + w.answer) !== key);
-      saveState(); renderQuizStart();
-    });
-  });
-}
+$("#typeSeg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-type]");
+  if(!b) return;
+  state.type = b.dataset.type; render();
+});
+$("#teacherSeg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-teacher]");
+  if(!b) return;
+  state.teacher = b.dataset.teacher; render();
+});
 
-function renderQuizResult(){
-  const total = quiz.qs.length;
-  const pct = Math.round(quiz.score / total * 100);
-  const msg = pct >= 90 ? "稳了，保持手感。" : pct >= 70 ? "不错，把错题再过一遍。" : "错题就是明天的复习清单。";
-  app.innerHTML = `
-    <div class="card result">
-      <div class="muted small">本轮得分</div>
-      <div class="score">${quiz.score}<span style="font-size:20px;color:var(--muted)">/${total}</span></div>
-      <div class="muted">${msg}</div>
-      ${quiz.wrong.length ? `
-        <ul class="wrong-list">
-          ${quiz.wrong.map(w=>`<li>${esc(w.prompt)}<br><b>${esc(w.answer)}</b></li>`).join("")}
-        </ul>` : `<p class="small muted" style="margin-top:16px">全对，没有错题。</p>`}
-      <div style="display:grid;gap:8px;margin-top:18px">
-        <button class="btn primary wide" data-act="again">再来一轮</button>
-        ${state.wrong.length ? `<button class="btn wide" data-act="wrong">重测错题（${state.wrong.length}）</button>` : ""}
-        <button class="btn wide" data-act="study">回背诵模式</button>
-      </div>
-    </div>
-  `;
-  app.querySelector('[data-act="again"]').addEventListener("click", ()=> startQuiz(10));
-  const wb = app.querySelector('[data-act="wrong"]');
-  if(wb) wb.addEventListener("click", startWrongQuiz);
-  app.querySelector('[data-act="study"]').addEventListener("click", ()=> setTab("study"));
-}
-
-/* ================= 押题原文 ================= */
-function renderPred(){
-  const list = PRED.filter(p => view.predTeacher === "all" || p.teacher === view.predTeacher);
-  app.innerHTML = `
-    <div class="section-title">2026.12 六级翻译 · 名师预测原文</div>
-    <div class="seg" id="predSeg">
-      <button data-t="all" class="${view.predTeacher === "all" ? "on" : ""}">全部 ${PRED.length}</button>
-      <button data-t="梁伟" class="${view.predTeacher === "梁伟" ? "on" : ""}">梁伟 6</button>
-      <button data-t="瑞斯拜" class="${view.predTeacher === "瑞斯拜" ? "on" : ""}">瑞斯拜 5</button>
-    </div>
-    <p class="small muted" style="margin:12px 0 14px">原文与参考译文来自你提供的《六级翻译预测26篇》。先自己译一遍，再展开对照；每篇都能 🔊 朗读。</p>
-    ${list.map(p=>`
-      <article class="card pred">
-        <div class="sc-top">
-          <span class="pill ${p.teacher === "梁伟" ? "amber" : "blue"}">${esc(p.teacher)}</span>
-          <span class="badge">预测 ${p.n}</span>
-          <span class="badge" style="margin-left:auto">${p.zh.length} 字</span>
-        </div>
-        <h3 class="pred-title">${esc(p.title)}</h3>
-        <p class="pred-zh">${esc(p.zh)}</p>
-        <div class="reveal-row">
-          <button class="speak" data-zh="${attr(p.zh)}">🔊 朗读原文</button>
-        </div>
-        <details class="pred-en-box">
-          <summary class="small">参考译文</summary>
-          <p class="pred-en">${esc(p.en)}</p>
-          <button class="speak" data-speak="${attr(p.en)}">🔊 朗读译文</button>
-        </details>
-      </article>
-    `).join("")}
-    <p class="small muted" style="margin-top:16px">共 ${PRED.length} 篇：梁伟 6 篇、瑞斯拜 5 篇。译文为 PDF 原文，未作改写。</p>
-  `;
-  $("#predSeg").addEventListener("click", e=>{
-    const b = e.target.closest("button[data-t]");
-    if(!b) return;
-    view.predTeacher = b.dataset.t;
-    renderPred();
-  });
-  app.querySelectorAll("[data-speak]").forEach(b=>{
-    b.addEventListener("click", ()=> speak(b.dataset.speak));
-  });
-  app.querySelectorAll("[data-zh]").forEach(b=>{
-    b.addEventListener("click", ()=> speak(b.dataset.zh, "zh-CN"));
-  });
-}
-
-/* ================= 方法 ================= */
-function renderMethods(){
-  const methods = [
-    {
-      h: "① 提取练习：先考自己，再看答案",
-      s: "Roediger & Karpicke (2006), Psychological Science",
-      p: "同样读一篇文章，反复重读的人当场更熟，但一周后忘得更多；做过一次回忆测试的人，一周后记得明显更牢。",
-      how: "本站：评分按钮必须先展开答案才可用；每轮都靠“想”而不是“读”。"
-    },
-    {
-      h: "② 间隔重复：把复习拆到两天里",
-      s: "Cepeda et al. (2006), Psychological Bulletin（317 个实验的元分析）",
-      p: "同样的复习次数，分散到多个时间点比一次堆完记得久；最佳间隔随“要记多久”拉长——考前两三天，间隔以小时到一天为宜。",
-      how: "本站：评分后自动排下次复习——不会 8 分钟、模糊 45 分钟、会了 6 小时；首页显示“待复习”。"
-    },
-    {
-      h: "③ 交叉练习：作文和翻译轮着来",
-      s: "Rohrer, Dedrick & Burgess (2014), 课堂实验",
-      p: "把题型混着练（而不是一类练到底）的人，两周后的测验成绩明显更高（72% vs 38%）。",
-      how: "本站：队列自动把作文卡和翻译卡交替排列；也可以用顶部三个按钮自己切。"
-    },
-    {
-      h: "④ 睡眠巩固：睡前那一遍最值钱",
-      s: "UNESCO IBE, Consolidation of learning",
-      p: "睡眠中海马会把新记忆“重放”并转移到皮层；睡前复习、早上回忆，比熬夜多刷两套更划算。",
-      how: "本站：首页计划把“睡前 30 分钟”单列一档；别熬到两点。"
-    },
-    {
-      h: "⑤ 元认知错觉：熟悉 ≠ 掌握",
-      s: "Bjork, Dunlosky & Kornell (2013), Annual Review of Psychology",
-      p: "读起来很顺会让人误以为自己会了；这种“流畅感”恰恰是最不可靠的掌握信号。",
-      how: "本站：不展开不能评分；答错自动进错题本；“待复习”按时间重新冒出来。"
-    },
-    {
-      h: "⑥ 生成效应：自己写一遍，胜过读十遍",
-      s: "Slamecka & Graf (1978), JEP: Human Learning and Memory",
-      p: "自己生成的内容比被动阅读记得更牢；写作和翻译本身就是“生成”，别只看范文。",
-      how: "本站：自测填空要你打字；复习时先自己说一句，再展开对照。"
-    }
-  ];
-  app.innerHTML = `
-    <div class="section-title">背诵的科学：这六条决定了两天的效率</div>
-    ${methods.map(m=>`
-      <div class="card method">
-        <h3>${m.h}</h3>
-        <div class="src">${m.s}</div>
-        <p>${m.p}</p>
-        <div class="how">${m.how}</div>
-      </div>`).join("")}
-
-    <div class="section-title">两天的正确顺序</div>
-    <div class="card tpl">
-      <ol>
-        <li><b>今晚</b>：新学 8 张 P0，每张“先想 → 展开 → 评分”，不要连读。</li>
-        <li><b>睡前 30 分钟</b>：只过到期卡，朗读两遍万能句，然后睡。</li>
-        <li><b>明早</b>：先回忆再自测 20 题；错题进本，当天再测一次。</li>
-        <li><b>考前 2 小时</b>：只看速览，不动新题，避免把状态打乱。</li>
-      </ol>
-    </div>
-
-    <div class="section-title">参考</div>
-    <div class="card" style="padding:14px 16px;font-size:11.5px;color:var(--muted);line-height:1.8">
-      Roediger & Karpicke (2006), doi:10.1111/j.1467-9280.2006.01693.x ·
-      Cepeda et al. (2006), doi:10.1037/0033-2909.132.3.354 ·
-      Bjork, Dunlosky & Kornell (2013), doi:10.1146/annurev-psych-113011-143823 ·
-      Slamecka & Graf (1978), doi:10.1037/0278-7393.4.6.592 ·
-      Rohrer, Dedrick & Burgess (2014) ·
-      UNESCO IBE, Consolidation of learning.
-    </div>
-  `;
-}
-
-/* ================= 速览 ================= */
-function renderReview(){
-  app.innerHTML = `
-    <div class="section-title">作文 · 八个话题</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th style="width:22%">话题</th><th>首句</th><th style="width:34%">关键词</th></tr></thead>
-        <tbody>
-          ${DATA.writing.map(w=>`
-            <tr>
-              <td><div class="rev-topic">${esc(w.topic)}</div><span class="stars">${stars(w.stars)}</span></td>
-              <td><div class="rev-open">${esc(w.open)}</div></td>
-              <td><div class="rev-terms">${w.phrases.slice(0,4).map(p=>esc(p[0])).join(" · ")}</div></td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="section-title">翻译 · 八个话题</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th style="width:22%">话题</th><th>核心术语</th></tr></thead>
-        <tbody>
-          ${DATA.translation.map(t=>`
-            <tr>
-              <td><div class="rev-topic">${esc(t.topic)}</div><span class="stars">${stars(t.stars)}</span></td>
-              <td><div class="rev-terms">${t.terms.map(x=>esc(x[0])).join(" · ")}</div></td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="section-title">名师预测原文</div>
-    <div class="card tpl">
-      <p class="small" style="margin:0">梁伟 6 篇 + 瑞斯拜 5 篇的完整原文与参考译文，已放到最右侧「押题」页。</p>
-    </div>
-
-    <div class="section-title">通用模板</div>
-    <div class="card tpl">
-      <h3>首句作文三段式（150–200 词）</h3>
-      <ol>
-        <li><b>P1</b> 接住首句 + 立场：This issue has aroused widespread concern. From my perspective, ...</li>
-        <li><b>P2</b> 两个理由 + 例证：First and foremost, ... A case in point is that ... Moreover, ...</li>
-        <li><b>P3</b> 总结 + 呼吁：In conclusion, only by ... can we ...</li>
-      </ol>
-    </div>
-    <div class="card tpl">
-      <h3>翻译五步法（30 分钟）</h3>
-      <ol>
-        <li>通读 2′：圈专有名词、数字、时间。</li>
-        <li>切句 3′：长句切成 2–3 个英文句子。</li>
-        <li>定主谓 5′：先主干，后修饰。</li>
-        <li>翻写 15′：不会的词用上位词替换。</li>
-        <li>检查 5′：时态、单复数、冠词、拼写。</li>
-      </ol>
-    </div>
-    <div class="card tpl">
-      <h3>十个万能词块</h3>
-      <div>
-        ${["play an increasingly important role in","raise public awareness of","strike a balance between A and B","lay a solid foundation for","keep pace with the times","take effective measures to","attach great importance to","bear in mind that","make a difference","shoulder the responsibility"].map(x=>`<span class="chip">${esc(x)}</span>`).join("")}
-      </div>
-    </div>
-    <p class="small muted" style="margin-top:18px">预测仅供词块准备，不构成命中承诺；以考场试卷为准。</p>
-  `;
-}
-
-/* ================= 倒计时 / 主题 / 键盘 / 启动 ================= */
-const EXAM = Date.parse(DATA.meta.exam);
-
+/* ---- 倒计时 / 主题 ---- */
+const EXAM = Date.parse("2026-12-12T15:00:00+08:00");
 function fmt(ms){
   if(ms <= 0) return "已开考";
   const s = Math.floor(ms / 1000);
   const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-  const pad = n => String(n).padStart(2, "0");
-  return d > 0 ? `${d}天 ${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(h)}:${pad(m)}:${pad(sec)}`;
+  const p = n => String(n).padStart(2, "0");
+  return d > 0 ? `${d}天 ${p(h)}:${p(m)}:${p(sec)}` : `${p(h)}:${p(m)}:${p(sec)}`;
 }
-function tick(){
-  const left = EXAM - Date.now();
-  const txt = fmt(left);
-  const a = document.getElementById("cd");
-  const b = document.getElementById("heroCd");
-  if(a) a.textContent = txt;
-  if(b) b.textContent = txt;
-}
+function tick(){ const el = $("#cd"); if(el) el.textContent = fmt(EXAM - Date.now()); }
 setInterval(tick, 1000);
-
-function applyTheme(){ document.documentElement.dataset.theme = state.theme; }
-$("#themeBtn").addEventListener("click", ()=>{
-  state.theme = state.theme === "dark" ? "light" : "dark";
-  saveState(); applyTheme();
-});
-
-document.querySelectorAll(".tab").forEach(b=>{
-  b.addEventListener("click", ()=> setTab(b.dataset.tab));
-});
-
-document.addEventListener("keydown", e=>{
-  if(e.target.tagName === "INPUT") return;
-  if(view.tab !== "study") return;
-  if(e.code === "Space"){ e.preventDefault(); toggleCard(); }
-  else if(e.key === "1"){ rate(0); }
-  else if(e.key === "2"){ rate(1); }
-  else if(e.key === "3"){ rate(2); }
-  else if(e.key === "ArrowRight"){ qi++; cardOpen = false; hintOn = false; renderStudy(); }
-  else if(e.key === "ArrowLeft"){ if(qi > 0){ qi--; cardOpen = false; hintOn = false; renderStudy(); } }
-});
-
-applyTheme();
-render();
 tick();
+
+let theme = "light";
+try { theme = localStorage.getItem("cet6-theme") || "light"; } catch(e){}
+document.documentElement.dataset.theme = theme;
+$("#themeBtn").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("cet6-theme", theme); } catch(e){}
+});
+
+render();
 </script>
 </body>
 </html>
