@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb" id="tcMeta">
+<title>六级翻译 · 主谓宾专项</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --surface:#fff; --surface-2:#f8fafc; --ink:#0f172a; --muted:#5b6b82;
+    --line:#e2e8f0; --brand:#2563eb; --brand-2:#1d4ed8; --brand-soft:#dbeafe;
+    --ok:#059669; --ok-soft:#d1fae5; --warn:#d97706; --warn-soft:#fef3c7;
+    --bad:#dc2626; --bad-soft:#fee2e2; --amber:#b45309;
+    --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07);
+    --radius:18px; --maxw:900px;
+  }
+  [data-theme="dark"]{
+    --bg:#080d1a; --surface:#101828; --surface-2:#162034; --ink:#e6edf7; --muted:#94a3b8;
+    --line:#22304a; --brand:#7aa2ff; --brand-2:#93b4ff; --brand-soft:#1e2c4d;
+    --ok:#34d399; --ok-soft:#0d3327; --warn:#fbbf24; --warn-soft:#3a2a09;
+    --bad:#f87171; --bad-soft:#3b1414; --amber:#fbbf24;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  }
+  html{font-size:17.5px;background:var(--bg)}
+  html[data-size="s"]{font-size:16px}
+  html[data-size="l"]{font-size:19.5px}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(1100px 520px at 8% -12%, rgba(37,99,235,.12), transparent 60%),
+               radial-gradient(900px 460px at 100% 0%, rgba(16,185,129,.10), transparent 55%);}
+  button,a{font:inherit;color:inherit}
+  button{cursor:pointer;touch-action:manipulation}
+  a{text-decoration:none}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  .topbar{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);
+    background:var(--bg);background:color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
+    padding-top:env(safe-area-inset-top);}
+  .topbar-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:.6rem;
+    padding:.7rem 1rem .7rem max(1rem, env(safe-area-inset-left));}
+  .brand{display:flex;flex-direction:column;line-height:1.22;min-width:0}
+  .brand b{font-size:1.04rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp{margin-left:auto}
+  .ghost{border:1px solid var(--line);background:var(--surface);border-radius:10px;
+    padding:.42rem .7rem;font-size:.84rem;font-weight:600;color:var(--muted);white-space:nowrap;min-height:2.2rem;display:inline-flex;align-items:center}
+  .ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .wrap{max-width:var(--maxw);margin:0 auto;
+    padding:1rem max(1rem, env(safe-area-inset-right)) 4rem max(1rem, env(safe-area-inset-left));}
+
+  .tabs{display:flex;gap:6px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.9rem;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;border:0;background:transparent;border-radius:10px;color:var(--muted);
+    padding:.5rem .85rem;font-size:.88rem;font-weight:700;white-space:nowrap;min-height:2.2rem}
+  .tabs button.on{background:var(--brand);color:#fff}
+
+  h2{font-size:1.16rem;margin:1.4rem 0 .5rem;letter-spacing:.2px;line-height:1.4}
+  h3{font-size:1rem;margin:1rem 0 .35rem}
+  p{margin:.45rem 0;font-size:.98rem;line-height:1.9}
+  .lead{color:var(--muted);font-size:.92rem}
+  ul,ol{margin:.45rem 0;padding-left:1.3rem}
+  li{font-size:.96rem;line-height:1.9;margin:.2rem 0}
+  b,strong{color:var(--ink)}
+  code{font-family:Consolas,Menlo,monospace;font-size:.86em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:.05em .3em}
+  .en{font-family:Arial,Helvetica,sans-serif}
+  .hl{background:var(--warn-soft);border-radius:3px;padding:0 2px}
+  .k{color:var(--brand-2);font-weight:700}
+  [data-theme="dark"] .k{color:var(--brand)}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.1rem;margin-bottom:.8rem}
+  .ex{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:.6rem .75rem;margin:.5rem 0;font-size:.94rem;line-height:1.85}
+  .ex .zh{color:var(--muted)}
+  .ex .en{display:block;margin-top:.2rem}
+  .tip{background:var(--warn-soft);border-radius:9px;padding:.5rem .7rem;font-size:.9rem;line-height:1.8;margin:.5rem 0}
+  .grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.5rem;margin:.5rem 0}
+  .box{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:.6rem .7rem}
+  .box b{display:block;font-size:.92rem;margin-bottom:.15rem}
+  .box span{font-size:.88rem;color:var(--muted);line-height:1.75}
+
+  table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.88rem}
+  th,td{border-bottom:1px solid var(--line);padding:.4rem .35rem;text-align:left;vertical-align:top;line-height:1.7}
+  th{color:var(--muted);font-weight:700;font-size:.8rem;white-space:nowrap}
+
+  /* 26 篇主干卡 */
+  .svo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.75rem .85rem;margin-bottom:.55rem}
+  .svoh{display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem}
+  .svoh .num{flex:none;width:1.55rem;height:1.55rem;border-radius:8px;background:var(--brand-soft);color:var(--brand-2);
+    display:grid;place-items:center;font-size:.78rem;font-weight:700}
+  [data-theme="dark"] .svoh .num{color:var(--brand)}
+  .svoh b{font-size:.96rem}
+  .svoh .who{font-size:.76rem;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .zhline{font-size:.9rem;color:var(--muted);line-height:1.8;margin:.1rem 0 .4rem}
+  .parts{display:flex;flex-direction:column;gap:.25rem}
+  .part{display:flex;gap:.5rem;align-items:baseline}
+  .plab{flex:none;width:1.6rem;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.74rem;font-weight:700;
+    border-radius:6px;padding:.05rem 0;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+  .plab.v{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+  .plab.o{background:var(--warn-soft);color:var(--amber);border-color:transparent}
+  .plab.s{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+  [data-theme="dark"] .plab.s{color:var(--brand)}
+  .ptxt{font-family:Arial,Helvetica,sans-serif;font-size:.9rem;line-height:1.7}
+  .ptxt.zh{font-family:inherit}
+  .svo .tip{margin:.45rem 0 0;font-size:.86rem}
+
+  /* 题目 */
+  .score{position:sticky;top:3.2rem;z-index:20;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;margin-bottom:.7rem;box-shadow:var(--shadow)}
+  .score .st{font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .score .st b{color:var(--ink)}
+  .score .bar{flex:1;min-width:5rem;height:.4rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+  .score .bar i{display:block;height:100%;background:var(--brand);width:0}
+  .filter{display:flex;gap:4px;flex-wrap:wrap}
+  .filter button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.22rem .5rem;font-size:.78rem;font-weight:600;color:var(--muted)}
+  .filter button.on{background:var(--brand-soft);border-color:transparent;color:var(--brand-2)}
+  [data-theme="dark"] .filter button.on{color:var(--brand)}
+
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin-bottom:.6rem}
+  .qh{display:flex;gap:.5rem;align-items:center;margin-bottom:.35rem}
+  .qid{flex:none;font-family:Arial,Helvetica,sans-serif;font-size:.74rem;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.05rem .4rem}
+  .qtag{font-size:.72rem;color:var(--brand-2);background:var(--brand-soft);border-radius:999px;padding:.05rem .45rem;font-weight:600}
+  [data-theme="dark"] .qtag{color:var(--brand)}
+  .qdone{margin-left:auto;font-size:.76rem;font-weight:700}
+  .qdone.ok{color:var(--ok)} .qdone.no{color:var(--bad)}
+  .stem{font-size:.95rem;line-height:1.85}
+  .stem .line{display:block;margin:.15rem 0}
+  .stem .cn{color:var(--muted);font-size:.9rem}
+  .stem .sen{font-family:Arial,Helvetica,sans-serif;font-size:.95rem;line-height:1.8;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:9px;padding:.45rem .6rem;margin:.3rem 0;display:block}
+  .opts{display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
+  .opt{display:flex;gap:.5rem;align-items:flex-start;text-align:left;width:100%;
+    border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.45rem .6rem;font-size:.92rem;line-height:1.75}
+  .opt:hover{border-color:var(--brand)}
+  .opt .lt{flex:none;width:1.25rem;height:1.25rem;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:.74rem;font-weight:700;color:var(--muted);margin-top:.1rem}
+  .opt .tx{font-family:Arial,Helvetica,sans-serif}
+  .opt .tx.zh{font-family:inherit}
+  .opt[disabled]{cursor:default;opacity:.85}
+  .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.ok .lt{background:var(--ok);color:#fff;border-color:transparent}
+  .opt.no{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.no .lt{background:var(--bad);color:#fff;border-color:transparent}
+  .why{display:none;margin-top:.5rem;padding:.5rem .65rem;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;font-size:.9rem;line-height:1.85}
+  .why.on{display:block}
+  .why b{color:var(--brand-2)}
+  [data-theme="dark"] .why b{color:var(--brand)}
+
+  footer{margin-top:1.6rem;font-size:.8rem;color:var(--muted);line-height:1.85}
+
+  @media (max-width:620px){
+    .brand span{display:none}
+    .sm-hide{display:none}
+    .card{padding:.85rem .8rem}
+    h2{font-size:1.08rem}
+    p,li{font-size:.96rem}
+    .opt{font-size:.9rem;padding:.5rem .55rem}
+    .grid5{grid-template-columns:1fr}
+    .score{top:3rem;gap:.4rem}
+    .score .bar{flex:1 1 100%;order:9;margin-top:.1rem}
+    table,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr:first-child{display:none}
+    tr{border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;margin:.4rem 0;background:var(--surface-2)}
+    td{border:0;padding:.08rem 0;font-size:.9rem}
+    td:first-child{font-weight:700;color:var(--ink);font-size:.84rem;letter-spacing:.02em}
+  }
+  @media (min-width:1180px){
+    :root{--maxw:960px}
+    .card{padding:1.2rem 1.35rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <b><span class="sm-hide">六级翻译 · </span>主谓宾专项</b>
+      <span>26 篇押题的结构拆解 + 40 道主干判断题</span>
+    </div>
+    <span class="sp"></span>
+    <a class="ghost" href="./">← 押题台</a>
+    <button class="ghost" id="sizeBtn" title="切换字号">字号 大</button>
+    <button class="ghost" id="themeBtn" title="切换深浅色">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" id="tabs">
+    <button data-tab="analysis" class="on">① 结构与主干分析</button>
+    <button data-tab="quiz">② 主谓宾专项题 40</button>
+  </div>
+
+  <section id="tab-analysis">
+    <p class="lead">这 26 篇是 2026 年 12 月六级写译的押题汇编（梁伟 6、瑞斯拜 5、刘晓燕 15）。下面不是逐句译文讲解，而是<b>只回答一个问题：一句话的英文主干（主谓宾）该从哪里来</b>。</p>
+
+    <h2>一、先看清题目本身</h2>
+    <table>
+      <tr><th>指标</th><th>26 篇实测</th><th>意味着什么</th></tr>
+      <tr><td>汉字数 / 篇</td><td>153–219，平均 175</td><td>介于 150–200 字之间，和真题一致</td></tr>
+      <tr><td>句子数 / 篇</td><td>4–7 句，平均 5.0</td><td>平均每句要写成 1 个英文句，最多拆成 2 个</td></tr>
+      <tr><td>每句汉字数</td><td>平均 35.4，最长 44.5</td><td>一句里常塞 2–3 个动作，主干最容易乱</td></tr>
+      <tr><td>英文词数 / 篇</td><td>90–159，平均 118</td><td>中英比约 <b>1 : 0.67</b>，10 个汉字 ≈ 6–7 个英文词</td></tr>
+    </table>
+    <p>评分就三件事：<b>信息点别漏</b>、<b>每句有个立得住的主干</b>、<b>搭配别错</b>。丢分最多的不是生词，而是<b>一句里塞了三个谓语、或者整句没有主语</b>。</p>
+
+    <h2>二、中文句子落到英文主干的 5 种方式</h2>
+    <p class="lead">26 篇里的中文句，九成可以归到下面 5 类。先判类型，再定主干，比逐字翻译快得多。</p>
+
+    <h3>1. 谁 + 做 + 什么 → 主谓宾（S + V + O）</h3>
+    <div class="ex">
+      <span class="zh">当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。</span>
+      <span class="en">The local government <b>attached</b> great importance to ecological protection and <b>took</b> a series of measures to reduce the impact…</span>
+    </div>
+    <p>两个动作同一个主语，用 <code>and</code> 并列两个谓语；<code>to reduce</code> 是目的状语，<b>不占谓语位置</b>。</p>
+
+    <h3>2. 是 / 为 / 属于 / 成为 → 主系表（S + V + C），不是宾语</h3>
+    <div class="ex">
+      <span class="zh">城市化是现代化进程中的重要引擎。</span>
+      <span class="en">Urbanization <b>is</b> a crucial engine of the modernization process.</span>
+    </div>
+    <p><code>a crucial engine</code> 是<b>表语</b>，和主语指同一个东西，不是动作的承受者。这一类的谓语是 <code>is / was / has been / became / remains / serve as</code>，后面<b>不要</b>再加 <code>to do</code> 或 <code>do</code>。</p>
+
+    <h3>3. 中文没有主语 → 补 we / it / people，或者改被动</h3>
+    <div class="ex">
+      <span class="zh">可以预见，新质生产力将成为未来中国经济高质量发展的关键引擎。</span>
+      <span class="en"><b>It is foreseeable that</b> new quality productive forces will become a key engine…</span>
+    </div>
+    <div class="ex">
+      <span class="zh">如今，长征沿线已建起纪念馆，也保存了众多历史遗址。</span>
+      <span class="en">Nowadays, <b>memorial halls have been built</b> and <b>many historical sites have been preserved</b> along the route…</span>
+    </div>
+    <p>中文“建起”“保存”没有施动者，英文就<b>把宾语提到主语位置 + be done</b>。<code>It is believed / It is foreseeable / It is reported</code> 是“人们相信 / 可以预见”的固定落法。</p>
+
+    <h3>4. 一个主语连着好几个动作（连动、兼语）→ 只留一个谓语，其余降级</h3>
+    <div class="ex">
+      <span class="zh">社区搭建的养老服务平台，让老人足不出户就能预约上门护理、助餐等服务。</span>
+      <span class="en">The elderly care service platforms built by communities <b>allow</b> elderly people <b>to book</b> services … without leaving their homes.</span>
+    </div>
+    <p>“让…能…”是兼语，落成 <code>allow / enable / make + sb + to do</code>，<b>allow 是唯一谓语</b>。<code>built by communities</code> 是过去分词定语，也不是谓语。</p>
+
+    <h3>5. “……的”太长 → 主语先出来，定语后置</h3>
+    <div class="ex">
+      <span class="zh">这条连接河流与海洋的运河可以将中国西南地区的货物直接运往海外市场。</span>
+      <span class="en"><b>This canal, which links rivers with the sea,</b> can ship goods from southwestern China directly to overseas markets.</span>
+    </div>
+    <div class="ex">
+      <span class="zh">被誉为“世纪工程”的平陆运河位于广西壮族自治区。</span>
+      <span class="en"><b>The Pinglu Canal, hailed as the “project of the century”,</b> is located in the Guangxi Zhuang Autonomous Region.</span>
+    </div>
+    <p>中文定语在名词前面，英文长定语只能<b>挪到名词后面</b>（介词短语 / 分词 / which 从句 / 同位语）。挪完之后，主语中心词反而更好找：<b>canal</b>、<b>Pinglu Canal</b>。</p>
+
+    <h2>三、四步找到主干</h2>
+    <p class="lead">拿第 1 篇最难的一句走一遍：</p>
+    <div class="ex">
+      <span class="zh">在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。</span>
+      <span class="en">During the construction of the canal from 2022 to 2026, the local government attached great importance to ecological protection and took a series of measures to reduce the impact of construction on the environment and wildlife.</span>
+    </div>
+    <ol>
+      <li><b>数动词</b>：attached、took、reduce —— 3 个“动作”。</li>
+      <li><b>定谓语</b>：<code>attached</code> 和 <code>took</code> 有时态、有主语、能独立成句 → 谓语；<code>to reduce</code> 带 to，是目的状语 → 非谓语。</li>
+      <li><b>排干扰</b>：<code>During …, from 2022 to 2026</code> 都是状语，不进主干。</li>
+      <li><b>定主宾</b>：谁 attached？the local government。attached 什么？great importance（to ecological protection）。took 什么？a series of measures。</li>
+    </ol>
+    <p>主干：<b>the local government / attached … and took … </b>。写的时候只要这两个谓语不丢、时态一致，句子就立住了。</p>
+
+    <h2>四、26 篇里反复出现的 8 个主干陷阱</h2>
+    <div class="grid5">
+      <div class="box"><b>① “的”字长定语</b><span>中文定语前置，英文必须后置。<br>连接河流与海洋的运河 → This canal, which links rivers with the sea,</span></div>
+      <div class="box"><b>② 被誉为 / 被称为</b><span>变分词短语或定语，不作谓语。<br>hailed as …, known as …, regarded as …</span></div>
+      <div class="box"><b>③ 使 / 让 / 令</b><span>make / allow / enable / let + sb + to do，只有 make 那个动词是谓语。</span></div>
+      <div class="box"><b>④ 不仅…还…</b><span>not only … but also … 接<b>两个并列谓语</b>，共用一个主语。</span></div>
+      <div class="box"><b>⑤ 中文逗号连排</b><span>不能一路逗号到底：要么 and 并列，要么拆句，要么用从句。</span></div>
+      <div class="box"><b>⑥ 随着 / 通过 / 凭借</b><span>With / Through / By 引导的是状语，<b>不是主语</b>。</span></div>
+      <div class="box"><b>⑦ 数字与年份</b><span>放状语或后置：from 2022 to 2026 / over a thousand years ago / about 134 kilometers。</span></div>
+      <div class="box"><b>⑧ 这 / 这些 / 它</b><span>英文必须有明确先行词，且单复数一致：These products have …, It describes …</span></div>
+    </div>
+
+    <h2>五、26 篇主干拆解</h2>
+    <p class="lead">每篇只挑 1 句最值得拆的。S = 主语，V = 谓语，O = 宾语（或表语 C）。</p>
+    <div id="svolist"></div>
+
+    <div class="tip" style="margin-top:1rem">
+      <b>用法建议：</b>先看分析，再做右边的 40 道题。做题时只问自己两件事——<b>这句的谓语是哪个词</b>、<b>它的主语是谁</b>。这两件事不错，其他都是修饰。
+    </div>
+  </section>
+
+  <section id="tab-quiz" style="display:none">
+    <p class="lead">全部基于上面 26 篇的原句。选完立刻判对错，并给出为什么。</p>
+    <div class="score">
+      <span class="st">已答 <b id="sDone">0</b>/<b id="sTotal">40</b></span>
+      <span class="st">正确率 <b id="sRate">—</b></span>
+      <div class="bar"><i id="sBar"></i></div>
+      <div class="filter" id="filter">
+        <button data-g="all" class="on">全部</button>
+        <button data-g="A">找主干</button>
+        <button data-g="B">补主语</button>
+        <button data-g="C">数谓语</button>
+        <button data-g="D">宾/表</button>
+        <button data-g="E">改主干</button>
+      </div>
+      <button class="ghost" id="resetBtn" style="min-height:1.9rem;padding:.25rem .6rem;font-size:.78rem">重做</button>
+    </div>
+    <div id="qlist"></div>
+  </section>
+
+  <footer>
+    句子全部取自本站在用的 26 篇押题译文（梁伟 6 · 瑞斯拜 5 · 刘晓燕 15），仅做结构切分，未改写原文。<br>
+    主干判断是<b>语法分析</b>，不是唯一正确译法；考场上主干对、信息全、没语法错，就能拿到大部分分。
+  </footer>
+</main>
+
+<script>
+/* ============ 26 篇主干 ============ */
+const SVO = [
+  {n:1,t:`平陆运河`,who:`梁伟`,
+   zh:`在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。`,
+   parts:[[`S`,`the local government`],[`V`,`attached great importance to … and took a series of measures`],[`O`,`ecological protection / measures`]],
+   tip:`时间和范围都是状语。两个谓语 attached … and took … 共用主语，to reduce 是目的状语。`},
+  {n:2,t:`智慧养老`,who:`梁伟`,
+   zh:`智能手表等设备能够实时监测老人的健康状况，在发现异常时通知家人和社区。`,
+   parts:[[`S`,`Devices (such as smart watches)`],[`V`,`can monitor`],[`O`,`elderly people's health status`]],
+   tip:`such as 短语只是定语，主语中心词是 Devices；informing … 是伴随状语，不占谓语。`},
+  {n:3,t:`长征精神`,who:`梁伟`,
+   zh:`长征精神是中华民族的宝贵精神财富，深深植根于中国人民的心中，是激励人们不畏艰难、奋勇前进的强大力量。`,
+   parts:[[`S`,`The Long March spirit`],[`V`,`is deeply rooted`],[`O`,`in the Chinese people's hearts（状语）`]],
+   tip:`中文三个分句压成一句：第二个变同位语，第三个变 serving as … 状语，真正的谓语只有 is rooted。`},
+  {n:4,t:`科创焕新春`,who:`梁伟`,
+   zh:`春节是中华民族最重要的传统节日，已列入人类非物质文化遗产名录，承载着深厚的民族文化底蕴，彰显着国人的文化自信。`,
+   parts:[[`S`,`The Spring Festival`],[`V`,`has been included`],[`O`,`in the Representative List …`]],
+   tip:`四个动作“是 / 列入 / 承载 / 彰显”，英文只留 has been included 一个谓语，其余用同位语和 carrying / demonstrating 分词。`},
+  {n:5,t:`中医药`,who:`梁伟`,
+   zh:`中医药是中华传统文化的重要瑰宝，历经数千年的传承与发展，形成了一套完整的诊断与治疗方法。`,
+   parts:[[`S`,`Traditional Chinese Medicine`],[`V`,`has formed`],[`O`,`a complete set of diagnostic and therapeutic methods`]],
+   tip:`With thousands of years … 提到句首作状语，主语 TCM 后置并带同位语；谓语是 has formed。`},
+  {n:6,t:`光伏产业`,who:`梁伟`,
+   zh:`中国光伏组件占据全球七成以上的市场份额，覆盖大型地面电站、分布式发电、民用储能等多个应用领域。`,
+   parts:[[`S`,`China's PV modules`],[`V`,`cover`],[`O`,`a wide range of application fields`]],
+   tip:`第一句降级成 Accounting for … 分词状语；主语是 modules，不是 share。`},
+  {n:7,t:`中国传统家训`,who:`瑞斯拜`,
+   zh:`不同家训产生于不同环境，其中某些观念具有时代局限，不能不加分析地应用于今天。`,
+   parts:[[`S`,`Different precepts / some of the ideas in them`],[`V`,`emerged / bear`],[`O`,`in different circumstances / the limitations of their times`]],
+   tip:`三个短句拆成两句，第二句用 so they cannot be applied … 收尾，避免一句里出现三个谓语。`},
+  {n:8,t:`人形机器人`,who:`瑞斯拜`,
+   zh:`与普通工业机器人不同，人形机器人拥有与人类相似的外形和运动能力，能够适应为人类设计的各种环境和工具。`,
+   parts:[[`S`,`humanoid robots`],[`V`,`have`],[`O`,`a human-like appearance and movement capability`]],
+   tip:`Unlike ordinary industrial robots 是介词短语，不是主语；enabling them to adapt … 是结果状语。`},
+  {n:9,t:`县城的作用`,who:`瑞斯拜`,
+   zh:`县城在中国城乡发展中承担着连接周边乡村与较大城市的作用。`,
+   parts:[[`S`,`County towns`],[`V`,`play`],[`O`,`a role`]],
+   tip:`“承担作用”落成 play a role in … by connecting …，不要写成 bear a role。`},
+  {n:10,t:`长征（史实）`,who:`瑞斯拜`,
+   zh:`长征是中国共产党领导的中国工农红军在 1934 年至 1936 年间进行的一次伟大战略转移。`,
+   parts:[[`S`,`The Long March`],[`V`,`was`],[`C（表语）`,`a great strategic transfer`]],
+   tip:`“中国共产党领导的”“1934 至 1936 年进行的”全部后置成 carried out … by …。主语是长征，不是红军。`},
+  {n:11,t:`人工智能与实体经济`,who:`瑞斯拜`,
+   zh:`近年来，人工智能技术的突破性进展正在深刻重塑中国的制造业与服务业。`,
+   parts:[[`S`,`breakthrough progress (in artificial intelligence technology)`],[`V`,`has been reshaping`],[`O`,`China's manufacturing and service industries`]],
+   tip:`主语中心词是 progress，in AI technology 只是定语。中文“人工智能…重塑”最容易把主语错认成 AI。`},
+  {n:12,t:`智慧医疗`,who:`刘晓燕`,
+   zh:`它通过智能诊断系统辅助医生做出更精准的判断。`,
+   parts:[[`S`,`It (= smart healthcare)`],[`V`,`assists`],[`O`,`doctors`]],
+   tip:`assist sb in doing sth；通过…是方式状语。后面的 uses … / enabling … 与 assists 并列或降级。`},
+  {n:13,t:`循环经济`,who:`刘晓燕`,
+   zh:`随着中国经济的快速发展和人们生活水平的稳步提高，发展循环经济对于实现可持续发展至关重要。`,
+   parts:[[`S`,`developing a circular economy`],[`V`,`is`],[`C（表语）`,`crucial`]],
+   tip:`With 短语是状语，不是主语；真正主语是动名词短语，所以谓语用单数 is。`},
+  {n:14,t:`新质生产力`,who:`刘晓燕`,
+   zh:`新质生产力是中国经济领域的一个重要概念，是推动社会高质量发展的核心动力。`,
+   parts:[[`S`,`New quality productive forces`],[`V`,`represent … and serve as …`],[`O`,`an important concept / the core driving force`]],
+   tip:`两个“是”不能连着写 is …, is …；用 represent 和 serve as 各领一个，避免重复。`},
+  {n:15,t:`城市化`,who:`刘晓燕`,
+   zh:`各地正加快改造老旧小区、增加公共绿地，以提升城市韧性与居民幸福感。`,
+   parts:[[`S`,`Many regions`],[`V`,`are accelerating`],[`O`,`the renovation … and increasing …`]],
+   tip:`accelerate 后面接名词，不接 to do；目的用 to enhance。`},
+  {n:16,t:`五行理论`,who:`刘晓燕`,
+   zh:`它描述了金、木、水、火、土五种自然元素之间的相互依存和相互作用关系。`,
+   parts:[[`S`,`It (= the Five Elements Theory)`],[`V`,`describes`],[`O`,`the interdependence and interaction`]],
+   tip:`五种元素用冒号列举，不作主语；“之间”用 between … and … 表达。`},
+  {n:17,t:`儒家孝道`,who:`刘晓燕`,
+   zh:`这一源远流长的理念源自孔子创立的儒家思想体系，被视作立身之本的基本美德。`,
+   parts:[[`S`,`This long-established concept`],[`V`,`originates from … and is regarded as`],[`O`,`the Confucian ideological system / a fundamental virtue`]],
+   tip:`“被视作”是第二个谓语（被动），不是状语；两个谓语共用一个主语。`},
+  {n:18,t:`二十四节气`,who:`刘晓燕`,
+   zh:`这一古老的历法是通过观察太阳的年度运动而制定的，体现了中国人“天人合一”的哲学思想，蕴含着对自然节律的深深敬意。`,
+   parts:[[`S`,`This ancient calendar`],[`V`,`reflects … and embodies …`],[`O`,`the Chinese philosophy … / a deep respect for natural rhythms`]],
+   tip:`“是通过…制定的”降级成 formulated by … 过去分词短语，否则一句三个谓语。`},
+  {n:19,t:`中国古典园林`,who:`刘晓燕`,
+   zh:`不同于西方园林追求几何对称与人工雕琢，中国古典园林崇尚“虽由人作，宛自天开”的理念，力求在有限的空间内营造出无限的自然意境。`,
+   parts:[[`S`,`classical Chinese gardens`],[`V`,`embrace`],[`O`,`the philosophy of …`]],
+   tip:`Unlike Western gardens, which … 让西方园林退进从句；主语是 gardens，striving 是状语。`},
+  {n:20,t:`中国传统印染技艺`,who:`刘晓燕`,
+   zh:`手工艺人将工艺、文化遗产与自然资源相结合，利用天然染料在纺织品上创造出鲜明而精致的图案。`,
+   parts:[[`S`,`Artisans`],[`V`,`combined`],[`O`,`craftsmanship, cultural heritage, and natural resources`]],
+   tip:`“利用…创造出”降级成 utilizing … to create …，不另起谓语。`},
+  {n:21,t:`十二生肖`,who:`刘晓燕`,
+   zh:`人们相信每种动物都代表着特定的性格特征，并对出生在其对应年份之人的个性和命运产生深远影响。`,
+   parts:[[`S`,`It（形式主语）`],[`V`,`is believed`],[`O`,`that each animal represents … and exerts …`]],
+   tip:`真正的主干在 that 从句里：each animal 是 represents / exerts 两个谓语的主语。`},
+  {n:22,t:`京剧脸谱`,who:`刘晓燕`,
+   zh:`脸谱绘制极为注重细节，创作过程中使用的每一笔线条、每一种颜色都具有特定含义。`,
+   parts:[[`S`,`The creation of facial masks`],[`V`,`places`],[`O`,`great emphasis on detail`]],
+   tip:`第二句用 with every line and color … carrying specific meanings（with 复合结构）收进去，不再另起谓语。`},
+  {n:23,t:`茶马古道`,who:`刘晓燕`,
+   zh:`茶马古道是古代中国西南地区重要的商贸通道，形成于一千多年前。`,
+   parts:[[`S`,`The Ancient Tea Horse Road`],[`V`,`was`],[`C（表语）`,`an important trade route`]],
+   tip:`formed over a thousand years ago 是后置定语，不是第二个谓语（否则一句两个 was）。`},
+  {n:24,t:`文创热`,who:`刘晓燕`,
+   zh:`文创产品一端连接着数千年积淀的历史文明，一端连接的是今天的生活方式、消费场景和文化心理，汇合形成了强大的文化创新动力。`,
+   parts:[[`S`,`they (= cultural and creative products)`],[`V`,`are linked`],[`O`,`to today's lifestyle, consumption scenarios, and cultural psychology`]],
+   tip:`中文“一端…一端…”用 On one end … On the other end … 对举；汇合形成 用 thus converging to form 状语。`},
+  {n:25,t:`直播带货`,who:`刘晓燕`,
+   zh:`如今，直播带货打破了时空壁垒，让农户能直接对接广阔的消费市场。`,
+   parts:[[`S`,`live-streaming e-commerce`],[`V`,`has broken down`],[`O`,`time and space barriers`]],
+   tip:`“让农户能…”降级成 enabling farmers to connect …，不是第二个谓语。`},
+  {n:26,t:`银发旅游`,who:`刘晓燕`,
+   zh:`养老金支付能力的持续强化，为银发旅游消费扩张提供核心经济支撑。`,
+   parts:[[`S`,`The continuous enhancement (of pension payment capacity)`],[`V`,`provides`],[`O`,`core economic support`]],
+   tip:`“…的持续强化”是长主语，中心词是 enhancement；for 短语表对象，不进主干。`}
+];
+
+const TAGS = { A:`找主干`, B:`补主语`, C:`数谓语`, D:`宾还是表`, E:`改主干` };
+
+const QS = [
+  /* ---------- A 组：找主干 ---------- */
+  {id:`A1`,tag:`A`,
+   stem:`<span class="cn">（第 1 篇 · 平陆运河）这句的主干是？</span><span class="sen">The local government attached great importance to ecological protection and took a series of measures to reduce the impact of construction on the environment and wildlife.</span>`,
+   options:[
+     {t:`The local government / attached / ecological protection`},
+     {t:`The local government / attached … and took … / importance … measures`,ok:true},
+     {t:`The impact of construction / reduced / the environment and wildlife`},
+     {t:`The local government / took / to reduce the impact`}],
+   why:`两个并列谓语 <b>attached … and took …</b> 共用一个主语，缺一不可。A 只留了第一个动作，把“采取多种措施”整条信息丢了。C 把状语里的名词当主语，D 把目的状语 <code>to reduce</code> 当谓语。`},
+
+  {id:`A2`,tag:`A`,
+   stem:`<span class="cn">（第 1 篇）这句的主干是？</span><span class="sen">This canal, which links rivers with the sea, can ship goods from southwestern China directly to overseas markets, considerably shortening the transport distance and significantly reducing the transport costs.</span>`,
+   options:[
+     {t:`This canal / links / rivers`},
+     {t:`This canal / can ship / goods`,ok:true},
+     {t:`shortening … and reducing … / (无主语)`},
+     {t:`This canal / can ship / goods … shortening … reducing …`}],
+   why:`<code>which links rivers with the sea</code> 是定语从句，links 不算主句谓语；<code>shortening / reducing</code> 是结果状语。主干到 goods 为止，<code>from … to …</code>、<code>considerably …</code> 全是状语。`},
+
+  {id:`A3`,tag:`A`,
+   stem:`<span class="cn">（第 2 篇 · 智慧养老）这句的主语中心词是？</span><span class="sen">Devices such as smart watches can monitor elderly people's health status in real time, informing their family and the community when something unusual is found.</span>`,
+   options:[
+     {t:`smart watches`},
+     {t:`Devices`,ok:true},
+     {t:`elderly people`},
+     {t:`their family and the community`}],
+   why:`<code>such as smart watches</code> 是插在主语后面的定语，主语中心词仍是 <b>Devices</b>。<code>informing …</code> 是伴随状语，<code>when …</code> 是它的时间从句——都不进主干。`},
+
+  {id:`A4`,tag:`A`,
+   stem:`<span class="cn">（第 2 篇）这句的谓语是？</span><span class="sen">The elderly care service platforms built by communities allow elderly people to book services like home care and meal assistance without leaving their homes.</span>`,
+   options:[
+     {t:`built`},
+     {t:`allow`,ok:true},
+     {t:`book`},
+     {t:`leaving`}],
+   why:`<code>built by communities</code> 是过去分词后置定语（谁建的），<b>allow</b> 才是谓语：<code>allow sb to do</code> 里 to book 是宾语补足语，<code>without leaving</code> 是状语。`},
+
+  {id:`A5`,tag:`A`,
+   stem:`<span class="cn">（第 3 篇 · 长征精神）这一句里有几个主句谓语动词？</span><span class="sen">The Long March spirit, a precious spiritual treasure of the Chinese nation, is deeply rooted in the Chinese people's hearts, serving as a strong force that inspires people to fear no hardships and move forward bravely.</span>`,
+   options:[
+     {t:`1 个：is rooted`,ok:true},
+     {t:`2 个：is rooted / serving`},
+     {t:`2 个：is rooted / inspires`},
+     {t:`3 个：is rooted / inspires / move`}],
+   why:`<code>a precious spiritual treasure …</code> 是同位语，<code>serving as …</code> 是状语，<code>that inspires …</code> 是修饰 force 的定语从句，<code>to fear</code> 是不定式。主句只有 <b>is rooted</b> 一个谓语。`},
+
+  {id:`A6`,tag:`A`,
+   stem:`<span class="cn">（第 6 篇 · 光伏产业）这句的主干是？</span><span class="sen">Accounting for more than 70% of the global market share, China's PV modules cover a wide range of application fields including large-scale ground power stations, distributed power generation and civilian energy storage.</span>`,
+   options:[
+     {t:`China's PV modules / cover / a wide range of application fields`,ok:true},
+     {t:`Accounting for … / cover / application fields`},
+     {t:`the global market share / covers / application fields`},
+     {t:`China's PV modules / accounting / market share`}],
+   why:`句首 <code>Accounting for …</code> 是现在分词状语，逻辑主语就是后面的 China's PV modules；<code>including …</code> 是举例说明 fields，不进主干。`},
+
+  {id:`A7`,tag:`A`,
+   stem:`<span class="cn">（第 11 篇 · AI 与实体经济）这句的主语是？</span><span class="sen">In recent years, breakthrough progress in artificial intelligence technology has been profoundly reshaping China's manufacturing and service industries.</span>`,
+   options:[
+     {t:`artificial intelligence technology`},
+     {t:`breakthrough progress`,ok:true},
+     {t:`China's manufacturing and service industries`},
+     {t:`In recent years`}],
+   why:`主语中心词是 <b>progress</b>，<code>in artificial intelligence technology</code> 只是修饰它的定语。中文“人工智能…重塑”最容易让人把 AI 当主语——但英文的谓语 has been reshaping 是跟着 progress 走的。`},
+
+  {id:`A8`,tag:`A`,
+   stem:`<span class="cn">（第 19 篇 · 中国古典园林）这句的主干是？</span><span class="sen">Unlike Western gardens, which pursue geometric symmetry and artificial ornamentation, classical Chinese gardens embrace the philosophy of “crafted by human hands, yet appearing as if created by nature”.</span>`,
+   options:[
+     {t:`Western gardens / pursue / symmetry`},
+     {t:`classical Chinese gardens / embrace / the philosophy`,ok:true},
+     {t:`classical Chinese gardens / striving / charm`},
+     {t:`Unlike Western gardens / embrace / philosophy`}],
+   why:`<code>which pursue …</code> 挂在 Western gardens 后面构成定语从句；<code>Unlike …</code> 是介词短语状语。主句主语只能是后面的 <b>classical Chinese gardens</b>。`},
+
+  {id:`A9`,tag:`A`,
+   stem:`<span class="cn">（第 24 篇 · 文创热）这句的谓语是？</span><span class="sen">In recent years, cultural and creative products, which combine regional culture with emotional value, have become a new hotspot in cultural tourism souvenirs.</span>`,
+   options:[
+     {t:`combine`},
+     {t:`have become`,ok:true},
+     {t:`combine / have become`},
+     {t:`are`}],
+   why:`<code>which combine …</code> 是定语从句里的谓语；主句谓语是 <b>have become</b>。注意后面 <code>a new hotspot</code> 是<b>表语</b>而不是宾语——become 是系动词。`},
+
+  {id:`A10`,tag:`A`,
+   stem:`<span class="cn">（第 26 篇 · 银发旅游）这句的主语中心词是？</span><span class="sen">The continuous enhancement of pension payment capacity provides core economic support for the expansion of elderly tourism consumption.</span>`,
+   options:[
+     {t:`pension payment capacity`},
+     {t:`The continuous enhancement`,ok:true},
+     {t:`the expansion`},
+     {t:`elderly tourism consumption`}],
+   why:`<code>of pension payment capacity</code> 是修饰 enhancement 的定语；<code>for the expansion …</code> 是 provides 的对象状语。中文“…的持续强化”这种长主语，英文的中心词永远是“的”后面那个名词。`},
+
+  /* ---------- B 组：补主语 ---------- */
+  {id:`B1`,tag:`B`,
+   stem:`<span class="cn">中文没有主语，英文怎么起头？</span><span class="line cn">可以预见，新质生产力将成为未来中国经济高质量发展的关键引擎。</span>`,
+   options:[
+     {t:`It is foreseeable that new quality productive forces will become a key engine …`,ok:true},
+     {t:`Can foresee that new quality productive forces will become …`},
+     {t:`It can foresee that new quality productive forces will become …`},
+     {t:`Foreseeable, new quality productive forces will become …`}],
+   why:`“可以预见”没有施动者，用形式主语 <b>It is foreseeable that …</b>。foresee 是及物动词，前面必须有能预见的人，所以“Can foresee …”“It can foresee …”都缺主语。`},
+
+  {id:`B2`,tag:`B`,
+   stem:`<span class="cn">“人们相信…”怎么落成英文主干？</span><span class="line cn">人们相信每种动物都代表着特定的性格特征，并对出生在其对应年份之人的个性和命运产生深远影响。</span>`,
+   options:[
+     {t:`It is believed that each animal represents … and exerts …`,ok:true},
+     {t:`People are believed that each animal represents …`},
+     {t:`Each animal is believed that it represents …`},
+     {t:`Believed that each animal represents …`}],
+   why:`<b>It is believed that …</b> 是固定句式，真正的主干在从句里：each animal 同时是 represents 和 exerts 的主语。people 不能既作被动主语又带 that 从句（believe 不能这样用）。`},
+
+  {id:`B3`,tag:`B`,
+   stem:`<span class="cn">中文“建起”“保存”没有施动者，怎么处理？</span><span class="line cn">如今，长征沿线已建起纪念馆，也保存了众多历史遗址。</span>`,
+   options:[
+     {t:`Nowadays, memorial halls have been built and many historical sites have been preserved along the route.`,ok:true},
+     {t:`Nowadays, built memorial halls and preserved many historical sites along the route.`},
+     {t:`Nowadays, it has built memorial halls and preserved many historical sites.`},
+     {t:`Nowadays, we have been built memorial halls and preserved many historical sites.`}],
+   why:`没人建、没人保存 → <b>宾语提前 + be done</b>。这里其实是两个不同的主语各自被动，所以两个被动谓语都要保留。`},
+
+  {id:`B4`,tag:`B`,
+   stem:`<span class="cn">“被誉为…的平陆运河”这种长定语怎么落到主语上？</span><span class="line cn">被誉为“世纪工程”的平陆运河位于广西壮族自治区，全长约 134 公里。</span>`,
+   options:[
+     {t:`The Pinglu Canal, hailed as the “project of the century”, is located in …`,ok:true},
+     {t:`Hailed as the “project of the century” is located in …`},
+     {t:`Being hailed as the “project of the century”, the Pinglu Canal located in …`},
+     {t:`The Pinglu Canal hailed as the “project of the century” located in …`}],
+   why:`英文长定语只能后置：<b>主语 + 分词短语 + 谓语</b>。B 丢了主语；C 里 located 少一个 be（要 is located）；D 既缺逗号又让 hailed 看起来像谓语，一句两个谓语。`},
+
+  {id:`B5`,tag:`B`,
+   stem:`<span class="cn">“通过…，许多城市…”的主语是谁？</span><span class="line cn">通过实施垃圾分类、资源回收和工业废弃物再利用等措施，许多城市在减少资源浪费和环境污染方面取得了显著成效。</span>`,
+   options:[
+     {t:`Through the implementation of measures such as …, many cities have achieved remarkable results …`,ok:true},
+     {t:`Through the implementation of measures such as … has achieved remarkable results …`},
+     {t:`Implementing waste sorting and resource recycling has achieved remarkable results, many cities.`},
+     {t:`Many cities through the implementation of measures such as … achieving remarkable results …`}],
+   why:`<code>Through …</code> 是方式状语，不是主语。<b>many cities</b> 是复数，谓语必须用 have achieved；D 里 achieving 让整句没有谓语。`},
+
+  {id:`B6`,tag:`B`,
+   stem:`<span class="cn">“与…不同”落在句首时，后面必须紧跟什么？</span><span class="line cn">与普通工业机器人不同，人形机器人拥有与人类相似的外形和运动能力。</span>`,
+   options:[
+     {t:`Unlike ordinary industrial robots, humanoid robots have a human-like appearance and movement capability.`,ok:true},
+     {t:`Unlike ordinary industrial robots, humanoid robots' appearance and movement capability have …`},
+     {t:`Different from ordinary industrial robots have a human-like appearance …`},
+     {t:`Compared with ordinary industrial robots, have a human-like appearance …`}],
+   why:`Unlike / Different from 都是介词短语，后面必须紧跟<b>真正的主语</b> humanoid robots。B 把主语换成了 appearance（后文 enabling them 就指代不清），C 把介词短语当主语，D 直接没有主语。`},
+
+  {id:`B7`,tag:`B`,
+   stem:`<span class="cn">“这一历法是…制定的，体现了…”哪个当谓语？</span><span class="line cn">这一古老的历法是通过观察太阳的年度运动而制定的，体现了中国人“天人合一”的哲学思想，蕴含着对自然节律的深深敬意。</span>`,
+   options:[
+     {t:`This ancient calendar, formulated by observing the sun's annual motion, reflects … and embodies …`,ok:true},
+     {t:`This ancient calendar was formulated by observing …, reflects … and embodies …`},
+     {t:`By observing the sun's annual motion, this ancient calendar reflects …`},
+     {t:`This ancient calendar, formulating by observing …, reflects …`}],
+   why:`“是通过…制定的”是对历法的补充说明，降级成过去分词 <code>formulated by …</code>；主要信息“体现了/蕴含着”才是谓语。B 一句三个谓语，C 的逻辑主语变成“历法观察太阳”讲不通，D 的现在分词形式错了。`},
+
+  {id:`B8`,tag:`B`,
+   stem:`<span class="cn">这句的主语和谓语搭配对吗？选出正确的一项。</span><span class="line cn">在中国，孝道塑造了家庭结构和人际关系，强调长幼有序以及子女对父母应尽的责任。</span>`,
+   options:[
+     {t:`In China, filial piety has shaped family structures and interpersonal relationships, emphasizing …`,ok:true},
+     {t:`In China, family structures and interpersonal relationships have shaped filial piety …`},
+     {t:`In China, has shaped family structures and interpersonal relationships …`},
+     {t:`In China, filial piety has been shaped family structures …`}],
+   why:`中文主语“孝道”在句首状语之后，英文也要把 <b>filial piety</b> 放主语位；“在中国”是地点状语。B 主宾颠倒，C 没有主语，D 被动与宾语混用。`},
+
+  /* ---------- C 组：数谓语 ---------- */
+  {id:`C1`,tag:`C`,
+   stem:`<span class="cn">（第 1 篇）这句有几个谓语动词？</span><span class="sen">The opening of the canal has not only promoted economic development along the route, but also created more job opportunities for local residents.</span>`,
+   options:[
+     {t:`1 个`},
+     {t:`2 个`,ok:true},
+     {t:`3 个`},
+     {t:`0 个，因为是被动`}],
+   why:`<b>has promoted … but also created</b>：两个过去分词共用一个 has，构成 not only … but also … 的并列谓语。<code>not only … but also …</code> 连接的后半句<u>不要</u>再补一个 has。`},
+
+  {id:`C2`,tag:`C`,
+   stem:`<span class="cn">（第 3 篇）这句有几个主句谓语？</span><span class="sen">From 1934 to 1936, the Red Army soldiers crossed numerous rivers and mountains, kept moving forward under extremely hard conditions, and finally successfully completed the Long March.</span>`,
+   options:[
+     {t:`1 个`},
+     {t:`2 个`},
+     {t:`3 个`,ok:true},
+     {t:`4 个`}],
+   why:`<b>crossed / kept / completed</b> 三个并列谓语，靠 and 串起来，时态一致（都用过去式）。<code>moving</code> 是 kept 的宾语动作，不算谓语。这就是“中文三个动词、英文三个并列谓语”的标准处理。`},
+
+  {id:`C3`,tag:`C`,
+   stem:`<span class="cn">（第 8 篇 · 人形机器人）这句有几个主句谓语？</span><span class="sen">Unlike ordinary industrial robots, humanoid robots have a human-like appearance and movement capability, enabling them to adapt to the various environments and tools designed for humans.</span>`,
+   options:[
+     {t:`1 个`,ok:true},
+     {t:`2 个`},
+     {t:`3 个`},
+     {t:`4 个`}],
+   why:`只有 <b>have</b> 一个谓语。<code>enabling</code> 是结果状语，<code>to adapt</code> 是不定式，<code>designed for humans</code> 是过去分词定语——三个都是非谓语，别数进去。`},
+
+  {id:`C4`,tag:`C`,
+   stem:`<span class="cn">（第 20 篇 · 印染技艺）这句有几个谓语的“动作”？</span><span class="sen">Artisans combined craftsmanship, cultural heritage, and natural resources, utilizing natural dyes extracted from plants, herbs, and other organic materials to create vibrant and intricate patterns on textiles.</span>`,
+   options:[
+     {t:`1 个`,ok:true},
+     {t:`2 个`},
+     {t:`3 个`},
+     {t:`4 个`}],
+   why:`中文有“结合 / 利用 / 创造”三个动作，英文只保留 <b>combined</b> 作谓语，其余两个用 <code>utilizing … to create …</code> 降级成状语。这是本类题材最常见的处理方式。`},
+
+  {id:`C5`,tag:`C`,
+   stem:`<span class="cn">（第 22 篇 · 京剧脸谱）这句有几个主句谓语？</span><span class="sen">The creation of facial masks places great emphasis on detail, with every line and color used carrying specific meanings.</span>`,
+   options:[
+     {t:`1 个`,ok:true},
+     {t:`2 个`},
+     {t:`3 个`},
+     {t:`4 个`}],
+   why:`只有 <b>places</b>。<code>with every line and color used carrying …</code> 是 with 复合结构（used 是过去分词、carrying 是现在分词），整个短语作状语，不是第二个分句。`},
+
+  {id:`C6`,tag:`C`,
+   stem:`<span class="cn">（第 18 篇 · 二十四节气）这句有几个谓语动词？</span><span class="sen">This ancient calendar, formulated by observing the sun's annual motion, reflects the Chinese philosophy of harmony between man and nature and embodies a deep respect for natural rhythms.</span>`,
+   options:[
+     {t:`1 个`},
+     {t:`2 个`,ok:true},
+     {t:`3 个`},
+     {t:`4 个`}],
+   why:`<b>reflects</b> 和 <b>embodies</b> 两个并列谓语；<code>formulated</code>、<code>observing</code> 都是非谓语。两个谓语共用主语 This ancient calendar，时态都用一般现在时。`},
+
+  {id:`C7`,tag:`C`,
+   stem:`<span class="cn">（第 6 篇）这句有几个谓语动词？</span><span class="sen">The development of the PV industry not only helps China steadily advance the dual carbon goals, but also makes significant contributions to global energy transition and climate governance.</span>`,
+   options:[
+     {t:`1 个`},
+     {t:`2 个`,ok:true},
+     {t:`3 个`},
+     {t:`4 个`}],
+   why:`<b>helps</b> … <b>but also makes</b> 两个谓语（都用第三人称单数，因为主语 development 是单数）。<code>advance</code> 在 helps sb do 结构里是宾语补足语，不加 to。`},
+
+  {id:`C8`,tag:`C`,
+   stem:`<span class="cn">（第 10 篇 · 长征）这句有几个谓语动词？</span><span class="sen">The victory of the Long March not only preserved the effective forces of the Chinese revolution but also forged the great Long March spirit.</span>`,
+   options:[
+     {t:`1 个`},
+     {t:`2 个`,ok:true},
+     {t:`3 个`},
+     {t:`4 个`}],
+   why:`<b>preserved … but also forged</b> 两个并列谓语，主语都是 The victory。注意不要写成 “not only preserved … but also it forged”，一加 it 就变成两个分句、主干就散了。`},
+
+  /* ---------- D 组：宾语还是表语 ---------- */
+  {id:`D1`,tag:`D`,
+   stem:`<span class="cn">划线部分在句中作什么成分？</span><span class="sen">Urbanization is <u>a crucial engine of the modernization process</u>.</span>`,
+   zhOpt:true,
+   options:[
+     {t:`宾语`},
+     {t:`表语`,ok:true},
+     {t:`定语`},
+     {t:`同位语`}],
+   why:`系动词 <b>is</b> 后面说明主语“是什么”，是<b>表语</b>。宾语是动作的承受者，这里没有动作。主系表结构不需要“凑”一个宾语。`},
+
+  {id:`D2`,tag:`D`,
+   stem:`<span class="cn">这句的谓语怎么划？</span><span class="sen">The core challenge for humanoid robots lies in the deep integration of technologies such as motion control, perception and interaction, and energy endurance.</span>`,
+   zhOpt:true,
+   options:[
+     {t:`lies / 后面是表语`},
+     {t:`lies in / 后面是介词宾语`,ok:true},
+     {t:`lies in / 后面是表语`},
+     {t:`lies / 后面是宾语`}],
+   why:`<b>lie in</b> 是“在于”，整体作谓语（介词动词），后面 <code>the deep integration …</code> 是<b>介词宾语</b>。如果只划 lies，句子就变成“挑战躺下”，不通。`},
+
+  {id:`D3`,tag:`D`,
+   stem:`<span class="cn">serve as 后面这部分是什么成分？</span><span class="sen">New quality productive forces represent an important concept in China's economic landscape and serve as <u>the core driving force for high-quality social development</u>.</span>`,
+   zhOpt:true,
+   options:[
+     {t:`宾语`},
+     {t:`表语`,ok:true},
+     {t:`宾语补足语`},
+     {t:`定语`}],
+   why:`<b>serve as</b> 意思是“充当、作为”，相当于系动词，后面接<b>表语</b>。前一半 <code>represent an important concept</code> 才是真正的动宾。一个句子里两个“是”，用 represent + serve as 分开，才不会写成 is …, is …。`},
+
+  {id:`D4`,tag:`D`,
+   stem:`<span class="cn">这句的谓语和 to explain 分别是什么？</span><span class="sen">It was used to explain various aspects of life and nature, including the human body's composition …</span>`,
+   zhOpt:true,
+   options:[
+     {t:`was used 是谓语；to explain 是目的状语`,ok:true},
+     {t:`was used 是谓语；to explain 是宾语`},
+     {t:`used 是谓语；to explain 是宾语补足语`},
+     {t:`was 是系动词；used 是表语`}],
+   why:`<code>be used to do</code> = 被用来做某事，<b>to do 表目的</b>，不是宾语。别和 <code>be used to doing</code>（习惯于）搞混，那才是介词 + 动名词。`},
+
+  {id:`D5`,tag:`D`,
+   stem:`<span class="cn">became 后面这部分是什么？</span><span class="sen">The tea trade, in particular, became <u>the cornerstone of the regional economy</u>.</span>`,
+   zhOpt:true,
+   options:[
+     {t:`宾语`},
+     {t:`表语`,ok:true},
+     {t:`同位语`},
+     {t:`宾语补足语`}],
+   why:`<b>become</b> 是系动词（变得、成为），后面是<b>表语</b>，说明主语的身份。同理：remain / seem / turn / grow 后面也是表语。`},
+
+  {id:`D6`,tag:`D`,
+   stem:`<span class="cn">这句要不要补宾语？</span><span class="sen">They are not merely physical spaces.</span>`,
+   zhOpt:true,
+   options:[
+     {t:`缺宾语，are 后面应该有动作承受者`},
+     {t:`不缺，are 是系动词，physical spaces 是表语`,ok:true},
+     {t:`缺谓语，应该加一个实义动词`},
+     {t:`缺主语，they 指代不明`}],
+   why:`主系表结构本来就没有宾语。原句的意思是“它们不只是物理空间”，表达完整。若硬改成 <code>They do not merely have physical spaces</code>，意思就变成了“它们没有物理空间”，跑题。`},
+
+  /* ---------- E 组：改主干 ---------- */
+  {id:`E1`,tag:`E`,
+   stem:`<span class="cn">中文：中国的光伏产业实现了跨越式发展。哪个主干立得住？</span>`,
+   options:[
+     {t:`China's photovoltaic industry has been achieved leapfrog development.`},
+     {t:`China's photovoltaic industry has achieved leapfrog development.`,ok:true},
+     {t:`Leapfrog development has achieved China's photovoltaic industry.`},
+     {t:`China's photovoltaic industry achieved leapfrog development has.`}],
+   why:`achieve 是及物动词，主语是“产业”，宾语是“发展”。A 把不及物/主动的 achieve 写成了被动还带宾语，D 语序全乱。`},
+
+  {id:`E2`,tag:`E`,
+   stem:`<span class="cn">中文：发展循环经济对实现可持续发展至关重要。哪个主干立得住？</span>`,
+   options:[
+     {t:`Develop a circular economy is crucial for achieving sustainable development.`},
+     {t:`Developing a circular economy is crucial for achieving sustainable development.`,ok:true},
+     {t:`Developing a circular economy are crucial for achieving sustainable development.`},
+     {t:`To developing a circular economy is crucial for achieving sustainable development.`}],
+   why:`动词原形不能作主语，要用<b>动名词</b>；一个动名词短语作主语 → 谓语用单数 <b>is</b>。另外 for achieving 后面也要用动名词，不能 for achieve。`},
+
+  {id:`E3`,tag:`E`,
+   stem:`<span class="cn">中文：长征沿线已建起纪念馆。哪个主干立得住？</span>`,
+   options:[
+     {t:`Memorial halls have built along the route.`},
+     {t:`Memorial halls have been built along the route.`,ok:true},
+     {t:`Along the route have built memorial halls.`},
+     {t:`It has built memorial halls along the route.`}],
+   why:`没人“建”，用被动。<code>have built</code> 后面必须跟宾语，没有宾语就说明它是被动漏了 be。D 用 it 当代词，但 it 指代不明。`},
+
+  {id:`E4`,tag:`E`,
+   stem:`<span class="cn">中文：人形机器人有望成为未来智能社会的重要组成部分。哪个主干立得住？</span>`,
+   options:[
+     {t:`Humanoid robots are expected to become an important part of the future intelligent society.`,ok:true},
+     {t:`Humanoid robots expect to become an important part of the future intelligent society.`},
+     {t:`It is expected humanoid robots become an important part ….`},
+     {t:`Humanoid robots are expected becoming an important part ….`}],
+   why:`“有望”= be expected to do，用<b>被动</b>，因为期待的主体不是机器人自己。C 漏了 that/for … to 的结构，D 的 expect 后面只能接 to do，不能接 doing。`},
+
+  {id:`E5`,tag:`E`,
+   stem:`<span class="cn">中文：它通过智能诊断系统辅助医生做出更精准的判断。哪个主干立得住？</span>`,
+   options:[
+     {t:`It assists doctors in making more accurate judgments through intelligent diagnostic systems.`,ok:true},
+     {t:`It assists doctors making more accurate judgments.`},
+     {t:`It is assisted doctors in making more accurate judgments.`},
+     {t:`It assists to doctors in making more accurate judgments.`}],
+   why:`固定搭配 <b>assist sb in doing sth</b>。B 丢介词，C 主动写成被动还带宾语，D 多了一个 to。`},
+
+  {id:`E6`,tag:`E`,
+   stem:`<span class="cn">中文：许多城市在减少资源浪费和环境污染方面取得了显著成效。哪个主干立得住？</span>`,
+   options:[
+     {t:`Many cities has achieved remarkable results in reducing the waste of resources …`},
+     {t:`Many cities have achieved remarkable results in reducing the waste of resources and environmental pollution.`,ok:true},
+     {t:`Many cities have been achieved remarkable results in reducing ….`},
+     {t:`Reducing the waste of resources, many cities have achieved remarkable results.`}],
+   why:`主语 <b>many cities</b> 是复数，谓语必须 have。C 把主动写成被动还带宾语；D 的现在分词逻辑主语变成了“城市减少浪费”这件事，说不通。`},
+
+  {id:`E7`,tag:`E`,
+   stem:`<span class="cn">中文：推进新质生产力不仅依赖技术革新，更需要培养高素质人才。哪个主干立得住？</span>`,
+   options:[
+     {t:`Advancing new quality productive forces relies not only on technological innovation but also on cultivating high-quality talents.`,ok:true},
+     {t:`Advancing new quality productive forces relies not only technological innovation but also cultivating talents.`},
+     {t:`Advancing new quality productive forces not only relies on technological innovation but also on cultivating talents.`},
+     {t:`Advancing new quality productive forces relies not only on technological innovation, but also need cultivate talents.`}],
+   why:`not only … but also … 后面要接<b>平行结构</b>：<code>on A but also on B</code>。B 丢了介词，C 把 not only 塞到了动词前面导致后项对不上，D 后半句换了主语和动词。`},
+
+  {id:`E8`,tag:`E`,
+   stem:`<span class="cn">中文：这一历史贸易路线也激发了现代振兴区域旅游的努力。哪个主干立得住？</span>`,
+   options:[
+     {t:`This historic trade route has also inspired modern efforts to revitalize regional tourism.`,ok:true},
+     {t:`This historic trade route has also been inspired modern efforts to revitalize regional tourism.`},
+     {t:`This historic trade route has also inspired to revitalize regional tourism.`},
+     {t:`Modern efforts to revitalize regional tourism have inspired this historic trade route.`}],
+   why:`inspire 的宾语是“努力（efforts）”，<code>to revitalize …</code> 是修饰 efforts 的定语。B 被动混主动，C 少了宾语，D 主宾颠倒（变成努力激发了路线）。`}
+];
+
+
+/* ============ 渲染：26 篇 ============ */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const listEl = document.getElementById("svolist");
+listEl.innerHTML = SVO.map(x => `
+  <article class="svo">
+    <div class="svoh"><span class="num">${x.n}</span><b>${esc(x.t)}</b><span class="who">${esc(x.who)}</span></div>
+    <p class="zhline">${esc(x.zh)}</p>
+    <div class="parts">${x.parts.map(p => `
+      <div class="part"><span class="plab ${p[0] === "S" ? "s" : p[0] === "V" ? "v" : "o"}">${esc(p[0])}</span><span class="ptxt">${esc(p[1])}</span></div>`).join("")}
+    </div>
+    <p class="tip">${esc(x.tip)}</p>
+  </article>`).join("");
+
+/* ============ 渲染：题目 ============ */
+const KEY = "cet6-svo-v1";
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ progress = {}; }
+function saveProgress(){ try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch(e){} }
+
+let filter = "all";
+const qlist = document.getElementById("qlist");
+
+function score(){
+  const done = QS.filter(q => progress[q.id]).length;
+  const ok = QS.filter(q => progress[q.id] === "ok").length;
+  document.getElementById("sDone").textContent = done;
+  document.getElementById("sTotal").textContent = QS.length;
+  document.getElementById("sRate").textContent = done ? Math.round(ok / done * 100) + "%" : "—";
+  document.getElementById("sBar").style.width = (done / QS.length * 100) + "%";
+}
+
+function qHTML(q){
+  const st = progress[q.id];
+  const opts = q.options.map((o, i) => {
+    let cls = "opt";
+    if(st){ if(o.ok) cls += " ok"; else if(st === "no" && progress["pick-" + q.id] === i) cls += " no"; }
+    return `<button class="${cls}" data-q="${q.id}" data-i="${i}" ${st ? "disabled" : ""}>
+      <span class="lt">${"ABCD"[i]}</span><span class="tx ${q.zhOpt ? "zh" : ""}">${o.t}</span></button>`;
+  }).join("");
+  const mark = st ? `<span class="qdone ${st}">${st === "ok" ? "✓ 正确" : "✗ 错了"}</span>` : "";
+  return `<article class="q">
+    <div class="qh"><span class="qid">${q.id}</span><span class="qtag">${TAGS[q.tag]}</span>${mark}</div>
+    <div class="stem">${q.stem}</div>
+    <div class="opts">${opts}</div>
+    <div class="why ${st ? "on" : ""}">${q.why}</div>
+  </article>`;
+}
+
+function renderQuiz(){
+  const list = QS.filter(q => filter === "all" || q.tag === filter);
+  qlist.innerHTML = list.map(qHTML).join("");
+  score();
+}
+
+qlist.addEventListener("click", e => {
+  const btn = e.target.closest("button.opt");
+  if(!btn || btn.disabled) return;
+  const q = QS.find(x => x.id === btn.dataset.q);
+  const i = +btn.dataset.i;
+  const ok = !!q.options[i].ok;
+  progress[q.id] = ok ? "ok" : "no";
+  progress["pick-" + q.id] = i;
+  saveProgress();
+  const card = btn.closest(".q");
+  card.outerHTML = qHTML(q);
+  score();
+});
+
+document.getElementById("filter").addEventListener("click", e => {
+  const b = e.target.closest("button[data-g]");
+  if(!b) return;
+  filter = b.dataset.g;
+  document.querySelectorAll("#filter button").forEach(x => x.classList.toggle("on", x === b));
+  renderQuiz();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if(!confirm("清空所有答题记录？")) return;
+  progress = {};
+  saveProgress();
+  renderQuiz();
+});
+
+/* ============ 标签页 / 字号 / 主题 ============ */
+function switchTab(tab){
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
+  document.getElementById("tab-analysis").style.display = tab === "analysis" ? "" : "none";
+  document.getElementById("tab-quiz").style.display = tab === "quiz" ? "" : "none";
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-tab]");
+  if(!b) return;
+  switchTab(b.dataset.tab);
+  try { history.replaceState(null, "", "#" + b.dataset.tab); } catch(err){}
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+if(location.hash === "#quiz") switchTab("quiz");
+
+const SIZES = ["s", "m", "l"], SIZE_LABEL = { s: "标准", m: "大", l: "特大" };
+let size = "m";
+try { if(SIZES.includes(localStorage.getItem("cet6-size"))) size = localStorage.getItem("cet6-size"); } catch(e){}
+function applySize(){
+  document.documentElement.dataset.size = size;
+  const b = document.getElementById("sizeBtn");
+  if(b) b.textContent = "字号 " + SIZE_LABEL[size];
+}
+document.getElementById("sizeBtn").addEventListener("click", () => {
+  size = SIZES[(SIZES.indexOf(size) + 1) % SIZES.length];
+  applySize();
+  try { localStorage.setItem("cet6-size", size); } catch(e){}
+});
+applySize();
+
+let theme = "light";
+try { theme = localStorage.getItem("cet6-theme") || "light"; } catch(e){}
+const tcMeta = document.getElementById("tcMeta");
+function applyTheme(){
+  document.documentElement.dataset.theme = theme;
+  if(tcMeta) tcMeta.content = theme === "dark" ? "#080d1a" : "#f4f6fb";
+}
+applyTheme();
+document.getElementById("themeBtn").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  applyTheme();
+  try { localStorage.setItem("cet6-theme", theme); } catch(e){}
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
