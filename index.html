@@ -245,6 +245,45 @@
   .voicebar button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.34rem .7rem;font-size:.83rem;font-weight:600;min-height:2rem;white-space:nowrap}
   .voicebar button:hover{border-color:var(--brand);color:var(--brand)}
 
+  /* ---- 宽屏：筛选移到左侧竖排 ---- */
+  @media (min-width:1024px){
+    :root{--maxw:1160px}
+    .wrap{
+      display:grid;grid-template-columns:228px minmax(0,900px);
+      column-gap:1.5rem;align-items:start;
+    }
+    .controls{
+      grid-column:1;grid-row:1/span 4;flex-direction:column;align-items:stretch;
+      gap:.5rem;margin-bottom:0;position:sticky;top:4.3rem;
+    }
+    .controls .seg{flex-direction:column;overflow:visible;gap:2px}
+    .controls .seg button{width:100%;text-align:left;padding:.5rem .7rem}
+    .controls .btn{width:100%;text-align:left}
+    .summary,#tmplWrap,#quizWrap,#list,footer{grid-column:2}
+    .summary{margin-top:0}
+  }
+
+  /* ---- 词组测试 ---- */
+  .qbar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .qbar b{color:var(--ink)}
+  .qzh{font-size:1.1rem;line-height:1.8;margin:.6rem 0 0;font-weight:600}
+  .qen{font-size:.83rem;color:var(--muted);margin:.35rem 0 0}
+  .qinput{
+    width:100%;margin-top:.7rem;padding:.62rem .8rem;border-radius:11px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font-size:1rem;font-family:Arial,Helvetica,sans-serif;outline:none;
+  }
+  .qinput:focus{border-color:var(--brand)}
+  .qrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center}
+  .qres{margin-top:.6rem;font-size:.9rem;line-height:1.75;padding:.55rem .75rem;border-radius:10px;display:none}
+  .qres.on{display:block}
+  .qres.ok{background:var(--ok-soft);color:var(--ok)}
+  .qres.no{background:var(--bad-soft);color:var(--bad)}
+  .qres b{font-family:Arial,Helvetica,sans-serif}
+  .qwrong{margin:.55rem 0 0;padding-left:1.15rem;font-size:.86rem;line-height:1.85}
+  .qwrong b{font-family:Arial,Helvetica,sans-serif}
+  .qwrong span{color:var(--muted);font-size:.8rem}
+
   /* ---- 平板 ---- */
   @media (max-width:834px){
     .wrap{padding-top:.9rem}
@@ -315,6 +354,7 @@
       <button data-type="trans">翻译 26</button>
       <button data-type="essay">作文 7</button>
       <button data-type="template">模板</button>
+      <button data-type="quiz">词组测试</button>
     </div>
     <div class="seg teachers" id="teacherSeg">
       <button data-teacher="all">全部老师</button>
@@ -327,6 +367,7 @@
   </div>
   <div class="summary" id="summary"></div>
   <div id="tmplWrap"></div>
+  <div id="quizWrap"></div>
   <div id="list"></div>
   <footer>
     原文与译文来自你提供的 PDF（《六级翻译预测26篇》《更新 梁伟作文预测5-6》《瑞斯拜六级作文预测》），未作改写。<br>
@@ -755,9 +796,135 @@ function tmplHTML(){
   </details>`;
 }
 
+/* ---- 词组测试：题库取自每篇的重点词句 ---- */
+const QUIZ = (() => {
+  const seen = new Set(), out = [];
+  ITEMS.forEach(it => (it.keys || []).forEach(k => {
+    if(k && k.en && k.zh && !seen.has(k.en)){
+      seen.add(k.en);
+      out.push({ en: k.en, zh: k.zh, from: it.title });
+    }
+  }));
+  return out;
+})();
+
+const QUIZ_BATCH = 20;
+const quiz = { list: [], i: 0, ok: 0, tried: 0, wrong: [], revealed: false };
+
+function shuffle(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function startQuiz(items){
+  quiz.list = items.slice(0, Math.max(QUIZ_BATCH, 1));
+  quiz.i = 0; quiz.ok = 0; quiz.tried = 0; quiz.wrong = []; quiz.revealed = false;
+}
+function freshQuiz(){ return shuffle(QUIZ.slice()).slice(0, QUIZ_BATCH); }
+function qnorm(s){
+  return String(s || "").toLowerCase().replace(/[’‘]/g, "'")
+    .replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function quizHTML(){
+  if(!QUIZ.length) return `<div class="card quizcard"><p class="qzh">没有可测的词组。</p></div>`;
+  if(quiz.i >= quiz.list.length){
+    const wrongs = quiz.wrong.map(w => `<li><b>${esc(w.en)}</b>　${esc(w.zh)}　<span>（${esc(w.from)}）</span></li>`).join("");
+    return `<div class="card quizcard">
+      <div class="qbar">本轮完成 · <b>${quiz.ok} / ${quiz.list.length}</b> 正确</div>
+      <p class="qzh">${quiz.ok >= quiz.list.length ? "全对，换一组再来。" : "错题在下面，过一遍再重练。"}</p>
+      ${wrongs ? `<ol class="qwrong">${wrongs}</ol>` : ""}
+      <div class="qrow">
+        ${wrongs ? `<button class="btn" data-qact="retry-wrong">只练错题（${quiz.wrong.length}）</button>` : ""}
+        <button class="btn primary" data-qact="restart">再抽 ${QUIZ_BATCH} 题</button>
+      </div>
+    </div>`;
+  }
+  const q = quiz.list[quiz.i];
+  return `<div class="card quizcard">
+    <div class="qbar"><b>${quiz.i + 1}</b> / ${quiz.list.length} · 已答 ${quiz.tried} · 正确 ${quiz.ok} · 出自《${esc(q.from)}》</div>
+    <p class="qzh">${esc(q.zh)}</p>
+    <p class="qen">写出对应的英文词组（只写核心搭配也算对，注意不要漏词）</p>
+    <input class="qinput" data-role="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the English phrase…">
+    <div class="qrow">
+      <button class="btn primary" data-qact="check">检查</button>
+      <button class="btn" data-qact="next">下一题</button>
+      <button class="mini" data-qact="restart" style="margin-left:auto">重来</button>
+    </div>
+    <div class="qres" data-role="qres"></div>
+  </div>`;
+}
+function quizCheck(){
+  const card = document.querySelector(".quizcard");
+  if(!card || quiz.revealed) return;
+  const inp = card.querySelector('[data-role="qin"]');
+  const res = card.querySelector('[data-role="qres"]');
+  const q = quiz.list[quiz.i];
+  if(!inp || !res || !q) return;
+  const a = qnorm(inp.value), b = qnorm(q.en);
+  if(!a){ res.className = "qres on no"; res.innerHTML = "先写点内容再检查。"; return; }
+  const ta = tokenize(a), tb = tokenize(b);
+  const setB = new Set(tb);
+  const hit = ta.filter(w => setB.has(w)).length;
+  const extra = ta.filter(w => !setB.has(w));
+  const ratio = hit / Math.max(1, tb.length);
+  const exact = (a === b) || (ratio >= 0.999 && extra.length === 0);
+  quiz.tried++;
+  if(exact){
+    quiz.ok++;
+    res.className = "qres on ok";
+    res.innerHTML = `对。参考答案：<b>${esc(q.en)}</b>`;
+  } else if(ratio >= 0.75){
+    quiz.wrong.push(q);
+    res.className = "qres on no";
+    res.innerHTML = `差一点（覆盖 ${Math.round(ratio * 100)}%）${extra.length ? "，多了 " + esc(extra.join(" ")) : ""}。参考答案：<b>${esc(q.en)}</b>`;
+  } else {
+    quiz.wrong.push(q);
+    res.className = "qres on no";
+    res.innerHTML = `不对。参考答案：<b>${esc(q.en)}</b>`;
+  }
+  quiz.revealed = true;
+  card.querySelector(".qbar").innerHTML = `<b>${quiz.i + 1}</b> / ${quiz.list.length} · 已答 ${quiz.tried} · 正确 ${quiz.ok} · 出自《${esc(q.from)}》`;
+  const ck = card.querySelector('[data-qact="check"]');
+  if(ck) ck.disabled = true;
+  const nx = card.querySelector('[data-qact="next"]');
+  if(nx) nx.focus();
+}
+function quizNext(){ quiz.i++; quiz.revealed = false; renderQuiz(); }
+function renderQuiz(){ const w = document.getElementById("quizWrap"); if(w) w.innerHTML = quizHTML(); }
+
+(function bindQuiz(){
+  const w = document.getElementById("quizWrap");
+  if(!w) return;
+  w.addEventListener("click", e => {
+    const b = e.target.closest("[data-qact]");
+    if(!b) return;
+    const act = b.dataset.qact;
+    if(act === "check") quizCheck();
+    else if(act === "next") quizNext();
+    else if(act === "restart"){ startQuiz(freshQuiz()); renderQuiz(); }
+    else if(act === "retry-wrong"){ startQuiz(quiz.wrong.slice()); renderQuiz(); }
+  });
+  w.addEventListener("keydown", e => {
+    if(e.key !== "Enter") return;
+    e.preventDefault();
+    if(quiz.revealed) quizNext(); else quizCheck();
+  });
+})();
+
+(function labelQuizButton(){
+  const b = document.querySelector('[data-type="quiz"]');
+  if(b) b.textContent = `词组测试 ${QUIZ.length}`;
+})();
+
 function updateSummary(){
   if(state.type === "template"){
     $("#summary").textContent = `作文模板 · 小众版 12 槽句式 · 图表/漫画开头 4 条 · 实采句 4 条 · 200 词示范 ＋ 186 词对照`;
+    return;
+  }
+  if(state.type === "quiz"){
+    $("#summary").textContent = `词组测试 · 题库 ${QUIZ.length} 条（取自站内 33 篇重点词句）· 每轮随机 ${QUIZ_BATCH} 题`;
     return;
   }
   const visible = ITEMS.filter(x =>
@@ -770,19 +937,24 @@ function updateSummary(){
 
 function render(){
   const isTmpl = state.type === "template";
+  const isQuiz = state.type === "quiz";
   const wrap = document.getElementById("tmplWrap");
-  const showTmpl = isTmpl || state.type === "all" || state.type === "essay";
+  const showTmpl = !isQuiz && (isTmpl || state.type === "all" || state.type === "essay");
   if(wrap) wrap.innerHTML = showTmpl ? tmplHTML() : "";
   if(isTmpl) document.querySelectorAll("details.tmplcard").forEach(d => { d.open = true; });
 
-  const items = isTmpl ? [] : ITEMS.filter(x =>
+  if(isQuiz && !quiz.list.length) startQuiz(freshQuiz());
+  const qw = document.getElementById("quizWrap");
+  if(qw) qw.innerHTML = isQuiz ? quizHTML() : "";
+
+  const items = (isTmpl || isQuiz) ? [] : ITEMS.filter(x =>
     (state.type === "all" || x.kind === state.type) &&
     (state.teacher === "all" || x.teacher === state.teacher)
   );
   $("#typeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
   $("#teacherSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.teacher === state.teacher));
   updateSummary();
-  list.innerHTML = items.length ? items.map(cardHTML).join("") : (isTmpl ? "" : `<div class="empty">没有匹配的内容</div>`);
+  list.innerHTML = items.length ? items.map(cardHTML).join("") : ((isTmpl || isQuiz) ? "" : `<div class="empty">没有匹配的内容</div>`);
   if(document.body.classList.contains("basic-open")){
     document.querySelectorAll("details.basicbox").forEach(d => { d.open = true; });
   }
