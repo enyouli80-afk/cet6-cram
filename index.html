@@ -191,6 +191,41 @@
   .extra-zh{font-size:.94rem;line-height:1.95;margin:.45rem 0 0}
   .phrases{margin:.45rem 0 0;padding-left:1.15rem;font-size:.88rem;line-height:1.9;columns:2;column-gap:1.4rem}
   .phrases li{margin:0 0 .15rem;break-inside:avoid}
+
+  /* ---- 作文模板 ---- */
+  .tmplcard > summary{
+    display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;list-style:none;
+    font-size:1rem;font-weight:700;color:var(--ink);
+  }
+  .tmplcard > summary::-webkit-details-marker{display:none}
+  .tmplcard > summary .tarrow{margin-left:auto;font-size:.78rem;font-weight:600;color:var(--muted)}
+  .tmplcard[open] > summary .tarrow::after{content:"收起"}
+  .tmplcard:not([open]) > summary .tarrow::after{content:"展开"}
+  .tsect{margin-top:.95rem;border-top:1px dashed var(--line);padding-top:.7rem}
+  .tsect > .label{margin-top:0}
+  .tstep{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:.62rem .75rem;margin-top:.5rem}
+  .tstep-h{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.9rem;font-weight:700}
+  .tstep-h em{font-style:normal;font-size:.73rem;font-weight:700;color:var(--amber);background:var(--warn-soft);padding:.06rem .45rem;border-radius:999px}
+  .tstep-h i{font-style:normal;margin-left:auto;font-size:.75rem;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  .tsent{font-family:Arial,Helvetica,sans-serif;font-size:.93rem;line-height:1.9;margin:.38rem 0 0;color:var(--ink)}
+  .tsent .slot{color:var(--brand-2);font-weight:700;background:var(--brand-soft);border-radius:4px;padding:0 .16rem}
+  [data-theme="dark"] .tsent .slot{color:var(--brand)}
+  .tzh{font-size:.85rem;line-height:1.8;color:var(--muted);margin:.32rem 0 0}
+  .ttip{font-size:.82rem;line-height:1.75;color:var(--muted);margin:.32rem 0 0;padding-left:.55rem;border-left:2px solid var(--line)}
+  .ttip b{color:var(--ink)}
+  .topen{border:1px solid var(--line);border-radius:11px;padding:.5rem .68rem;margin-top:.45rem;background:var(--surface-2)}
+  .topen > b{font-size:.85rem;display:block;margin-bottom:.15rem}
+  .treasons{display:grid;gap:.45rem;margin-top:.45rem}
+  .treason{border:1px solid var(--line);border-radius:11px;padding:.45rem .62rem;background:var(--surface-2)}
+  .treason > b{font-size:.83rem;color:var(--brand-2)}
+  [data-theme="dark"] .treason > b{color:var(--brand)}
+  .tessay{font-family:Arial,Helvetica,sans-serif;font-size:.94rem;line-height:1.95;margin:.4rem 0 0;padding:.6rem .72rem;border-left:3px solid var(--brand);background:var(--surface-2);border-radius:9px;text-align:justify}
+  .tplan{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.4rem}
+  .tplan th,.tplan td{border:1px solid var(--line);padding:.32rem .48rem;text-align:left;vertical-align:top}
+  .tplan th{background:var(--surface-2);color:var(--muted);font-weight:700;white-space:nowrap}
+  .tplan td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--brand-2);font-weight:700}
+  .ttraps{margin:.45rem 0 0;padding-left:1.2rem;font-size:.87rem;line-height:1.85}
+  .ttraps li{margin-bottom:.3rem}
   .empty{text-align:center;color:var(--muted);padding:2.5rem 0;font-size:.9rem}
   footer{margin-top:1.4rem;font-size:.79rem;color:var(--muted);line-height:1.85}
 
@@ -279,6 +314,7 @@
       <button data-type="all">全部 33</button>
       <button data-type="trans">翻译 26</button>
       <button data-type="essay">作文 7</button>
+      <button data-type="template">模板</button>
     </div>
     <div class="seg teachers" id="teacherSeg">
       <button data-teacher="all">全部老师</button>
@@ -290,6 +326,7 @@
     <button class="btn" id="sizeBtn" title="切换字号">字号 大</button>
   </div>
   <div class="summary" id="summary"></div>
+  <div id="tmplWrap"></div>
   <div id="list"></div>
   <footer>
     原文与译文来自你提供的 PDF（《六级翻译预测26篇》《更新 梁伟作文预测5-6》《瑞斯拜六级作文预测》），未作改写。<br>
@@ -498,7 +535,234 @@ function cardHTML(item){
   </article>`;
 }
 
+/* ---- 作文万能模板（梁伟 ＋ 瑞斯拜 合并版） ---- */
+function slot(s){ return `<span class="slot">【${esc(s)}】</span>`; }
+
+const TMPL = {
+  steps: [
+    {
+      h: "① 引题＋立场", fn: "抄题 · 站队 · 预告", w: "约 35 词",
+      en: `${slot("照抄题目首句，一字不差，含标点")}. This statement, from my perspective, can be justified from the following two aspects.`,
+      zh: "抄完题目给的首句，紧接着表态：依我看，这句话可以从以下两方面得到论证。",
+      tip: "这一段只做两件事：抄题、预告。不要加背景句，也不要用第二句把首句换个说法重说一遍——那 20 词等于白送。"
+    },
+    {
+      h: "② 理由一 · 它是……的基石", fn: "价值 ＋ 例证 ＋ 正反对照", w: "约 50 词",
+      en: `First and foremost, ${slot("主题名词")} serves as the cornerstone of ${slot("A")} and ${slot("B")}. For instance, students who ${slot("具体做法")} can ${slot("好处 1")}, ${slot("好处 2")} and ${slot("好处 3")}. By contrast, those who ${slot("相反做法")} tend to ${slot("坏处")}, failing to ${slot("更进一层的坏处")}.`,
+      zh: "首先，……是……的基石。例如，坚持……的学生能够……。相比之下，只……的人往往……，因而无法……。",
+      tip: "力气花在 For instance 后面：必须落到学生能做的具体动作（stick to deep reading / make shopping plans），只堆抽象名词就拿不到内容分。"
+    },
+    {
+      h: "③ 理由二 · 现实必要性", fn: "为什么现在非这样不可", w: "约 45 词",
+      en: `Furthermore, ${slot("主题名词")} plays an indispensable role in ${slot("C")}. Many college students who are faced with ${slot("现实问题")} every day tend to ${slot("症状")}. ${slot("主题名词")} can help them ${slot("缓解或获得")}, thus ${slot("最终结果")}.`,
+      zh: "其次，……在……中起不可或缺的作用。每天面对……的大学生往往……。……能帮他们……，从而……。",
+      tip: "理由一讲“对人有什么好处”，理由二讲“为什么现在非这样不可”，两条不能是同一类，否则像把一句话说了两遍。"
+    },
+    {
+      h: "④ 措施 · 学校＋个人", fn: "两层主体，各一句", w: "约 35 词（可压成一句）",
+      en: `To make sure we get these desirable results, some measures involving both colleges and individuals are needed. At the institutional level, it is advisable for universities to ${slot("学校做法")}. On a personal level, students are supposed to ${slot("个人做法")}.`,
+      zh: "为实现这些良好效果，需要高校与个人共同采取措施。学校层面应当……；个人层面应当……。",
+      tip: "只写一层（学校或个人任选其一）也能收尾；两层都写更稳，但注意别超字数。"
+    },
+    {
+      h: "⑤ 展望", fn: "收束全文，一句到底", w: "约 25 词",
+      en: `It can be envisioned that an increasing number of college students will ${slot("受益点")}, achieving ${slot("结果")} in the foreseeable future.`,
+      zh: "可以预见，越来越多的大学生会……，在未来可预见的时期内实现……。",
+      tip: "梁伟的收束句，比“Admittedly…”让步句更适合正式考试；若字数还剩，可把让步句放段首作缓冲：Admittedly, … may take time and effort, but its long-term benefits are worth it."
+    }
+  ],
+  openings: [
+    {
+      h: "引语型（7 篇预测全部是这一类）",
+      en: `${slot("照抄题目首句，含标点")}. This statement, from my perspective, can be justified from the following two aspects.`,
+      zh: "抄完直接接第 ① 段的公式句，不要另起背景句。"
+    },
+    {
+      h: "漫画型",
+      en: `The picture clearly portrays that ${slot("谁在做什么，一个从句写完")}. This phenomenon, as a matter of fact, reflects the significance of ${slot("主题名词")}.`,
+      zh: "第一句把画面描述完（人物＋动作），第二句点出它反映的主题。"
+    },
+    {
+      h: "动态图（有时间轴）",
+      en: `The given chart apparently shows some changes which have taken place in the past years with regard to ${slot("表头")}. Based on the data provided by this chart, the number/percentage of ${slot("事物 1")} surged considerably, rising from ${slot("数据 1")} in ${slot("年份 1")} to ${slot("数据 2")} in ${slot("年份 2")}. Over the same period, a decline could be observed in ${slot("事物 2")}，which decreased to ${slot("最终数据")}.`,
+      zh: "总体趋势一句 → 上升项带起止年份 → 下降项一句收住。"
+    },
+    {
+      h: "静态图（比例、排名，无时间轴）",
+      en: `The given chart obviously shows a set of statistics about ${slot("表头")}. Based on the data provided by this chart, ${slot("事物 1")} ranks first among all categories, accounting for ${slot("数据 1")}, followed by ${slot("事物 2")}（${slot("数据 2")}）, with ${slot("事物 3")} and ${slot("事物 4")} taking up ${slot("数据 3")} and ${slot("数据 4")} respectively.`,
+      zh: "先说第一名，再 followed by 第二，剩下用 with … taking up … respectively 打包。"
+    }
+  ],
+  reasons: [
+    { h: "学习与认知", items: [
+      { en: "build a systematic knowledge framework", zh: "搭建系统的知识体系" },
+      { en: "cultivate critical thinking", zh: "培养批判性思维" },
+      { en: "grasp the underlying logic", zh: "掌握底层逻辑" },
+      { en: "analyze problems independently", zh: "独立分析问题" }
+    ]},
+    { h: "心理与情绪", items: [
+      { en: "relieve anxiety and exhaustion", zh: "缓解焦虑与疲惫" },
+      { en: "enrich their inner spiritual world", zh: "丰富内在精神世界" },
+      { en: "the positive emotion of achievement can be triggered", zh: "激发成就感" },
+      { en: "report lower stress and better sleep", zh: "压力更小、睡眠更好" }
+    ]},
+    { h: "压力与效率", items: [
+      { en: "omnipresent stress", zh: "无处不在的压力" },
+      { en: "focus on one task at a time", zh: "一次只做一件事" },
+      { en: "long-standing pressure can be effectively reduced", zh: "长期压力得到有效缓解" }
+    ]},
+    { h: "品格与成长", items: [
+      { en: "the courage to try unfamiliar things", zh: "尝试陌生事物的勇气" },
+      { en: "accept one small challenge each week", zh: "每周接受一个小挑战" },
+      { en: "guard one quiet hour each day", zh: "每天守住一段安静时光" }
+    ]},
+    { h: "时代必要性", items: [
+      { en: "owing to the prosperity of China's economy", zh: "得益于中国经济的繁荣" },
+      { en: "with the increasing awareness of environmental protection", zh: "随着环保意识增强" },
+      { en: "sustainable development", zh: "可持续发展" }
+    ]},
+    { h: "消费与社会", items: [
+      { en: "financial stability", zh: "财务稳定" },
+      { en: "avoid impulsive purchases", zh: "避免冲动消费" },
+      { en: "reduce waste", zh: "减少浪费" },
+      { en: "take part in second-hand exchanges", zh: "参与二手物品交换" }
+    ]}
+  ],
+  phrases: [
+    { h: "立论", list: [
+      "is, therefore, of great necessity　因此十分必要",
+      "can be justified from the following two aspects　可从以下两方面论证",
+      "The following factors can account for this issue　以下因素可以解释这一问题"
+    ]},
+    { h: "强调与判断", list: [
+      "do play an important role in　确实发挥重要作用（do 表强调）",
+      "serve as　充当、作为",
+      "spare no efforts to　不遗余力地",
+      "plays an indispensable role in　起不可或缺的作用"
+    ]},
+    { h: "举例与对比", list: [
+      "For instance　例如",
+      "By contrast　相比之下",
+      "those who … tend to …　那些……的人往往……",
+      "failing to …　因而无法……"
+    ]},
+    { h: "因果与递进", list: [
+      "thus　从而",
+      "as a result　结果",
+      "in the long run　从长远看",
+      "Over the same period　同期",
+      "To make sure we get these desirable results　为实现这些良好效果"
+    ]},
+    { h: "让步", list: [
+      "Admittedly, … may take time and effort, but its long-term benefits are worth it.　诚然，……也许费时费力，但长期收益值得。"
+    ]},
+    { h: "建议与展望", list: [
+      "it is advisable for universities to …　高校宜……",
+      "students are supposed to …　学生应当……",
+      "It can be envisioned that …　可以预见……",
+      "in the foreseeable future　在可预见的未来"
+    ]}
+  ],
+  essay: {
+    text: "In an era of fragmented information, it is vitally important for college students to develop the habit of deep reading. This statement, from my perspective, can be justified from the following two aspects. First and foremost, deep reading serves as the cornerstone of students’ academic and cognitive development. For instance, those who stick to it can build a systematic knowledge framework, cultivate critical thinking and grasp the underlying logic of their major. By contrast, students who merely browse fragmented online information tend to form superficial cognition. Furthermore, deep reading plays an indispensable role in maintaining mental well-being. Many college students, faced with overwhelming information every day, tend to feel anxious and exhausted; a quiet hour with a book can relieve such anxiety and enrich their inner spiritual world. To make sure we get these desirable results, measures involving both colleges and individuals are needed. Universities may organize classic reading activities, while students are supposed to set aside regular time for reading consciously. It can be envisioned that an increasing number of college students will benefit from deep reading, achieving steady academic progress in the foreseeable future.",
+    zh: "碎片化信息时代，大学生养成深度阅读的习惯至关重要。我看，这一观点可从两方面论证：其一，深度阅读是学业与认知发展的基石——坚持者能搭建系统的知识体系、培养批判性思维、掌握专业的底层逻辑，只看碎片信息者则认知肤浅；其二，它对心理健康不可或缺——面对海量信息的学生易焦虑疲惫，安静读一小时书可缓解焦虑、充实内心。要实现这一效果，需学校组织经典阅读活动、个人主动预留固定时间。可以预见，越来越多学生将从中受益，学业稳步进步。",
+    note: "五段依次 33 / 53 / 42 / 34 / 24 词。换到“明智使用 AI”“深度专注”“理性消费”“走出舒适区”等题目，只替换【】里的名词与动作，骨架不动。"
+  },
+  plan: [
+    ["0–3 min", "读题；抄首句（含标点，核对一遍）；定下两个理由"],
+    ["3–15 min", "写第 ②③ 段：例证和正反对照最出彩，趁脑子清醒写"],
+    ["15–22 min", "补第 ① 段公式句、第 ④ 段措施、第 ⑤ 段展望"],
+    ["22–27 min", "通读改错：主谓一致、单复数、冠词、时态、拼写"],
+    ["27–30 min", "数字数，目标 180–190；超了先删第 ③ 段第二句"]
+  ],
+  traps: [
+    "首句必须与题目引号内文字完全一致（含逗号、句号位置），但不要在第二句把它的意思换个说法再写一遍。",
+    "瑞斯拜 5 篇的第二段几乎是同一段话换动词（压力→情绪→健康），逐字照搬容易被认出套作；至少换掉一个理由，并补上题目专属名词。",
+    "图表、漫画题不要硬接 The following factors can account for this issue，要先读数、再解释原因。",
+    "do play、spare no efforts 这类套话一篇用一次就够；梁伟两篇范文明显超过 200 词上限，整段照搬会写不完。"
+  ]
+};
+
+function tmplHTML(){
+  const steps = TMPL.steps.map(s => `
+    <div class="tstep">
+      <div class="tstep-h">${esc(s.h)}<em>${esc(s.fn)}</em><i>${esc(s.w)}</i></div>
+      <p class="tsent">${s.en}</p>
+      <p class="tzh">${esc(s.zh)}</p>
+      <p class="ttip"><b>提示</b>　${esc(s.tip)}</p>
+    </div>`).join("");
+
+  const openings = TMPL.openings.map(o => `
+    <div class="topen">
+      <b>${esc(o.h)}</b>
+      <p class="tsent">${o.en}</p>
+      ${o.zh ? `<p class="tzh">${esc(o.zh)}</p>` : ""}
+    </div>`).join("");
+
+  const reasons = TMPL.reasons.map(r => `
+    <div class="treason">
+      <b>${esc(r.h)}</b>
+      <div class="chips">${r.items.map(x => `<span class="chipk"><b>${esc(x.en)}</b><span>${esc(x.zh)}</span></span>`).join("")}</div>
+    </div>`).join("");
+
+  const phrases = TMPL.phrases.map(p => `
+    <details>
+      <summary>${esc(p.h)}（${p.list.length} 条）</summary>
+      <ul class="phrases">${p.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </details>`).join("");
+
+  const plan = TMPL.plan.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join("");
+  const traps = TMPL.traps.map(t => `<li>${esc(t)}</li>`).join("");
+
+  return `
+  <details class="card tmplcard" id="tmplBox">
+    <summary>作文万能模板 · 梁伟＋瑞斯拜合并版<span class="tarrow"></span></summary>
+    <p class="tzh" style="margin-top:.55rem">骨架取梁伟（例证与正反对照，实词多），节奏取瑞斯拜（段落短、好背）。目标：30 分钟写 180–190 词。</p>
+
+    <div class="tsect">
+      <div class="label">一 · 五段通用句式</div>
+      ${steps}
+    </div>
+
+    <div class="tsect">
+      <div class="label">二 · 开头按题型换（其余段落不动）</div>
+      ${openings}
+    </div>
+
+    <div class="tsect">
+      <div class="label">三 · 理由库（挑两个，且必须分属不同类）</div>
+      <div class="treasons">${reasons}</div>
+    </div>
+
+    <div class="tsect">
+      <div class="label">四 · 短语与句式库</div>
+      ${phrases}
+    </div>
+
+    <div class="tsect">
+      <div class="label">五 · 示范成文（186 词）</div>
+      <p class="tessay">${esc(TMPL.essay.text)}</p>
+      <p class="tzh">${esc(TMPL.essay.zh)}</p>
+      <p class="ttip"><b>字数</b>　${esc(TMPL.essay.note)}</p>
+    </div>
+
+    <div class="tsect">
+      <div class="label">六 · 30 分钟分配</div>
+      <table class="tplan"><tbody>${plan}</tbody></table>
+    </div>
+
+    <div class="tsect">
+      <div class="label">七 · 四个最容易踩的坑</div>
+      <ol class="ttraps">${traps}</ol>
+    </div>
+  </details>`;
+}
+
 function updateSummary(){
+  if(state.type === "template"){
+    $("#summary").textContent = `作文模板 · 5 段句式 · 6 类理由库 · 短语库 · 186 词示范`;
+    return;
+  }
   const visible = ITEMS.filter(x =>
     (state.type === "all" || x.kind === state.type) &&
     (state.teacher === "all" || x.teacher === state.teacher)
@@ -508,14 +772,21 @@ function updateSummary(){
 }
 
 function render(){
-  const items = ITEMS.filter(x =>
+  const isTmpl = state.type === "template";
+  const wrap = document.getElementById("tmplWrap");
+  const showTmpl = isTmpl || state.type === "all" || state.type === "essay";
+  if(wrap) wrap.innerHTML = showTmpl ? tmplHTML() : "";
+  const box = document.getElementById("tmplBox");
+  if(box) box.open = isTmpl;
+
+  const items = isTmpl ? [] : ITEMS.filter(x =>
     (state.type === "all" || x.kind === state.type) &&
     (state.teacher === "all" || x.teacher === state.teacher)
   );
   $("#typeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
   $("#teacherSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.teacher === state.teacher));
   updateSummary();
-  list.innerHTML = items.length ? items.map(cardHTML).join("") : `<div class="empty">没有匹配的内容</div>`;
+  list.innerHTML = items.length ? items.map(cardHTML).join("") : (isTmpl ? "" : `<div class="empty">没有匹配的内容</div>`);
   if(document.body.classList.contains("basic-open")){
     document.querySelectorAll("details.basicbox").forEach(d => { d.open = true; });
   }
