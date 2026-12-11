@@ -655,6 +655,28 @@ const TMPL_ESSAY = {
 };
 
 function tmplHTML(){
+  const openings = `
+    <div class="topen">
+      <b>漫画型</b>
+      <p class="tsent">The picture clearly portrays that ${slot("谁在做什么，一个从句写完")}. This phenomenon, as a matter of fact, reflects the significance of ${slot("主题名词")}.</p>
+      <p class="tzh">第一句把画面描述完（人物＋动作），第二句点出它反映的主题。</p>
+    </div>
+    <div class="topen">
+      <b>动态图（有时间轴）</b>
+      <p class="tsent">The given chart apparently shows some changes which have taken place in the past years with regard to ${slot("表头")}. Based on the data provided by this chart, the number/percentage of ${slot("事物 1")} surged considerably, rising from ${slot("数据 1")} in ${slot("年份 1")} to ${slot("数据 2")} in ${slot("年份 2")}. Over the same period, a decline could be observed in ${slot("事物 2")}, which decreased to ${slot("最终数据")}.</p>
+      <p class="tzh">总体趋势一句 → 上升项带起止年份 → 下降项一句收住。</p>
+    </div>
+    <div class="topen">
+      <b>静态图（比例、排名，无时间轴）</b>
+      <p class="tsent">The given chart obviously shows a set of statistics about ${slot("表头")}. Based on the data provided by this chart, ${slot("事物 1")} ranks first among all categories, accounting for ${slot("数据 1")}, followed by ${slot("事物 2")}（${slot("数据 2")}）, with ${slot("事物 3")} and ${slot("事物 4")} taking up ${slot("数据 3")} and ${slot("数据 4")} respectively.</p>
+      <p class="tzh">先说第一名，再 followed by 第二，剩下用 with … taking up … respectively 打包。</p>
+    </div>
+    <div class="topen">
+      <b>引语型（最常见）</b>
+      <p class="tsent">原样抄题目给的首句（含标点），紧接着写第 ① 句的场景，再写 ② 的立场。</p>
+      <p class="tzh">不要抄完再写一句 Nowadays…，那是白送 20 词。</p>
+    </div>`;
+
   const steps = TMPL.steps.map(s => `
     <div class="tstep">
       <div class="tstep-h">${esc(s.h)}<em>${esc(s.fn)}</em><i>${esc(s.w)}</i></div>
@@ -719,6 +741,13 @@ function tmplHTML(){
   </details>
 
   <details class="card tmplcard">
+    <summary>图表 / 漫画题开头（其余段落照用上面的模板）<span class="tarrow"></span></summary>
+    <p class="tzh" style="margin-top:.55rem">近年以引语型为主，但图表、漫画题一旦出现，开头必须先读数或描述画面；直接套议论文开头最扣分。</p>
+    ${openings}
+    <p class="ttip"><b>衔接</b>　图表读完、漫画描述完之后，直接接第 ④ 句的机制句即可，不要写 The following factors can account for this issue。</p>
+  </details>
+
+  <details class="card tmplcard">
     <summary>示范成文 · 深度阅读 186 词（常见骨架，留作对照）<span class="tarrow"></span></summary>
     <p class="tessay" style="margin-top:.55rem">${esc(TMPL_ESSAY.text)}</p>
     <p class="tzh">${esc(TMPL_ESSAY.zh)}</p>
@@ -728,7 +757,7 @@ function tmplHTML(){
 
 function updateSummary(){
   if(state.type === "template"){
-    $("#summary").textContent = `作文模板 · 小众版 12 槽句式 · 实采句 4 条 · 200 词示范 ＋ 186 词对照`;
+    $("#summary").textContent = `作文模板 · 小众版 12 槽句式 · 图表/漫画开头 4 条 · 实采句 4 条 · 200 词示范 ＋ 186 词对照`;
     return;
   }
   const visible = ITEMS.filter(x =>
