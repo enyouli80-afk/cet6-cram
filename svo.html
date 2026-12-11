@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f6fb" id="tcMeta">
-<title>六级翻译 · 主谓宾专项</title>
+<title>六级翻译 · 中文主谓宾判断</title>
 <style>
   :root{
     --bg:#f4f6fb; --surface:#fff; --surface-2:#f8fafc; --ink:#0f172a; --muted:#5b6b82;
@@ -96,15 +96,19 @@
   .zhline{font-size:.9rem;color:var(--muted);line-height:1.8;margin:.1rem 0 .4rem}
   .parts{display:flex;flex-direction:column;gap:.25rem}
   .part{display:flex;gap:.5rem;align-items:baseline}
-  .plab{flex:none;width:1.6rem;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.74rem;font-weight:700;
+  .plab{flex:none;width:2.05rem;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.74rem;font-weight:700;
     border-radius:6px;padding:.05rem 0;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
   .plab.v{background:var(--ok-soft);color:var(--ok);border-color:transparent}
   .plab.o{background:var(--warn-soft);color:var(--amber);border-color:transparent}
+  .plab.t{background:var(--ok-soft);color:var(--ok);border-color:transparent}
   .plab.s{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
   [data-theme="dark"] .plab.s{color:var(--brand)}
   .ptxt{font-family:Arial,Helvetica,sans-serif;font-size:.9rem;line-height:1.7}
   .ptxt.zh{font-family:inherit}
   .svo .tip{margin:.45rem 0 0;font-size:.86rem}
+  .enline{display:flex;gap:.45rem;align-items:baseline;margin:.35rem 0 0;padding-top:.35rem;border-top:1px dashed var(--line);font-family:Arial,Helvetica,sans-serif;font-size:.86rem;line-height:1.7;color:var(--muted)}
+  .enline .el{flex:none;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:.72rem;font-weight:700;color:var(--brand-2);background:var(--brand-soft);border-radius:5px;padding:.05rem .35rem}
+  [data-theme="dark"] .enline .el{color:var(--brand)}
 
   /* 题目 */
   .score{position:sticky;top:3.2rem;z-index:20;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
@@ -129,7 +133,7 @@
   .stem{font-size:.95rem;line-height:1.85}
   .stem .line{display:block;margin:.15rem 0}
   .stem .cn{color:var(--muted);font-size:.9rem}
-  .stem .sen{font-family:Arial,Helvetica,sans-serif;font-size:.95rem;line-height:1.8;background:var(--surface-2);
+  .stem .sen{font-family:inherit;font-size:.95rem;line-height:1.8;background:var(--surface-2);
     border:1px solid var(--line);border-radius:9px;padding:.45rem .6rem;margin:.3rem 0;display:block}
   .opts{display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
   .opt{display:flex;gap:.5rem;align-items:flex-start;text-align:left;width:100%;
@@ -137,7 +141,7 @@
   .opt:hover{border-color:var(--brand)}
   .opt .lt{flex:none;width:1.25rem;height:1.25rem;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);
     display:grid;place-items:center;font-size:.74rem;font-weight:700;color:var(--muted);margin-top:.1rem}
-  .opt .tx{font-family:Arial,Helvetica,sans-serif}
+  .opt .tx{font-family:inherit}
   .opt .tx.zh{font-family:inherit}
   .opt[disabled]{cursor:default;opacity:.85}
   .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
@@ -179,8 +183,8 @@
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <b><span class="sm-hide">六级翻译 · </span>主谓宾专项</b>
-      <span>26 篇押题的结构拆解 + 40 道主干判断题</span>
+      <b><span class="sm-hide">六级翻译 · </span>中文主谓宾</b>
+      <span>先判中文主干，再落英文 · 40 道中文题</span>
     </div>
     <span class="sp"></span>
     <a class="ghost" href="./">← 押题台</a>
@@ -191,117 +195,141 @@
 
 <main class="wrap">
   <div class="tabs" id="tabs">
-    <button data-tab="analysis" class="on">① 结构与主干分析</button>
-    <button data-tab="quiz">② 主谓宾专项题 40</button>
+    <button data-tab="analysis" class="on">① 中文主干怎么判</button>
+    <button data-tab="quiz">② 中文主谓宾判断 40</button>
   </div>
 
   <section id="tab-analysis">
-    <p class="lead">这 26 篇是 2026 年 12 月六级写译的押题汇编（梁伟 6、瑞斯拜 5、刘晓燕 15）。下面不是逐句译文讲解，而是<b>只回答一个问题：一句话的英文主干（主谓宾）该从哪里来</b>。</p>
+<p class="lead">这 26 篇是 2026 年 12 月六级写译的押题汇编（梁伟 6、瑞斯拜 5、刘晓燕 15）。这一页只干一件事：<b>拿到一句中文，先判断它的主谓宾</b>。中文主干定错了，英文写得再顺也是错的——主干对了，剩下的只是选词。</p>
 
-    <h2>一、先看清题目本身</h2>
+    <h2>一、一句 35 个字的中文，主干只有五六个字</h2>
     <table>
       <tr><th>指标</th><th>26 篇实测</th><th>意味着什么</th></tr>
-      <tr><td>汉字数 / 篇</td><td>153–219，平均 175</td><td>介于 150–200 字之间，和真题一致</td></tr>
-      <tr><td>句子数 / 篇</td><td>4–7 句，平均 5.0</td><td>平均每句要写成 1 个英文句，最多拆成 2 个</td></tr>
-      <tr><td>每句汉字数</td><td>平均 35.4，最长 44.5</td><td>一句里常塞 2–3 个动作，主干最容易乱</td></tr>
-      <tr><td>英文词数 / 篇</td><td>90–159，平均 118</td><td>中英比约 <b>1 : 0.67</b>，10 个汉字 ≈ 6–7 个英文词</td></tr>
+      <tr><td>汉字数 / 篇</td><td>153–219，平均 175</td><td>和真题 150–200 字一致</td></tr>
+      <tr><td>句子数 / 篇</td><td>4–7 句，平均 5.0</td><td>平均每句 1 个英文句，最多拆 2 个</td></tr>
+      <tr><td>每句汉字</td><td>平均 35.4，最长 44.5</td><td>一句里常塞 2–3 个动作</td></tr>
+      <tr><td>英文词 / 篇</td><td>90–159，平均 118</td><td>中英比约 <b>1 : 0.67</b></td></tr>
     </table>
-    <p>评分就三件事：<b>信息点别漏</b>、<b>每句有个立得住的主干</b>、<b>搭配别错</b>。丢分最多的不是生词，而是<b>一句里塞了三个谓语、或者整句没有主语</b>。</p>
+    <p>35 个字里，<b>真正的主干只有“谁 + 做什么 + 什么”五六个字</b>，其余全是“……的”定语、“在……过程中”的状语、和连动/兼语的第二个动作。<b>判主干就是把这些枝叶一层层剥掉。</b></p>
 
-    <h2>二、中文句子落到英文主干的 5 种方式</h2>
-    <p class="lead">26 篇里的中文句，九成可以归到下面 5 类。先判类型，再定主干，比逐字翻译快得多。</p>
+    <h2>二、判断中文主干的四步</h2>
+    <ol>
+      <li><b>圈动词</b>：把句子里能当谓语的动词全圈出来。例：<b>重视、采取、减少</b>。</li>
+      <li><b>划状语</b>：句首的“近年来 / 如今 / 在中国 / 在……过程中 / 随着…… / 通过…… / 凭借……”整段划掉，不进主干。</li>
+      <li><b>定主语</b>：问一句“<b>谁</b> + 动作”。找不到人就是无主句（隐含主语，或该改被动）；遇到“……”的”要一直看到“的”后面的名词。</li>
+      <li><b>定谓语和宾语</b>：一个主语通常只有一个主谓语，其余动作判断是<b>并列 / 方式 / 目的 / 结果</b>；“是 / 成为 / 属于”后面接的是<b>表语</b>，不叫宾语。</li>
+    </ol>
 
-    <h3>1. 谁 + 做 + 什么 → 主谓宾（S + V + O）</h3>
-    <div class="ex">
-      <span class="zh">当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。</span>
-      <span class="en">The local government <b>attached</b> great importance to ecological protection and <b>took</b> a series of measures to reduce the impact…</span>
-    </div>
-    <p>两个动作同一个主语，用 <code>and</code> 并列两个谓语；<code>to reduce</code> 是目的状语，<b>不占谓语位置</b>。</p>
-
-    <h3>2. 是 / 为 / 属于 / 成为 → 主系表（S + V + C），不是宾语</h3>
-    <div class="ex">
-      <span class="zh">城市化是现代化进程中的重要引擎。</span>
-      <span class="en">Urbanization <b>is</b> a crucial engine of the modernization process.</span>
-    </div>
-    <p><code>a crucial engine</code> 是<b>表语</b>，和主语指同一个东西，不是动作的承受者。这一类的谓语是 <code>is / was / has been / became / remains / serve as</code>，后面<b>不要</b>再加 <code>to do</code> 或 <code>do</code>。</p>
-
-    <h3>3. 中文没有主语 → 补 we / it / people，或者改被动</h3>
-    <div class="ex">
-      <span class="zh">可以预见，新质生产力将成为未来中国经济高质量发展的关键引擎。</span>
-      <span class="en"><b>It is foreseeable that</b> new quality productive forces will become a key engine…</span>
-    </div>
-    <div class="ex">
-      <span class="zh">如今，长征沿线已建起纪念馆，也保存了众多历史遗址。</span>
-      <span class="en">Nowadays, <b>memorial halls have been built</b> and <b>many historical sites have been preserved</b> along the route…</span>
-    </div>
-    <p>中文“建起”“保存”没有施动者，英文就<b>把宾语提到主语位置 + be done</b>。<code>It is believed / It is foreseeable / It is reported</code> 是“人们相信 / 可以预见”的固定落法。</p>
-
-    <h3>4. 一个主语连着好几个动作（连动、兼语）→ 只留一个谓语，其余降级</h3>
-    <div class="ex">
-      <span class="zh">社区搭建的养老服务平台，让老人足不出户就能预约上门护理、助餐等服务。</span>
-      <span class="en">The elderly care service platforms built by communities <b>allow</b> elderly people <b>to book</b> services … without leaving their homes.</span>
-    </div>
-    <p>“让…能…”是兼语，落成 <code>allow / enable / make + sb + to do</code>，<b>allow 是唯一谓语</b>。<code>built by communities</code> 是过去分词定语，也不是谓语。</p>
-
-    <h3>5. “……的”太长 → 主语先出来，定语后置</h3>
-    <div class="ex">
-      <span class="zh">这条连接河流与海洋的运河可以将中国西南地区的货物直接运往海外市场。</span>
-      <span class="en"><b>This canal, which links rivers with the sea,</b> can ship goods from southwestern China directly to overseas markets.</span>
-    </div>
-    <div class="ex">
-      <span class="zh">被誉为“世纪工程”的平陆运河位于广西壮族自治区。</span>
-      <span class="en"><b>The Pinglu Canal, hailed as the “project of the century”,</b> is located in the Guangxi Zhuang Autonomous Region.</span>
-    </div>
-    <p>中文定语在名词前面，英文长定语只能<b>挪到名词后面</b>（介词短语 / 分词 / which 从句 / 同位语）。挪完之后，主语中心词反而更好找：<b>canal</b>、<b>Pinglu Canal</b>。</p>
-
-    <h2>三、四步找到主干</h2>
-    <p class="lead">拿第 1 篇最难的一句走一遍：</p>
+    <p class="lead">用第 1 篇第 2 句走一遍：</p>
     <div class="ex">
       <span class="zh">在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。</span>
-      <span class="en">During the construction of the canal from 2022 to 2026, the local government attached great importance to ecological protection and took a series of measures to reduce the impact of construction on the environment and wildlife.</span>
     </div>
     <ol>
-      <li><b>数动词</b>：attached、took、reduce —— 3 个“动作”。</li>
-      <li><b>定谓语</b>：<code>attached</code> 和 <code>took</code> 有时态、有主语、能独立成句 → 谓语；<code>to reduce</code> 带 to，是目的状语 → 非谓语。</li>
-      <li><b>排干扰</b>：<code>During …, from 2022 to 2026</code> 都是状语，不进主干。</li>
-      <li><b>定主宾</b>：谁 attached？the local government。attached 什么？great importance（to ecological protection）。took 什么？a series of measures。</li>
+      <li>圈动词：重视、采取、减少</li>
+      <li>划状语：“在……过程中”是时间状语；主语不在句首</li>
+      <li>定主语：谁重视？谁采取？→ <b>当地政府</b></li>
+      <li>定谓语宾语：重视 → 生态保护；采取 → 多种措施；“减少……影响”是<b>目的</b>，不是第三个谓语</li>
     </ol>
-    <p>主干：<b>the local government / attached … and took … </b>。写的时候只要这两个谓语不丢、时态一致，句子就立住了。</p>
+    <p>中文主干：<b>当地政府 / 重视、采取 / 生态保护、多种措施</b>。<br>
+    落成英文：<span class="en">the local government <b>attached</b> great importance to ecological protection and <b>took</b> a series of measures <b>to reduce</b> the impact…</span></p>
+    <p>这一步想清楚，英文就是“主语对主语、谓语对谓语、宾语对宾语”的搬运。</p>
 
-    <h2>四、26 篇里反复出现的 8 个主干陷阱</h2>
+    <h2>三、中文八种句式，主干长在哪</h2>
+    <p class="lead">26 篇里的中文句，九成能归到下面 8 类。先认句式，再找主干，比逐字翻译快得多。</p>
+
+    <h3>① 主谓宾句：谁 + 做什么 + 什么</h3>
+    <div class="ex">
+      <span class="zh">当地政府高度重视生态保护。</span>
+      <span class="en">主语<b>当地政府</b> ｜ 谓语<b>高度重视</b> ｜ 宾语<b>生态保护</b></span>
+    </div>
+    <p>最标准的一类。英文一一对应：the local government attached great importance to ecological protection。</p>
+
+    <h3>② “是”字判断句：主语 + 是 + 表语（不是宾语）</h3>
+    <div class="ex">
+      <span class="zh">城市化是现代化进程中的重要引擎。</span>
+      <span class="en">主语<b>城市化</b> ｜ 谓语<b>是</b> ｜ 表语<b>重要引擎</b></span>
+    </div>
+    <p>“是 / 为 / 属于 / 成为 / 成为……的一部分”后面是<b>表语</b>，说明主语“是什么”，不是动作的承受者。英文 S + be + C，本来就没有宾语。</p>
+
+    <h3>③ 主谓句（不及物）：后面接“于 / 在 / 到”</h3>
+    <div class="ex">
+      <span class="zh">长征精神深深植根于中国人民的心中。</span>
+      <span class="en">主语<b>长征精神</b> ｜ 谓语<b>植根于</b> ｜ 处所<b>中国人民的心中</b></span>
+    </div>
+    <p>“植根于 / 形成于 / 位于 / 源自”都是谓语整体，后面是处所或来源，不是宾语。</p>
+
+    <h3>④ 无主句：中文省主语，英文必须补</h3>
+    <div class="ex">
+      <span class="zh">如今，长征沿线已建起纪念馆，也保存了众多历史遗址。</span>
+      <span class="en">无主语 → <b>memorial halls have been built</b> and <b>many historical sites have been preserved</b></span>
+    </div>
+    <div class="ex">
+      <span class="zh">可以预见，新质生产力将成为未来中国经济高质量发展的关键引擎。</span>
+      <span class="en">无主语 → <b>It is foreseeable that</b> new quality productive forces will become …</span>
+    </div>
+    <p>中文整句省主语是常态。判断时问一句：这件事是谁做的？答不出人，就把宾语提到主语位改被动，或者用 It / we 补位。</p>
+
+    <h3>⑤ 连动句：一个主语连几个动作，只有一个主要谓语</h3>
+    <div class="ex">
+      <span class="zh">手工艺人将工艺、文化遗产与自然资源相结合，利用天然染料在纺织品上创造出鲜明而精致的图案。</span>
+      <span class="en">主语<b>手工艺人</b> ｜ 谓语<b>结合</b>、<b>创造</b> ｜ “利用……”是方式状语</span>
+    </div>
+    <p>中文两个谓语，英文通常只留一个（combined），另一个降级成 utilizing … to create …。判断时先问：哪个动作是主信息？</p>
+
+    <h3>⑥ 兼语句：“让 / 使 / 令 / 请” + 人 + 动作</h3>
+    <div class="ex">
+      <span class="zh">直播带货打破了时空壁垒，让农户能直接对接广阔的消费市场。</span>
+      <span class="en">主语<b>直播带货</b> ｜ 谓语<b>打破</b>（“让”是兼语标志，不另起谓语）</span>
+    </div>
+    <p>“农户”既是“让”的宾语，又是“能对接”的主语，这叫兼语。英文用 enable / allow / make sb to do，全句只有“打破”一个真谓语。</p>
+
+    <h3>⑦ 存现句：“沿线建起了……”“有……”</h3>
+    <div class="ex">
+      <span class="zh">长征沿线已建起纪念馆。</span>
+      <span class="en">地点状语<b>长征沿线</b> ｜ 动词<b>建起</b> ｜ 名词<b>纪念馆</b>（其实是受事）</span>
+    </div>
+    <p>中文把地点放句首、动词放中间、名词放最后。判断主干时“纪念馆”是受事，英文要提到主语位：Memorial halls have been built along the route。</p>
+
+    <h3>⑧ 被动句：“被 / 受 / 由 / 为……所”</h3>
+    <div class="ex">
+      <span class="zh">这一理念被视作立身之本的基本美德。</span>
+      <span class="en">主语<b>这一理念</b> ｜ 谓语<b>被视作</b> ｜ 表语<b>基本美德</b></span>
+    </div>
+    <p>“被视作 / 被誉为 / 被称为”是<b>谓语</b>，不是状语。英文对应 is regarded as / is hailed as，别写成分词挂在句首。</p>
+
+    <h2>四、六个“伪主语”</h2>
+    <p class="lead">下面这些东西长得像主语，其实都不是。判断时逐个排查。</p>
     <div class="grid5">
-      <div class="box"><b>① “的”字长定语</b><span>中文定语前置，英文必须后置。<br>连接河流与海洋的运河 → This canal, which links rivers with the sea,</span></div>
-      <div class="box"><b>② 被誉为 / 被称为</b><span>变分词短语或定语，不作谓语。<br>hailed as …, known as …, regarded as …</span></div>
-      <div class="box"><b>③ 使 / 让 / 令</b><span>make / allow / enable / let + sb + to do，只有 make 那个动词是谓语。</span></div>
-      <div class="box"><b>④ 不仅…还…</b><span>not only … but also … 接<b>两个并列谓语</b>，共用一个主语。</span></div>
-      <div class="box"><b>⑤ 中文逗号连排</b><span>不能一路逗号到底：要么 and 并列，要么拆句，要么用从句。</span></div>
-      <div class="box"><b>⑥ 随着 / 通过 / 凭借</b><span>With / Through / By 引导的是状语，<b>不是主语</b>。</span></div>
-      <div class="box"><b>⑦ 数字与年份</b><span>放状语或后置：from 2022 to 2026 / over a thousand years ago / about 134 kilometers。</span></div>
-      <div class="box"><b>⑧ 这 / 这些 / 它</b><span>英文必须有明确先行词，且单复数一致：These products have …, It describes …</span></div>
+      <div class="box"><b>① 时间 / 地点状语</b><span>在 2022 年至 2026 年的运河建设过程中……／近年来／如今／在中国<br>→ 都不是主语</span></div>
+      <div class="box"><b>② “……”的”长定语</b><span>连接河流与海洋的运河 → 主语是<b>运河</b>；养老金支付能力的持续强化 → 主语是<b>强化</b></span></div>
+      <div class="box"><b>③ 状语里的主语</b><span>随着中国经济的快速发展和人们生活水平的稳步提高……<br>→ 经济、生活水平都在状语里</span></div>
+      <div class="box"><b>④ 兼语</b><span>让农户能直接对接……<br>→ 农户是宾语兼从句主语，并非全句主语</span></div>
+      <div class="box"><b>⑤ 从句主语</b><span>人们相信每种动物都代表着……<br>→ “每种动物”只是从句主语</span></div>
+      <div class="box"><b>⑥ 表语里的名词</b><span>长征是一次伟大战略转移<br>→ “战略转移”是表语，不是宾语</span></div>
     </div>
 
-    <h2>五、26 篇主干拆解</h2>
-    <p class="lead">每篇只挑 1 句最值得拆的。S = 主语，V = 谓语，O = 宾语（或表语 C）。</p>
+    <h2>五、26 篇主干卡</h2>
+    <p class="lead">每篇挑一句最值得拆的，标出<b>中文</b>的主语 / 谓语 / 宾语（表语），再给出对应的英文落法。判断时请只看中文那一遍。</p>
     <div id="svolist"></div>
 
     <div class="tip" style="margin-top:1rem">
-      <b>用法建议：</b>先看分析，再做右边的 40 道题。做题时只问自己两件事——<b>这句的谓语是哪个词</b>、<b>它的主语是谁</b>。这两件事不错，其他都是修饰。
+      <b>用法建议：</b>先看第二、三节，把四步和八种句式过一遍；再翻 26 张主干卡，每张只做一件事——<b>用手盖住“英文落法”那一行，先自己说出中文主干</b>；最后做 40 道题。
     </div>
   </section>
 
   <section id="tab-quiz" style="display:none">
-    <p class="lead">全部基于上面 26 篇的原句。选完立刻判对错，并给出为什么。</p>
+    <p class="lead">40 道题全部给<b>中文句子</b>，只问中文的主语、谓语、宾语。选完立刻判对错，并给出解析和对应的英文落法。</p>
     <div class="score">
       <span class="st">已答 <b id="sDone">0</b>/<b id="sTotal">40</b></span>
       <span class="st">正确率 <b id="sRate">—</b></span>
       <div class="bar"><i id="sBar"></i></div>
       <div class="filter" id="filter">
         <button data-g="all" class="on">全部</button>
-        <button data-g="A">找主干</button>
-        <button data-g="B">补主语</button>
-        <button data-g="C">数谓语</button>
-        <button data-g="D">宾/表</button>
-        <button data-g="E">改主干</button>
+        <button data-g="A">找主语</button>
+        <button data-g="B">定谓语</button>
+        <button data-g="C">宾还是表</button>
+        <button data-g="D">补主语</button>
+        <button data-g="E">数主干</button>
       </div>
       <button class="ghost" id="resetBtn" style="min-height:1.9rem;padding:.25rem .6rem;font-size:.78rem">重做</button>
     </div>
@@ -319,497 +347,518 @@
 const SVO = [
   {n:1,t:`平陆运河`,who:`梁伟`,
    zh:`在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。`,
-   parts:[[`S`,`the local government`],[`V`,`attached great importance to … and took a series of measures`],[`O`,`ecological protection / measures`]],
-   tip:`时间和范围都是状语。两个谓语 attached … and took … 共用主语，to reduce 是目的状语。`},
+   parts:[[`主语`,`当地政府`],[`谓语`,`高度重视 / 采取`],[`宾语`,`生态保护 / 多种措施`]],
+   en:`the local government attached great importance to … and took a series of measures to reduce …`,
+   tip:`句首“在…过程中”是时间状语，不进主干。“减少…影响”不是第三个谓语，它是“采取多种措施”的目的。`},
   {n:2,t:`智慧养老`,who:`梁伟`,
    zh:`智能手表等设备能够实时监测老人的健康状况，在发现异常时通知家人和社区。`,
-   parts:[[`S`,`Devices (such as smart watches)`],[`V`,`can monitor`],[`O`,`elderly people's health status`]],
-   tip:`such as 短语只是定语，主语中心词是 Devices；informing … 是伴随状语，不占谓语。`},
+   parts:[[`主语`,`智能手表等设备`],[`谓语`,`监测 / 通知`],[`宾语`,`健康状况 / 家人和社区`]],
+   en:`Devices … can monitor …, informing their family and the community …`,
+   tip:`“等”是列举，不改变主语中心词“设备”；第二个动作“通知”承前省略主语。“在发现异常时”是时间状语。`},
   {n:3,t:`长征精神`,who:`梁伟`,
    zh:`长征精神是中华民族的宝贵精神财富，深深植根于中国人民的心中，是激励人们不畏艰难、奋勇前进的强大力量。`,
-   parts:[[`S`,`The Long March spirit`],[`V`,`is deeply rooted`],[`O`,`in the Chinese people's hearts（状语）`]],
-   tip:`中文三个分句压成一句：第二个变同位语，第三个变 serving as … 状语，真正的谓语只有 is rooted。`},
+   parts:[[`主语`,`长征精神`],[`谓语`,`是 / 植根于 / 是`],[`表语`,`宝贵精神财富 / 强大力量`]],
+   en:`The Long March spirit … is deeply rooted … serving as a strong force …`,
+   tip:`一个主语带三个谓语（两个判断句＋一个“植根于”）。中文可以这样写，英文必须只留一个谓语，其余降级成同位语和分词。`},
   {n:4,t:`科创焕新春`,who:`梁伟`,
    zh:`春节是中华民族最重要的传统节日，已列入人类非物质文化遗产名录，承载着深厚的民族文化底蕴，彰显着国人的文化自信。`,
-   parts:[[`S`,`The Spring Festival`],[`V`,`has been included`],[`O`,`in the Representative List …`]],
-   tip:`四个动作“是 / 列入 / 承载 / 彰显”，英文只留 has been included 一个谓语，其余用同位语和 carrying / demonstrating 分词。`},
+   parts:[[`主语`,`春节`],[`谓语`,`是 / 列入 / 承载 / 彰显`],[`表语`,`最重要的传统节日`]],
+   en:`The Spring Festival, the most important …, has been included …, carrying … and demonstrating …`,
+   tip:`四个谓语共一个主语，这是本篇最典型的“中文多谓语”句。英文只保留“已列入”作谓语。`},
   {n:5,t:`中医药`,who:`梁伟`,
    zh:`中医药是中华传统文化的重要瑰宝，历经数千年的传承与发展，形成了一套完整的诊断与治疗方法。`,
-   parts:[[`S`,`Traditional Chinese Medicine`],[`V`,`has formed`],[`O`,`a complete set of diagnostic and therapeutic methods`]],
-   tip:`With thousands of years … 提到句首作状语，主语 TCM 后置并带同位语；谓语是 has formed。`},
+   parts:[[`主语`,`中医药`],[`谓语`,`是 / 历经 / 形成`],[`宾语`,`一套完整的诊断与治疗方法`]],
+   en:`With thousands of years …, Traditional Chinese Medicine … has formed a complete set of … methods`,
+   tip:`主干动作是“形成”；“历经…发展”被处理成 With 介词短语，“是…瑰宝”降成同位语。`},
   {n:6,t:`光伏产业`,who:`梁伟`,
    zh:`中国光伏组件占据全球七成以上的市场份额，覆盖大型地面电站、分布式发电、民用储能等多个应用领域。`,
-   parts:[[`S`,`China's PV modules`],[`V`,`cover`],[`O`,`a wide range of application fields`]],
-   tip:`第一句降级成 Accounting for … 分词状语；主语是 modules，不是 share。`},
+   parts:[[`主语`,`中国光伏组件`],[`谓语`,`占据 / 覆盖`],[`宾语`,`市场份额 / 应用领域`]],
+   en:`Accounting for …, China's PV modules cover a wide range of application fields`,
+   tip:`两个动作同一个主语。英文没有并列两个谓语，而是把“占据”降成分词，只留“覆盖”当谓语——主干只剩“组件 / 覆盖 / 领域”。`},
   {n:7,t:`中国传统家训`,who:`瑞斯拜`,
    zh:`不同家训产生于不同环境，其中某些观念具有时代局限，不能不加分析地应用于今天。`,
-   parts:[[`S`,`Different precepts / some of the ideas in them`],[`V`,`emerged / bear`],[`O`,`in different circumstances / the limitations of their times`]],
-   tip:`三个短句拆成两句，第二句用 so they cannot be applied … 收尾，避免一句里出现三个谓语。`},
+   parts:[[`主语`,`不同家训 / 某些观念`],[`谓语`,`产生于 / 具有`],[`宾语`,`环境 / 时代局限`]],
+   en:`Different precepts emerged …, and some of the ideas … bear the limitations …`,
+   tip:`主语换了（家训 → 观念），中文靠“其中”衔接，英文必须拆成两句，否则一句里两个主语抢一个谓语。`},
   {n:8,t:`人形机器人`,who:`瑞斯拜`,
    zh:`与普通工业机器人不同，人形机器人拥有与人类相似的外形和运动能力，能够适应为人类设计的各种环境和工具。`,
-   parts:[[`S`,`humanoid robots`],[`V`,`have`],[`O`,`a human-like appearance and movement capability`]],
-   tip:`Unlike ordinary industrial robots 是介词短语，不是主语；enabling them to adapt … 是结果状语。`},
+   parts:[[`主语`,`人形机器人`],[`谓语`,`拥有 / 能够适应`],[`宾语`,`外形和运动能力 / 环境和工具`]],
+   en:`Unlike ordinary industrial robots, humanoid robots have …`,
+   tip:`“与…不同”是状语，句子的主语是“人形机器人”——它出现在状语之后，别把“普通工业机器人”当主语。`},
   {n:9,t:`县城的作用`,who:`瑞斯拜`,
    zh:`县城在中国城乡发展中承担着连接周边乡村与较大城市的作用。`,
-   parts:[[`S`,`County towns`],[`V`,`play`],[`O`,`a role`]],
-   tip:`“承担作用”落成 play a role in … by connecting …，不要写成 bear a role。`},
+   parts:[[`主语`,`县城`],[`谓语`,`承担着`],[`宾语`,`作用`]],
+   en:`County towns play a role … by connecting …`,
+   tip:`宾语中心词是“作用”；“连接周边乡村与较大城市”是修饰“作用”的定语，不是谓语，也不是第二个宾语。`},
   {n:10,t:`长征（史实）`,who:`瑞斯拜`,
    zh:`长征是中国共产党领导的中国工农红军在 1934 年至 1936 年间进行的一次伟大战略转移。`,
-   parts:[[`S`,`The Long March`],[`V`,`was`],[`C（表语）`,`a great strategic transfer`]],
-   tip:`“中国共产党领导的”“1934 至 1936 年进行的”全部后置成 carried out … by …。主语是长征，不是红军。`},
+   parts:[[`主语`,`长征`],[`谓语`,`是`],[`表语`,`一次伟大战略转移`]],
+   en:`The Long March was a great strategic transfer carried out …`,
+   tip:`定语里出现了“中国工农红军”，但全句主语是“长征”。判断句的“是”后面是表语，不是宾语。`},
   {n:11,t:`人工智能与实体经济`,who:`瑞斯拜`,
    zh:`近年来，人工智能技术的突破性进展正在深刻重塑中国的制造业与服务业。`,
-   parts:[[`S`,`breakthrough progress (in artificial intelligence technology)`],[`V`,`has been reshaping`],[`O`,`China's manufacturing and service industries`]],
-   tip:`主语中心词是 progress，in AI technology 只是定语。中文“人工智能…重塑”最容易把主语错认成 AI。`},
+   parts:[[`主语`,`突破性进展`],[`谓语`,`重塑`],[`宾语`,`制造业与服务业`]],
+   en:`breakthrough progress in artificial intelligence technology has been reshaping …`,
+   tip:`主语中心词是“进展”，“人工智能技术的”是定语。中文也会把长定语误当主语，这是本篇最大的坑。`},
   {n:12,t:`智慧医疗`,who:`刘晓燕`,
    zh:`它通过智能诊断系统辅助医生做出更精准的判断。`,
-   parts:[[`S`,`It (= smart healthcare)`],[`V`,`assists`],[`O`,`doctors`]],
-   tip:`assist sb in doing sth；通过…是方式状语。后面的 uses … / enabling … 与 assists 并列或降级。`},
+   parts:[[`主语`,`它`],[`谓语`,`辅助`],[`宾语`,`医生`]],
+   en:`It assists doctors in making more accurate judgments …`,
+   tip:`“通过智能诊断系统”是方式状语；“做出更精准的判断”是兼语里的第二个动作（医生 + 做出）。`},
   {n:13,t:`循环经济`,who:`刘晓燕`,
-   zh:`随着中国经济的快速发展和人们生活水平的稳步提高，发展循环经济对于实现可持续发展至关重要。`,
-   parts:[[`S`,`developing a circular economy`],[`V`,`is`],[`C（表语）`,`crucial`]],
-   tip:`With 短语是状语，不是主语；真正主语是动名词短语，所以谓语用单数 is。`},
+   zh:`随着中国经济的快速发展和人们生活水平的稳步提高，发展循环经济对于实现可持续发展和减少环境影响至关重要。`,
+   parts:[[`主语`,`发展循环经济`],[`谓语`,`至关重要`],[`状语`,`随着… / 对于…`]],
+   en:`With …, developing a circular economy is crucial …`,
+   tip:`“随着…”整段是状语，主语是动名词短语“发展循环经济”。谓语“至关重要”是形容词性的，英文用 be crucial。`},
   {n:14,t:`新质生产力`,who:`刘晓燕`,
    zh:`新质生产力是中国经济领域的一个重要概念，是推动社会高质量发展的核心动力。`,
-   parts:[[`S`,`New quality productive forces`],[`V`,`represent … and serve as …`],[`O`,`an important concept / the core driving force`]],
-   tip:`两个“是”不能连着写 is …, is …；用 represent 和 serve as 各领一个，避免重复。`},
+   parts:[[`主语`,`新质生产力`],[`谓语`,`是 / 是`],[`表语`,`重要概念 / 核心动力`]],
+   en:`New quality productive forces represent … and serve as …`,
+   tip:`一个主语、两个判断谓语，后面都是表语。英文用 represent + serve as 分开，避免 is …, is …。`},
   {n:15,t:`城市化`,who:`刘晓燕`,
    zh:`各地正加快改造老旧小区、增加公共绿地，以提升城市韧性与居民幸福感。`,
-   parts:[[`S`,`Many regions`],[`V`,`are accelerating`],[`O`,`the renovation … and increasing …`]],
-   tip:`accelerate 后面接名词，不接 to do；目的用 to enhance。`},
+   parts:[[`主语`,`各地`],[`谓语`,`加快`],[`宾语`,`改造… / 增加…`]],
+   en:`Many regions are accelerating the renovation … and increasing public green spaces to enhance …`,
+   tip:`“改造”“增加”是“加快”的宾语（动词名物化），不是两个谓语；“以提升…”是目的状语。`},
   {n:16,t:`五行理论`,who:`刘晓燕`,
    zh:`它描述了金、木、水、火、土五种自然元素之间的相互依存和相互作用关系。`,
-   parts:[[`S`,`It (= the Five Elements Theory)`],[`V`,`describes`],[`O`,`the interdependence and interaction`]],
-   tip:`五种元素用冒号列举，不作主语；“之间”用 between … and … 表达。`},
+   parts:[[`主语`,`它`],[`谓语`,`描述`],[`宾语`,`关系`]],
+   en:`It describes the interdependence and interaction …`,
+   tip:`五种元素是“关系”的定语，不是主语也不是宾语；宾语中心词是“关系”。`},
   {n:17,t:`儒家孝道`,who:`刘晓燕`,
    zh:`这一源远流长的理念源自孔子创立的儒家思想体系，被视作立身之本的基本美德。`,
-   parts:[[`S`,`This long-established concept`],[`V`,`originates from … and is regarded as`],[`O`,`the Confucian ideological system / a fundamental virtue`]],
-   tip:`“被视作”是第二个谓语（被动），不是状语；两个谓语共用一个主语。`},
+   parts:[[`主语`,`这一理念`],[`谓语`,`源自 / 被视作`],[`宾语`,`思想体系 / 美德`]],
+   en:`This concept originates from … and is regarded as a fundamental virtue`,
+   tip:`“这一源远流长的”全是定语，主语中心词是“理念”；“被视作”是被动谓语，不是状语。`},
   {n:18,t:`二十四节气`,who:`刘晓燕`,
    zh:`这一古老的历法是通过观察太阳的年度运动而制定的，体现了中国人“天人合一”的哲学思想，蕴含着对自然节律的深深敬意。`,
-   parts:[[`S`,`This ancient calendar`],[`V`,`reflects … and embodies …`],[`O`,`the Chinese philosophy … / a deep respect for natural rhythms`]],
-   tip:`“是通过…制定的”降级成 formulated by … 过去分词短语，否则一句三个谓语。`},
+   parts:[[`主语`,`这一历法`],[`谓语`,`是…制定的 / 体现 / 蕴含`],[`宾语`,`哲学思想 / 敬意`]],
+   en:`This ancient calendar, formulated by …, reflects … and embodies …`,
+   tip:`三个谓语。“是通过…制定的”在中文里是判断句，英文降级成过去分词短语。`},
   {n:19,t:`中国古典园林`,who:`刘晓燕`,
    zh:`不同于西方园林追求几何对称与人工雕琢，中国古典园林崇尚“虽由人作，宛自天开”的理念，力求在有限的空间内营造出无限的自然意境。`,
-   parts:[[`S`,`classical Chinese gardens`],[`V`,`embrace`],[`O`,`the philosophy of …`]],
-   tip:`Unlike Western gardens, which … 让西方园林退进从句；主语是 gardens，striving 是状语。`},
+   parts:[[`主语`,`中国古典园林`],[`谓语`,`崇尚 / 力求`],[`宾语`,`理念`]],
+   en:`Unlike …, classical Chinese gardens embrace the philosophy of …`,
+   tip:`“不同于…”是状语，“追求”的主语是西方园林，不是全句主语。全句只有一个主语：中国古典园林。`},
   {n:20,t:`中国传统印染技艺`,who:`刘晓燕`,
-   zh:`手工艺人将工艺、文化遗产与自然资源相结合，利用天然染料在纺织品上创造出鲜明而精致的图案。`,
-   parts:[[`S`,`Artisans`],[`V`,`combined`],[`O`,`craftsmanship, cultural heritage, and natural resources`]],
-   tip:`“利用…创造出”降级成 utilizing … to create …，不另起谓语。`},
+   zh:`手工艺人将工艺、文化遗产与自然资源相结合，利用从植物、草药及其他有机材料中提取的天然染料，在纺织品上创造出鲜明而精致的图案。`,
+   parts:[[`主语`,`手工艺人`],[`谓语`,`结合 / 创造`],[`宾语`,`资源 / 图案`]],
+   en:`Artisans combined …, utilizing … to create …`,
+   tip:`“将…相结合”是“把”字句；“利用…创造…”是第二个谓语。中文两个谓语，英文只留“结合”，“创造”降级。`},
   {n:21,t:`十二生肖`,who:`刘晓燕`,
    zh:`人们相信每种动物都代表着特定的性格特征，并对出生在其对应年份之人的个性和命运产生深远影响。`,
-   parts:[[`S`,`It（形式主语）`],[`V`,`is believed`],[`O`,`that each animal represents … and exerts …`]],
-   tip:`真正的主干在 that 从句里：each animal 是 represents / exerts 两个谓语的主语。`},
+   parts:[[`主语`,`人们`],[`谓语`,`相信`],[`宾语`,`（整个命题）每种动物代表…并产生…`]],
+   en:`It is believed that each animal represents … and exerts …`,
+   tip:`全句主语是“人们”，但被陈述的内容是后面整段；“每种动物”只是从句主语，不是全句主语。`},
   {n:22,t:`京剧脸谱`,who:`刘晓燕`,
    zh:`脸谱绘制极为注重细节，创作过程中使用的每一笔线条、每一种颜色都具有特定含义。`,
-   parts:[[`S`,`The creation of facial masks`],[`V`,`places`],[`O`,`great emphasis on detail`]],
-   tip:`第二句用 with every line and color … carrying specific meanings（with 复合结构）收进去，不再另起谓语。`},
+   parts:[[`主语`,`脸谱绘制 / 每一笔线条、每一种颜色`],[`谓语`,`注重 / 具有`],[`宾语`,`细节 / 含义`]],
+   en:`The creation … places great emphasis on detail, with every line and color … carrying … meanings`,
+   tip:`两个分句两个主语，中间是逗号不是连词。英文把第二句收进 with 复合结构，避免一句两个谓语。`},
   {n:23,t:`茶马古道`,who:`刘晓燕`,
    zh:`茶马古道是古代中国西南地区重要的商贸通道，形成于一千多年前。`,
-   parts:[[`S`,`The Ancient Tea Horse Road`],[`V`,`was`],[`C（表语）`,`an important trade route`]],
-   tip:`formed over a thousand years ago 是后置定语，不是第二个谓语（否则一句两个 was）。`},
+   parts:[[`主语`,`茶马古道`],[`谓语`,`是 / 形成于`],[`表语`,`商贸通道`]],
+   en:`… was an important trade route, formed over a thousand years ago`,
+   tip:`第二个谓语“形成于…”被降成过去分词定语。若照中文直译成 was formed，一句就有两个 was。`},
   {n:24,t:`文创热`,who:`刘晓燕`,
-   zh:`文创产品一端连接着数千年积淀的历史文明，一端连接的是今天的生活方式、消费场景和文化心理，汇合形成了强大的文化创新动力。`,
-   parts:[[`S`,`they (= cultural and creative products)`],[`V`,`are linked`],[`O`,`to today's lifestyle, consumption scenarios, and cultural psychology`]],
-   tip:`中文“一端…一端…”用 On one end … On the other end … 对举；汇合形成 用 thus converging to form 状语。`},
+   zh:`文创产品一端连接着数千年积淀的历史文明和演进发展的现代文化艺术，一端连接的是今天的生活方式、消费场景和文化心理，汇合形成了强大的文化创新动力。`,
+   parts:[[`主语`,`文创产品`],[`谓语`,`连接着 / 连接的是 / 汇合形成`],[`宾语`,`历史文明 / 生活方式… / 动力`]],
+   en:`… are connected to …, they are linked to …, thus converging to form …`,
+   tip:`一个主语、三个谓语，靠“一端…一端…”对举串起来。英文用 On one end / On the other end 对举，最后用分词收尾。`},
   {n:25,t:`直播带货`,who:`刘晓燕`,
    zh:`如今，直播带货打破了时空壁垒，让农户能直接对接广阔的消费市场。`,
-   parts:[[`S`,`live-streaming e-commerce`],[`V`,`has broken down`],[`O`,`time and space barriers`]],
-   tip:`“让农户能…”降级成 enabling farmers to connect …，不是第二个谓语。`},
+   parts:[[`主语`,`直播带货`],[`谓语`,`打破 / 让`],[`宾语`,`壁垒 / 农户`]],
+   en:`… has broken down time and space barriers, enabling farmers to connect …`,
+   tip:`“让农户能…”是兼语句：“农户”既是“让”的宾语，又是“能对接”的主语。英文用 enable sb to do。`},
   {n:26,t:`银发旅游`,who:`刘晓燕`,
    zh:`养老金支付能力的持续强化，为银发旅游消费扩张提供核心经济支撑。`,
-   parts:[[`S`,`The continuous enhancement (of pension payment capacity)`],[`V`,`provides`],[`O`,`core economic support`]],
-   tip:`“…的持续强化”是长主语，中心词是 enhancement；for 短语表对象，不进主干。`}
+   parts:[[`主语`,`持续强化`],[`谓语`,`提供`],[`宾语`,`核心经济支撑`]],
+   en:`The continuous enhancement of pension payment capacity provides core economic support for …`,
+   tip:`“养老金支付能力的”是长定语，主语中心词是“强化”（名词化）；“为…”是对象状语。`}
 ];
 
-const TAGS = { A:`找主干`, B:`补主语`, C:`数谓语`, D:`宾还是表`, E:`改主干` };
+const TAGS = { A:`找主语`, B:`定谓语`, C:`宾还是表`, D:`补主语`, E:`数主干` };
 
 const QS = [
-  /* ---------- A 组：找主干 ---------- */
+  /* ---------- A 组：找主语 ---------- */
   {id:`A1`,tag:`A`,
-   stem:`<span class="cn">（第 1 篇 · 平陆运河）这句的主干是？</span><span class="sen">The local government attached great importance to ecological protection and took a series of measures to reduce the impact of construction on the environment and wildlife.</span>`,
+   stem:`<span class="cn">（第 1 篇 · 平陆运河）这句中文的主语是？</span><span class="sen">在 2022 年至 2026 年的运河建设过程中，当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。</span>`,
    options:[
-     {t:`The local government / attached / ecological protection`},
-     {t:`The local government / attached … and took … / importance … measures`,ok:true},
-     {t:`The impact of construction / reduced / the environment and wildlife`},
-     {t:`The local government / took / to reduce the impact`}],
-   why:`两个并列谓语 <b>attached … and took …</b> 共用一个主语，缺一不可。A 只留了第一个动作，把“采取多种措施”整条信息丢了。C 把状语里的名词当主语，D 把目的状语 <code>to reduce</code> 当谓语。`},
+     {t:`运河建设过程`},
+     {t:`当地政府`,ok:true},
+     {t:`生态保护`},
+     {t:`环境和野生动物`}],
+   why:`句首“在…过程中”是时间状语，不是主语。两个动作“重视”“采取”的发出者都是<b>当地政府</b>。找主语就看：谁重视？谁采取？`},
 
   {id:`A2`,tag:`A`,
-   stem:`<span class="cn">（第 1 篇）这句的主干是？</span><span class="sen">This canal, which links rivers with the sea, can ship goods from southwestern China directly to overseas markets, considerably shortening the transport distance and significantly reducing the transport costs.</span>`,
+   stem:`<span class="cn">（第 1 篇）这句中文的主语是？</span><span class="sen">这条连接河流与海洋的运河可以将中国西南地区的货物直接运往海外市场。</span>`,
    options:[
-     {t:`This canal / links / rivers`},
-     {t:`This canal / can ship / goods`,ok:true},
-     {t:`shortening … and reducing … / (无主语)`},
-     {t:`This canal / can ship / goods … shortening … reducing …`}],
-   why:`<code>which links rivers with the sea</code> 是定语从句，links 不算主句谓语；<code>shortening / reducing</code> 是结果状语。主干到 goods 为止，<code>from … to …</code>、<code>considerably …</code> 全是状语。`},
+     {t:`这条运河`,ok:true},
+     {t:`河流与海洋`},
+     {t:`中国西南地区的货物`},
+     {t:`海外市场`}],
+   why:`“连接河流与海洋的”是定语，主语中心词是<b>运河</b>。“货物”是“运”的宾语，“海外市场”是“运往”的对象（介词宾语）。`},
 
   {id:`A3`,tag:`A`,
-   stem:`<span class="cn">（第 2 篇 · 智慧养老）这句的主语中心词是？</span><span class="sen">Devices such as smart watches can monitor elderly people's health status in real time, informing their family and the community when something unusual is found.</span>`,
+   stem:`<span class="cn">（第 11 篇 · AI 与实体经济）这句中文的主语是？</span><span class="sen">近年来，人工智能技术的突破性进展正在深刻重塑中国的制造业与服务业。</span>`,
    options:[
-     {t:`smart watches`},
-     {t:`Devices`,ok:true},
-     {t:`elderly people`},
-     {t:`their family and the community`}],
-   why:`<code>such as smart watches</code> 是插在主语后面的定语，主语中心词仍是 <b>Devices</b>。<code>informing …</code> 是伴随状语，<code>when …</code> 是它的时间从句——都不进主干。`},
+     {t:`人工智能技术`},
+     {t:`突破性进展`,ok:true},
+     {t:`中国的制造业与服务业`},
+     {t:`近年来`}],
+   why:`主语中心词是<b>进展</b>，“人工智能技术的”只是定语。谁是“重塑”的发出者？是“进展”，不是“技术”。“制造业与服务业”是宾语。`},
 
   {id:`A4`,tag:`A`,
-   stem:`<span class="cn">（第 2 篇）这句的谓语是？</span><span class="sen">The elderly care service platforms built by communities allow elderly people to book services like home care and meal assistance without leaving their homes.</span>`,
+   stem:`<span class="cn">（第 26 篇 · 银发旅游）这句中文的主语是？</span><span class="sen">养老金支付能力的持续强化，为银发旅游消费扩张提供核心经济支撑。</span>`,
    options:[
-     {t:`built`},
-     {t:`allow`,ok:true},
-     {t:`book`},
-     {t:`leaving`}],
-   why:`<code>built by communities</code> 是过去分词后置定语（谁建的），<b>allow</b> 才是谓语：<code>allow sb to do</code> 里 to book 是宾语补足语，<code>without leaving</code> 是状语。`},
+     {t:`养老金支付能力`},
+     {t:`持续强化`,ok:true},
+     {t:`银发旅游消费扩张`},
+     {t:`核心经济支撑`}],
+   why:`“养老金支付能力的”是长定语，中心词是名词化的<b>持续强化</b>——是“强化”在提供支撑。“为…”是对象状语，“经济支撑”是宾语。`},
 
   {id:`A5`,tag:`A`,
-   stem:`<span class="cn">（第 3 篇 · 长征精神）这一句里有几个主句谓语动词？</span><span class="sen">The Long March spirit, a precious spiritual treasure of the Chinese nation, is deeply rooted in the Chinese people's hearts, serving as a strong force that inspires people to fear no hardships and move forward bravely.</span>`,
+   stem:`<span class="cn">（第 10 篇 · 长征）这句中文的主语是？</span><span class="sen">长征是中国共产党领导的中国工农红军在 1934 年至 1936 年间进行的一次伟大战略转移。</span>`,
    options:[
-     {t:`1 个：is rooted`,ok:true},
-     {t:`2 个：is rooted / serving`},
-     {t:`2 个：is rooted / inspires`},
-     {t:`3 个：is rooted / inspires / move`}],
-   why:`<code>a precious spiritual treasure …</code> 是同位语，<code>serving as …</code> 是状语，<code>that inspires …</code> 是修饰 force 的定语从句，<code>to fear</code> 是不定式。主句只有 <b>is rooted</b> 一个谓语。`},
+     {t:`长征`,ok:true},
+     {t:`中国共产党`},
+     {t:`中国工农红军`},
+     {t:`战略转移`}],
+   why:`定语里出现了“红军”，但全句说的是“长征是什么”，主语是<b>长征</b>。“是”后面“一次伟大战略转移”是表语，不是宾语。`},
 
   {id:`A6`,tag:`A`,
-   stem:`<span class="cn">（第 6 篇 · 光伏产业）这句的主干是？</span><span class="sen">Accounting for more than 70% of the global market share, China's PV modules cover a wide range of application fields including large-scale ground power stations, distributed power generation and civilian energy storage.</span>`,
+   stem:`<span class="cn">（第 3 篇 · 长征精神）这句中文的主语是？</span><span class="sen">1934 年至 1936 年，红军战士跨越万水千山，在极其艰苦的条件下坚持前进，最终胜利完成长征。</span>`,
    options:[
-     {t:`China's PV modules / cover / a wide range of application fields`,ok:true},
-     {t:`Accounting for … / cover / application fields`},
-     {t:`the global market share / covers / application fields`},
-     {t:`China's PV modules / accounting / market share`}],
-   why:`句首 <code>Accounting for …</code> 是现在分词状语，逻辑主语就是后面的 China's PV modules；<code>including …</code> 是举例说明 fields，不进主干。`},
+     {t:`1934 年至 1936 年`},
+     {t:`红军战士`,ok:true},
+     {t:`万水千山`},
+     {t:`长征`}],
+   why:`句首年份是时间状语，不是主语。后面三个动作“跨越”“坚持”“完成”都承<b>红军战士</b>。`},
 
   {id:`A7`,tag:`A`,
-   stem:`<span class="cn">（第 11 篇 · AI 与实体经济）这句的主语是？</span><span class="sen">In recent years, breakthrough progress in artificial intelligence technology has been profoundly reshaping China's manufacturing and service industries.</span>`,
+   stem:`<span class="cn">（第 19 篇 · 中国古典园林）这句中文的主语是？</span><span class="sen">不同于西方园林追求几何对称与人工雕琢，中国古典园林崇尚“虽由人作，宛自天开”的理念。</span>`,
    options:[
-     {t:`artificial intelligence technology`},
-     {t:`breakthrough progress`,ok:true},
-     {t:`China's manufacturing and service industries`},
-     {t:`In recent years`}],
-   why:`主语中心词是 <b>progress</b>，<code>in artificial intelligence technology</code> 只是修饰它的定语。中文“人工智能…重塑”最容易让人把 AI 当主语——但英文的谓语 has been reshaping 是跟着 progress 走的。`},
+     {t:`西方园林`},
+     {t:`中国古典园林`,ok:true},
+     {t:`几何对称`},
+     {t:`理念`}],
+   why:`“不同于…”整段是状语，“追求”的主语确实是西方园林，但它只在状语里。全句主语是<b>中国古典园林</b>，谓语“崇尚”，宾语“理念”。`},
 
   {id:`A8`,tag:`A`,
-   stem:`<span class="cn">（第 19 篇 · 中国古典园林）这句的主干是？</span><span class="sen">Unlike Western gardens, which pursue geometric symmetry and artificial ornamentation, classical Chinese gardens embrace the philosophy of “crafted by human hands, yet appearing as if created by nature”.</span>`,
+   stem:`<span class="cn">（第 2 篇 · 智慧养老）这句中文的主语是？</span><span class="sen">智能手表等设备能够实时监测老人的健康状况，在发现异常时通知家人和社区。</span>`,
    options:[
-     {t:`Western gardens / pursue / symmetry`},
-     {t:`classical Chinese gardens / embrace / the philosophy`,ok:true},
-     {t:`classical Chinese gardens / striving / charm`},
-     {t:`Unlike Western gardens / embrace / philosophy`}],
-   why:`<code>which pursue …</code> 挂在 Western gardens 后面构成定语从句；<code>Unlike …</code> 是介词短语状语。主句主语只能是后面的 <b>classical Chinese gardens</b>。`},
+     {t:`智能手表`},
+     {t:`智能手表等设备`,ok:true},
+     {t:`老人的健康状况`},
+     {t:`家人和社区`}],
+   why:`“等”是列举，主语是<b>智能手表等设备</b>（中心词是“设备”）。“健康状况”是宾语，“家人和社区”是“通知”的宾语。`},
 
   {id:`A9`,tag:`A`,
-   stem:`<span class="cn">（第 24 篇 · 文创热）这句的谓语是？</span><span class="sen">In recent years, cultural and creative products, which combine regional culture with emotional value, have become a new hotspot in cultural tourism souvenirs.</span>`,
+   stem:`<span class="cn">（第 17 篇 · 儒家孝道）这句中文的主语是？</span><span class="sen">这一源远流长的理念源自孔子创立的儒家思想体系，被视作立身之本的基本美德。</span>`,
    options:[
-     {t:`combine`},
-     {t:`have become`,ok:true},
-     {t:`combine / have become`},
-     {t:`are`}],
-   why:`<code>which combine …</code> 是定语从句里的谓语；主句谓语是 <b>have become</b>。注意后面 <code>a new hotspot</code> 是<b>表语</b>而不是宾语——become 是系动词。`},
+     {t:`这一源远流长的理念`,ok:true},
+     {t:`孔子`},
+     {t:`儒家思想体系`},
+     {t:`基本美德`}],
+   why:`“这一源远流长的”全是定语，主语中心词是<b>理念</b>。“源自…体系”和“被视作…美德”这两个谓语都承它，所以两个谓语的主语是同一个。`},
 
   {id:`A10`,tag:`A`,
-   stem:`<span class="cn">（第 26 篇 · 银发旅游）这句的主语中心词是？</span><span class="sen">The continuous enhancement of pension payment capacity provides core economic support for the expansion of elderly tourism consumption.</span>`,
+   stem:`<span class="cn">（第 9 篇 · 县城的作用）这句中文的宾语中心词是？</span><span class="sen">县城在中国城乡发展中承担着连接周边乡村与较大城市的作用。</span>`,
    options:[
-     {t:`pension payment capacity`},
-     {t:`The continuous enhancement`,ok:true},
-     {t:`the expansion`},
-     {t:`elderly tourism consumption`}],
-   why:`<code>of pension payment capacity</code> 是修饰 enhancement 的定语；<code>for the expansion …</code> 是 provides 的对象状语。中文“…的持续强化”这种长主语，英文的中心词永远是“的”后面那个名词。`},
+     {t:`中国城乡发展`},
+     {t:`周边乡村与较大城市`},
+     {t:`作用`,ok:true},
+     {t:`县城`}],
+   why:`主语是“县城”，谓语“承担着”，宾语中心词是<b>作用</b>。“连接周边乡村与较大城市”是修饰“作用”的长定语——中文常把定语写成一大串，判断时要一直看到“的”后面的名词。`},
 
-  /* ---------- B 组：补主语 ---------- */
+  /* ---------- B 组：定谓语 ---------- */
   {id:`B1`,tag:`B`,
-   stem:`<span class="cn">中文没有主语，英文怎么起头？</span><span class="line cn">可以预见，新质生产力将成为未来中国经济高质量发展的关键引擎。</span>`,
+   stem:`<span class="cn">（第 1 篇）“减少施工对环境和野生动物的影响”在句中作什么？</span><span class="sen">当地政府高度重视生态保护，采取多种措施减少施工对环境和野生动物的影响。</span>`,
    options:[
-     {t:`It is foreseeable that new quality productive forces will become a key engine …`,ok:true},
-     {t:`Can foresee that new quality productive forces will become …`},
-     {t:`It can foresee that new quality productive forces will become …`},
-     {t:`Foreseeable, new quality productive forces will become …`}],
-   why:`“可以预见”没有施动者，用形式主语 <b>It is foreseeable that …</b>。foresee 是及物动词，前面必须有能预见的人，所以“Can foresee …”“It can foresee …”都缺主语。`},
+     {t:`第三个并列谓语`},
+     {t:`目的：说明“采取多种措施”要干什么`,ok:true},
+     {t:`修饰“措施”的定语`},
+     {t:`“采取”的宾语`}],
+   why:`主干只有两个谓语：<b>重视</b>、<b>采取</b>。“减少…影响”是采取这些措施的目的，不是并列的第三个动作。英文对应 to reduce …，目的状语。`},
 
   {id:`B2`,tag:`B`,
-   stem:`<span class="cn">“人们相信…”怎么落成英文主干？</span><span class="line cn">人们相信每种动物都代表着特定的性格特征，并对出生在其对应年份之人的个性和命运产生深远影响。</span>`,
+   stem:`<span class="cn">（第 20 篇 · 印染技艺）这句中文有几个可以直接作英文谓语的动词？</span><span class="sen">手工艺人将工艺、文化遗产与自然资源相结合，利用从植物、草药及其他有机材料中提取的天然染料，在纺织品上创造出鲜明而精致的图案。</span>`,
    options:[
-     {t:`It is believed that each animal represents … and exerts …`,ok:true},
-     {t:`People are believed that each animal represents …`},
-     {t:`Each animal is believed that it represents …`},
-     {t:`Believed that each animal represents …`}],
-   why:`<b>It is believed that …</b> 是固定句式，真正的主干在从句里：each animal 同时是 represents 和 exerts 的主语。people 不能既作被动主语又带 that 从句（believe 不能这样用）。`},
+     {t:`1 个`},
+     {t:`2 个：结合、创造`,ok:true},
+     {t:`3 个：结合、利用、创造`},
+     {t:`4 个`}],
+   why:`<b>结合</b>和<b>创造</b>是两个谓语；“利用…染料”是方式状语（用“利用”这个动词，但不是主谓语）。中文可以有 2–3 个谓语，英文通常只留一个，其余降级。`},
 
   {id:`B3`,tag:`B`,
-   stem:`<span class="cn">中文“建起”“保存”没有施动者，怎么处理？</span><span class="line cn">如今，长征沿线已建起纪念馆，也保存了众多历史遗址。</span>`,
+   stem:`<span class="cn">（第 13 篇 · 循环经济）“以实现经济、社会和环境的协调发展”在句中作什么？</span><span class="sen">中国各级政府更加重视循环经济的推广和应用，以实现经济、社会和环境的协调发展。</span>`,
    options:[
-     {t:`Nowadays, memorial halls have been built and many historical sites have been preserved along the route.`,ok:true},
-     {t:`Nowadays, built memorial halls and preserved many historical sites along the route.`},
-     {t:`Nowadays, it has built memorial halls and preserved many historical sites.`},
-     {t:`Nowadays, we have been built memorial halls and preserved many historical sites.`}],
-   why:`没人建、没人保存 → <b>宾语提前 + be done</b>。这里其实是两个不同的主语各自被动，所以两个被动谓语都要保留。`},
+     {t:`谓语`},
+     {t:`目的状语`,ok:true},
+     {t:`宾语`},
+     {t:`定语`}],
+   why:`“以…”在中文里就是“以便、为了”的标志词，引导<b>目的</b>，不是谓语。英文对应 in order to achieve …。`},
 
   {id:`B4`,tag:`B`,
-   stem:`<span class="cn">“被誉为…的平陆运河”这种长定语怎么落到主语上？</span><span class="line cn">被誉为“世纪工程”的平陆运河位于广西壮族自治区，全长约 134 公里。</span>`,
+   stem:`<span class="cn">（第 15 篇 · 城市化）“改造老旧小区、增加公共绿地”在句中作什么？</span><span class="sen">各地正加快改造老旧小区、增加公共绿地，以提升城市韧性与居民幸福感。</span>`,
    options:[
-     {t:`The Pinglu Canal, hailed as the “project of the century”, is located in …`,ok:true},
-     {t:`Hailed as the “project of the century” is located in …`},
-     {t:`Being hailed as the “project of the century”, the Pinglu Canal located in …`},
-     {t:`The Pinglu Canal hailed as the “project of the century” located in …`}],
-   why:`英文长定语只能后置：<b>主语 + 分词短语 + 谓语</b>。B 丢了主语；C 里 located 少一个 be（要 is located）；D 既缺逗号又让 hailed 看起来像谓语，一句两个谓语。`},
+     {t:`两个并列谓语`},
+     {t:`“加快”的宾语（动作名词化）`,ok:true},
+     {t:`目的状语`},
+     {t:`“各地”的定语`}],
+   why:`谓语是<b>加快</b>，后面“改造…、增加…”是它的宾语（英文里要变成名词：accelerate the renovation … and the increase …）。“以提升…”才是目的。`},
 
   {id:`B5`,tag:`B`,
-   stem:`<span class="cn">“通过…，许多城市…”的主语是谁？</span><span class="line cn">通过实施垃圾分类、资源回收和工业废弃物再利用等措施，许多城市在减少资源浪费和环境污染方面取得了显著成效。</span>`,
+   stem:`<span class="cn">（第 16 篇 · 五行理论）“金、木、水、火、土五种自然元素”在句中作什么？</span><span class="sen">它描述了金、木、水、火、土五种自然元素之间的相互依存和相互作用关系。</span>`,
    options:[
-     {t:`Through the implementation of measures such as …, many cities have achieved remarkable results …`,ok:true},
-     {t:`Through the implementation of measures such as … has achieved remarkable results …`},
-     {t:`Implementing waste sorting and resource recycling has achieved remarkable results, many cities.`},
-     {t:`Many cities through the implementation of measures such as … achieving remarkable results …`}],
-   why:`<code>Through …</code> 是方式状语，不是主语。<b>many cities</b> 是复数，谓语必须用 have achieved；D 里 achieving 让整句没有谓语。`},
+     {t:`主语`},
+     {t:`定语：修饰“关系”`,ok:true},
+     {t:`宾语`},
+     {t:`同位语`}],
+   why:`主语“它”、谓语“描述”、宾语“关系”。五种元素只是说明“什么之间的关系”，在英文里落成 between five natural elements ——介词短语，还是定语。`},
 
   {id:`B6`,tag:`B`,
-   stem:`<span class="cn">“与…不同”落在句首时，后面必须紧跟什么？</span><span class="line cn">与普通工业机器人不同，人形机器人拥有与人类相似的外形和运动能力。</span>`,
+   stem:`<span class="cn">（第 22 篇 · 京剧脸谱）这句中文有几个不同的主语？</span><span class="sen">脸谱绘制极为注重细节，创作过程中使用的每一笔线条、每一种颜色都具有特定含义。</span>`,
    options:[
-     {t:`Unlike ordinary industrial robots, humanoid robots have a human-like appearance and movement capability.`,ok:true},
-     {t:`Unlike ordinary industrial robots, humanoid robots' appearance and movement capability have …`},
-     {t:`Different from ordinary industrial robots have a human-like appearance …`},
-     {t:`Compared with ordinary industrial robots, have a human-like appearance …`}],
-   why:`Unlike / Different from 都是介词短语，后面必须紧跟<b>真正的主语</b> humanoid robots。B 把主语换成了 appearance（后文 enabling them 就指代不清），C 把介词短语当主语，D 直接没有主语。`},
+     {t:`1 个`},
+     {t:`2 个：脸谱绘制 / 每一笔线条、每一种颜色`,ok:true},
+     {t:`3 个`},
+     {t:`没有主语`}],
+   why:`前半主语是<b>脸谱绘制</b>，后半主语是<b>每一笔线条、每一种颜色</b>，中间只有逗号。中文靠意合连着，英文必须处理：拆句，或用 with 复合结构。`},
 
   {id:`B7`,tag:`B`,
-   stem:`<span class="cn">“这一历法是…制定的，体现了…”哪个当谓语？</span><span class="line cn">这一古老的历法是通过观察太阳的年度运动而制定的，体现了中国人“天人合一”的哲学思想，蕴含着对自然节律的深深敬意。</span>`,
+   stem:`<span class="cn">（第 14 篇 · 新质生产力）这句中文的两个“是”说明什么？</span><span class="sen">新质生产力是中国经济领域的一个重要概念，是推动社会高质量发展的核心动力。</span>`,
    options:[
-     {t:`This ancient calendar, formulated by observing the sun's annual motion, reflects … and embodies …`,ok:true},
-     {t:`This ancient calendar was formulated by observing …, reflects … and embodies …`},
-     {t:`By observing the sun's annual motion, this ancient calendar reflects …`},
-     {t:`This ancient calendar, formulating by observing …, reflects …`}],
-   why:`“是通过…制定的”是对历法的补充说明，降级成过去分词 <code>formulated by …</code>；主要信息“体现了/蕴含着”才是谓语。B 一句三个谓语，C 的逻辑主语变成“历法观察太阳”讲不通，D 的现在分词形式错了。`},
+     {t:`有两个主语`},
+     {t:`一个主语、两个判断谓语，后面都是表语`,ok:true},
+     {t:`第二个“是”是状语`},
+     {t:`句子有语病，缺谓语`}],
+   why:`主语都是<b>新质生产力</b>，两个“是”都是判断谓语，后面接表语。英文连着写 is …, is … 会啰嗦，所以用 represent + serve as。`},
 
   {id:`B8`,tag:`B`,
-   stem:`<span class="cn">这句的主语和谓语搭配对吗？选出正确的一项。</span><span class="line cn">在中国，孝道塑造了家庭结构和人际关系，强调长幼有序以及子女对父母应尽的责任。</span>`,
+   stem:`<span class="cn">（第 25 篇 · 直播带货）“让农户能直接对接广阔的消费市场”属于什么句式？</span><span class="sen">如今，直播带货打破了时空壁垒，让农户能直接对接广阔的消费市场。</span>`,
    options:[
-     {t:`In China, filial piety has shaped family structures and interpersonal relationships, emphasizing …`,ok:true},
-     {t:`In China, family structures and interpersonal relationships have shaped filial piety …`},
-     {t:`In China, has shaped family structures and interpersonal relationships …`},
-     {t:`In China, filial piety has been shaped family structures …`}],
-   why:`中文主语“孝道”在句首状语之后，英文也要把 <b>filial piety</b> 放主语位；“在中国”是地点状语。B 主宾颠倒，C 没有主语，D 被动与宾语混用。`},
+     {t:`兼语句`,ok:true},
+     {t:`连动句`},
+     {t:`存现句`},
+     {t:`被动句`}],
+   why:`“农户”既是“让”的宾语，又是“能对接”的主语，这叫<b>兼语</b>。英文用 enable / allow sb to do，全句只有一个真谓语“打破”。`},
 
-  /* ---------- C 组：数谓语 ---------- */
+  {id:`B9`,tag:`B`,
+   stem:`<span class="cn">（第 12 篇 · 智慧医疗）“通过智能诊断系统”在句中作什么？</span><span class="sen">它通过智能诊断系统辅助医生做出更精准的判断。</span>`,
+   options:[
+     {t:`主语`},
+     {t:`方式状语`,ok:true},
+     {t:`谓语`},
+     {t:`宾语`}],
+   why:`主语“它”、谓语“辅助”、宾语“医生”。“通过…”说明用什么手段，是方式状语，英文对应 through … / by means of …。`},
+
+  {id:`B10`,tag:`B`,
+   stem:`<span class="cn">（第 7 篇 · 家训）“其中某些观念具有时代局限”这一句的主语是？</span><span class="sen">不同家训产生于不同环境，其中某些观念具有时代局限，不能不加分析地应用于今天。</span>`,
+   options:[
+     {t:`不同家训`},
+     {t:`某些观念`,ok:true},
+     {t:`不同环境`},
+     {t:`时代局限`}],
+   why:`前半主语是“不同家训”，到“其中某些观念”就换了主语。中文一个逗号就能换主语，英文不行，必须拆句（different precepts …, and some of the ideas …）。`},
+
+  /* ---------- C 组：宾还是表 ---------- */
   {id:`C1`,tag:`C`,
-   stem:`<span class="cn">（第 1 篇）这句有几个谓语动词？</span><span class="sen">The opening of the canal has not only promoted economic development along the route, but also created more job opportunities for local residents.</span>`,
-   options:[
-     {t:`1 个`},
-     {t:`2 个`,ok:true},
-     {t:`3 个`},
-     {t:`0 个，因为是被动`}],
-   why:`<b>has promoted … but also created</b>：两个过去分词共用一个 has，构成 not only … but also … 的并列谓语。<code>not only … but also …</code> 连接的后半句<u>不要</u>再补一个 has。`},
-
-  {id:`C2`,tag:`C`,
-   stem:`<span class="cn">（第 3 篇）这句有几个主句谓语？</span><span class="sen">From 1934 to 1936, the Red Army soldiers crossed numerous rivers and mountains, kept moving forward under extremely hard conditions, and finally successfully completed the Long March.</span>`,
-   options:[
-     {t:`1 个`},
-     {t:`2 个`},
-     {t:`3 个`,ok:true},
-     {t:`4 个`}],
-   why:`<b>crossed / kept / completed</b> 三个并列谓语，靠 and 串起来，时态一致（都用过去式）。<code>moving</code> 是 kept 的宾语动作，不算谓语。这就是“中文三个动词、英文三个并列谓语”的标准处理。`},
-
-  {id:`C3`,tag:`C`,
-   stem:`<span class="cn">（第 8 篇 · 人形机器人）这句有几个主句谓语？</span><span class="sen">Unlike ordinary industrial robots, humanoid robots have a human-like appearance and movement capability, enabling them to adapt to the various environments and tools designed for humans.</span>`,
-   options:[
-     {t:`1 个`,ok:true},
-     {t:`2 个`},
-     {t:`3 个`},
-     {t:`4 个`}],
-   why:`只有 <b>have</b> 一个谓语。<code>enabling</code> 是结果状语，<code>to adapt</code> 是不定式，<code>designed for humans</code> 是过去分词定语——三个都是非谓语，别数进去。`},
-
-  {id:`C4`,tag:`C`,
-   stem:`<span class="cn">（第 20 篇 · 印染技艺）这句有几个谓语的“动作”？</span><span class="sen">Artisans combined craftsmanship, cultural heritage, and natural resources, utilizing natural dyes extracted from plants, herbs, and other organic materials to create vibrant and intricate patterns on textiles.</span>`,
-   options:[
-     {t:`1 个`,ok:true},
-     {t:`2 个`},
-     {t:`3 个`},
-     {t:`4 个`}],
-   why:`中文有“结合 / 利用 / 创造”三个动作，英文只保留 <b>combined</b> 作谓语，其余两个用 <code>utilizing … to create …</code> 降级成状语。这是本类题材最常见的处理方式。`},
-
-  {id:`C5`,tag:`C`,
-   stem:`<span class="cn">（第 22 篇 · 京剧脸谱）这句有几个主句谓语？</span><span class="sen">The creation of facial masks places great emphasis on detail, with every line and color used carrying specific meanings.</span>`,
-   options:[
-     {t:`1 个`,ok:true},
-     {t:`2 个`},
-     {t:`3 个`},
-     {t:`4 个`}],
-   why:`只有 <b>places</b>。<code>with every line and color used carrying …</code> 是 with 复合结构（used 是过去分词、carrying 是现在分词），整个短语作状语，不是第二个分句。`},
-
-  {id:`C6`,tag:`C`,
-   stem:`<span class="cn">（第 18 篇 · 二十四节气）这句有几个谓语动词？</span><span class="sen">This ancient calendar, formulated by observing the sun's annual motion, reflects the Chinese philosophy of harmony between man and nature and embodies a deep respect for natural rhythms.</span>`,
-   options:[
-     {t:`1 个`},
-     {t:`2 个`,ok:true},
-     {t:`3 个`},
-     {t:`4 个`}],
-   why:`<b>reflects</b> 和 <b>embodies</b> 两个并列谓语；<code>formulated</code>、<code>observing</code> 都是非谓语。两个谓语共用主语 This ancient calendar，时态都用一般现在时。`},
-
-  {id:`C7`,tag:`C`,
-   stem:`<span class="cn">（第 6 篇）这句有几个谓语动词？</span><span class="sen">The development of the PV industry not only helps China steadily advance the dual carbon goals, but also makes significant contributions to global energy transition and climate governance.</span>`,
-   options:[
-     {t:`1 个`},
-     {t:`2 个`,ok:true},
-     {t:`3 个`},
-     {t:`4 个`}],
-   why:`<b>helps</b> … <b>but also makes</b> 两个谓语（都用第三人称单数，因为主语 development 是单数）。<code>advance</code> 在 helps sb do 结构里是宾语补足语，不加 to。`},
-
-  {id:`C8`,tag:`C`,
-   stem:`<span class="cn">（第 10 篇 · 长征）这句有几个谓语动词？</span><span class="sen">The victory of the Long March not only preserved the effective forces of the Chinese revolution but also forged the great Long March spirit.</span>`,
-   options:[
-     {t:`1 个`},
-     {t:`2 个`,ok:true},
-     {t:`3 个`},
-     {t:`4 个`}],
-   why:`<b>preserved … but also forged</b> 两个并列谓语，主语都是 The victory。注意不要写成 “not only preserved … but also it forged”，一加 it 就变成两个分句、主干就散了。`},
-
-  /* ---------- D 组：宾语还是表语 ---------- */
-  {id:`D1`,tag:`D`,
-   stem:`<span class="cn">划线部分在句中作什么成分？</span><span class="sen">Urbanization is <u>a crucial engine of the modernization process</u>.</span>`,
-   zhOpt:true,
+   stem:`<span class="cn">“现代化进程中的重要引擎”作什么成分？</span><span class="sen">城市化是现代化进程中的重要引擎。</span>`,
    options:[
      {t:`宾语`},
      {t:`表语`,ok:true},
      {t:`定语`},
-     {t:`同位语`}],
-   why:`系动词 <b>is</b> 后面说明主语“是什么”，是<b>表语</b>。宾语是动作的承受者，这里没有动作。主系表结构不需要“凑”一个宾语。`},
+     {t:`状语`}],
+   why:`“是”是判断动词，后面说明主语“是什么”，这个成分叫<b>表语</b>。宾语是动作的承受者——这里没有动作。英文 S + be + C，本来就没有宾语。`},
+
+  {id:`C2`,tag:`C`,
+   stem:`<span class="cn">“是通过观察太阳的年度运动而制定的”整体作什么？</span><span class="sen">这一古老的历法是通过观察太阳的年度运动而制定的。</span>`,
+   options:[
+     {t:`谓语（判断谓语）`,ok:true},
+     {t:`定语`},
+     {t:`状语`},
+     {t:`宾语`}],
+   why:`“是…的”是中文判断句的谓语结构，说明历法的来历。英文没有对应结构，一般降级成过去分词：formulated by observing …。`},
+
+  {id:`C3`,tag:`C`,
+   stem:`<span class="cn">“古代中国西南地区重要的商贸通道”作什么成分？</span><span class="sen">茶马古道是古代中国西南地区重要的商贸通道，形成于一千多年前。</span>`,
+   options:[
+     {t:`宾语（“是”的宾语）`},
+     {t:`表语`,ok:true},
+     {t:`定语`},
+     {t:`主语`}],
+   why:`“是”后面一律是<b>表语</b>，不要叫宾语。第二个谓语“形成于…”英文降成 formed over a thousand years ago。`},
+
+  {id:`C4`,tag:`C`,
+   stem:`<span class="cn">“核心经济支撑”作什么成分？</span><span class="sen">养老金支付能力的持续强化，为银发旅游消费扩张提供核心经济支撑。</span>`,
+   options:[
+     {t:`表语`},
+     {t:`宾语（“提供”的宾语）`,ok:true},
+     {t:`定语`},
+     {t:`主语`}],
+   why:`谓语是“提供”，它带的是<b>宾语</b>。“为…提供…”是典型的双成分结构：为 X 提供 Y，Y 是宾语，X 是对象状语。`},
+
+  {id:`C5`,tag:`C`,
+   stem:`<span class="cn">“推动社会高质量发展的核心动力”作什么成分？</span><span class="sen">新质生产力是中国经济领域的一个重要概念，是推动社会高质量发展的核心动力。</span>`,
+   options:[
+     {t:`宾语`},
+     {t:`表语（第二个“是”的表语）`,ok:true},
+     {t:`定语`},
+     {t:`状语`}],
+   why:`第二个“是”同样是判断谓语，后面是表语。注意这个表语本身带了一个动宾结构“推动…发展”，那是表语内部的成分，不是句子的谓语。`},
+
+  {id:`C6`,tag:`C`,
+   stem:`<span class="cn">“脸谱绘制”在这句里是？</span><span class="sen">脸谱绘制极为注重细节。</span>`,
+   options:[
+     {t:`主语（名词化的动宾短语）`,ok:true},
+     {t:`谓语`},
+     {t:`宾语`},
+     {t:`状语`}],
+   why:`“脸谱绘制”是“脸谱 + 绘制”的名词化短语，整体作<b>主语</b>，谓语是“注重”。英文落成 The creation of facial masks places …。这类“动词名词化”的主语最容易误判。`},
+
+  /* ---------- D 组：补主语 ---------- */
+  {id:`D1`,tag:`D`,
+   stem:`<span class="cn">这句中文的主语在哪里？</span><span class="sen">可以预见，新质生产力将成为未来中国经济高质量发展的关键引擎。</span>`,
+   options:[
+     {t:`主语是“新质生产力”`},
+     {t:`主句“可以预见”没有主语，被陈述的是“新质生产力将成为…”整件事`,ok:true},
+     {t:`主语是省略的“我们”，可以补 we`},
+     {t:`这句有语病`}],
+   why:`中文“可以预见/人们认为/据说”这类评注语常常没有主语。真正的内容在后面的分句里，而那个分句自己有小主语“新质生产力”。英文用 It is foreseeable that …，It 只是形式主语。`},
 
   {id:`D2`,tag:`D`,
-   stem:`<span class="cn">这句的谓语怎么划？</span><span class="sen">The core challenge for humanoid robots lies in the deep integration of technologies such as motion control, perception and interaction, and energy endurance.</span>`,
-   zhOpt:true,
+   stem:`<span class="cn">这句中文的主语是谁？</span><span class="sen">如今，长征沿线已建起纪念馆，也保存了众多历史遗址。</span>`,
    options:[
-     {t:`lies / 后面是表语`},
-     {t:`lies in / 后面是介词宾语`,ok:true},
-     {t:`lies in / 后面是表语`},
-     {t:`lies / 后面是宾语`}],
-   why:`<b>lie in</b> 是“在于”，整体作谓语（介词动词），后面 <code>the deep integration …</code> 是<b>介词宾语</b>。如果只划 lies，句子就变成“挑战躺下”，不通。`},
+     {t:`长征沿线`},
+     {t:`没有主语（隐含“人们”），英文要把“纪念馆”“遗址”提到主语位改用被动`,ok:true},
+     {t:`纪念馆`},
+     {t:`人们（中文里已明示）`}],
+   why:`中文可以整句省主语，靠语境补。“沿线”是地点状语，不是主语。英文必须补主语或改被动：memorial halls have been built and many historical sites have been preserved。`},
 
   {id:`D3`,tag:`D`,
-   stem:`<span class="cn">serve as 后面这部分是什么成分？</span><span class="sen">New quality productive forces represent an important concept in China's economic landscape and serve as <u>the core driving force for high-quality social development</u>.</span>`,
-   zhOpt:true,
+   stem:`<span class="cn">这句中文的主语是？</span><span class="sen">通过实施垃圾分类、资源回收和工业废弃物再利用等措施，许多城市在减少资源浪费和环境污染方面取得了显著成效。</span>`,
    options:[
-     {t:`宾语`},
-     {t:`表语`,ok:true},
-     {t:`宾语补足语`},
-     {t:`定语`}],
-   why:`<b>serve as</b> 意思是“充当、作为”，相当于系动词，后面接<b>表语</b>。前一半 <code>represent an important concept</code> 才是真正的动宾。一个句子里两个“是”，用 represent + serve as 分开，才不会写成 is …, is …。`},
+     {t:`措施`},
+     {t:`许多城市`,ok:true},
+     {t:`垃圾分类`},
+     {t:`资源浪费`}],
+   why:`“通过…措施”是方式状语，主语在逗号后面：<b>许多城市</b>。“在…方面”也是状语。英文别写成 Through … has achieved（整句没主语）。`},
 
   {id:`D4`,tag:`D`,
-   stem:`<span class="cn">这句的谓语和 to explain 分别是什么？</span><span class="sen">It was used to explain various aspects of life and nature, including the human body's composition …</span>`,
-   zhOpt:true,
+   stem:`<span class="cn">这句中文的主语是？</span><span class="sen">在中国，孝道塑造了家庭结构和人际关系，强调长幼有序以及子女对父母应尽的责任。</span>`,
    options:[
-     {t:`was used 是谓语；to explain 是目的状语`,ok:true},
-     {t:`was used 是谓语；to explain 是宾语`},
-     {t:`used 是谓语；to explain 是宾语补足语`},
-     {t:`was 是系动词；used 是表语`}],
-   why:`<code>be used to do</code> = 被用来做某事，<b>to do 表目的</b>，不是宾语。别和 <code>be used to doing</code>（习惯于）搞混，那才是介词 + 动名词。`},
+     {t:`中国`},
+     {t:`孝道`,ok:true},
+     {t:`家庭结构`},
+     {t:`长幼有序`}],
+   why:`“在中国”是地点状语，主语是<b>孝道</b>，两个谓语“塑造”“强调”都承它。英文写成 In China has shaped … 就是无主句。`},
 
   {id:`D5`,tag:`D`,
-   stem:`<span class="cn">became 后面这部分是什么？</span><span class="sen">The tea trade, in particular, became <u>the cornerstone of the regional economy</u>.</span>`,
-   zhOpt:true,
+   stem:`<span class="cn">这句中文的主语是谁？真正被陈述的是什么？</span><span class="sen">人们相信每种动物都代表着特定的性格特征。</span>`,
    options:[
-     {t:`宾语`},
-     {t:`表语`,ok:true},
-     {t:`同位语`},
-     {t:`宾语补足语`}],
-   why:`<b>become</b> 是系动词（变得、成为），后面是<b>表语</b>，说明主语的身份。同理：remain / seem / turn / grow 后面也是表语。`},
+     {t:`主语是“人们”，被陈述的是“每种动物…”这件事`,ok:true},
+     {t:`主语是“每种动物”`},
+     {t:`主语是“性格特征”`},
+     {t:`没有主语`}],
+   why:`“人们”是语法主语，但内容重心在后面整个命题。英文用 It is believed that each animal …，“每种动物”只是从句主语。别把从句主语当全句主语。`},
 
   {id:`D6`,tag:`D`,
-   stem:`<span class="cn">这句要不要补宾语？</span><span class="sen">They are not merely physical spaces.</span>`,
-   zhOpt:true,
+   stem:`<span class="cn">这句中文的主语是？</span><span class="sen">随着中国经济的快速发展和人们生活水平的稳步提高，发展循环经济对于实现可持续发展和减少环境影响至关重要。</span>`,
    options:[
-     {t:`缺宾语，are 后面应该有动作承受者`},
-     {t:`不缺，are 是系动词，physical spaces 是表语`,ok:true},
-     {t:`缺谓语，应该加一个实义动词`},
-     {t:`缺主语，they 指代不明`}],
-   why:`主系表结构本来就没有宾语。原句的意思是“它们不只是物理空间”，表达完整。若硬改成 <code>They do not merely have physical spaces</code>，意思就变成了“它们没有物理空间”，跑题。`},
+     {t:`中国经济`},
+     {t:`发展循环经济`,ok:true},
+     {t:`人们生活水平`},
+     {t:`可持续发展`}],
+   why:`“随着…”整段是状语（有自己的主语“经济”“生活水平”，但都在状语里）。全句主语是动名词短语<b>发展循环经济</b>，谓语是“至关重要”。`},
 
-  /* ---------- E 组：改主干 ---------- */
-  {id:`E1`,tag:`E`,
-   stem:`<span class="cn">中文：中国的光伏产业实现了跨越式发展。哪个主干立得住？</span>`,
+  {id:`D7`,tag:`D`,
+   stem:`<span class="cn">这句中文的主语是？</span><span class="sen">被誉为“世纪工程”的平陆运河位于广西壮族自治区。</span>`,
    options:[
-     {t:`China's photovoltaic industry has been achieved leapfrog development.`},
-     {t:`China's photovoltaic industry has achieved leapfrog development.`,ok:true},
-     {t:`Leapfrog development has achieved China's photovoltaic industry.`},
-     {t:`China's photovoltaic industry achieved leapfrog development has.`}],
-   why:`achieve 是及物动词，主语是“产业”，宾语是“发展”。A 把不及物/主动的 achieve 写成了被动还带宾语，D 语序全乱。`},
+     {t:`世纪工程`},
+     {t:`平陆运河`,ok:true},
+     {t:`广西壮族自治区`},
+     {t:`全长`}],
+   why:`“被誉为…的”是定语，主语中心词是<b>平陆运河</b>。英文 hailed as … 只能当插入语或分词短语，不能当谓语。`},
+
+  {id:`D8`,tag:`D`,
+   stem:`<span class="cn">这句中文的主语和宾语分别是？</span><span class="sen">这一历史贸易路线也激发了现代振兴区域旅游的努力。</span>`,
+   options:[
+     {t:`主语＝历史贸易路线，宾语＝努力`,ok:true},
+     {t:`主语＝努力，宾语＝历史贸易路线`},
+     {t:`主语＝区域旅游`},
+     {t:`主语＝现代`}],
+   why:`“激发”的宾语中心词是<b>努力</b>，“现代振兴区域旅游的”修饰它。判断宾语要看到“的”后面的名词，否则容易把“区域旅游”当宾语。`},
+
+  /* ---------- E 组：数主干 ---------- */
+  {id:`E1`,tag:`E`,
+   stem:`<span class="cn">（第 4 篇 · 科创焕新春）这句中文有几个谓语？</span><span class="sen">春节是中华民族最重要的传统节日，已列入人类非物质文化遗产名录，承载着深厚的民族文化底蕴，彰显着国人的文化自信。</span>`,
+   options:[
+     {t:`2 个`},
+     {t:`3 个`},
+     {t:`4 个：是、列入、承载、彰显`,ok:true},
+     {t:`5 个`}],
+   why:`四个动词全是谓语，主语都是<b>春节</b>。中文允许这样“一句多谓”，英文只能留一个作谓语，其余降级——这是本篇英文怎么写的关键。`},
 
   {id:`E2`,tag:`E`,
-   stem:`<span class="cn">中文：发展循环经济对实现可持续发展至关重要。哪个主干立得住？</span>`,
+   stem:`<span class="cn">（第 3 篇 · 长征精神）这句中文有几个谓语？</span><span class="sen">长征精神是中华民族的宝贵精神财富，深深植根于中国人民的心中，是激励人们不畏艰难、奋勇前进的强大力量。</span>`,
    options:[
-     {t:`Develop a circular economy is crucial for achieving sustainable development.`},
-     {t:`Developing a circular economy is crucial for achieving sustainable development.`,ok:true},
-     {t:`Developing a circular economy are crucial for achieving sustainable development.`},
-     {t:`To developing a circular economy is crucial for achieving sustainable development.`}],
-   why:`动词原形不能作主语，要用<b>动名词</b>；一个动名词短语作主语 → 谓语用单数 <b>is</b>。另外 for achieving 后面也要用动名词，不能 for achieve。`},
+     {t:`2 个`},
+     {t:`3 个：是、植根于、是`,ok:true},
+     {t:`4 个`},
+     {t:`1 个`}],
+   why:`两个判断句 + 一个“植根于”，三个谓语一个主语。英文只保留 is rooted，另两个降成同位语和 serving as 分词。`},
 
   {id:`E3`,tag:`E`,
-   stem:`<span class="cn">中文：长征沿线已建起纪念馆。哪个主干立得住？</span>`,
+   stem:`<span class="cn">（第 5 篇 · 中医药）这句中文有几个谓语？</span><span class="sen">中医药是中华传统文化的重要瑰宝，历经数千年的传承与发展，形成了一套完整的诊断与治疗方法。</span>`,
    options:[
-     {t:`Memorial halls have built along the route.`},
-     {t:`Memorial halls have been built along the route.`,ok:true},
-     {t:`Along the route have built memorial halls.`},
-     {t:`It has built memorial halls along the route.`}],
-   why:`没人“建”，用被动。<code>have built</code> 后面必须跟宾语，没有宾语就说明它是被动漏了 be。D 用 it 当代词，但 it 指代不明。`},
+     {t:`1 个`},
+     {t:`2 个`},
+     {t:`3 个：是、历经、形成`,ok:true},
+     {t:`4 个`}],
+   why:`三个谓语共主语“中医药”。英文取主干“形成”，把“历经…”提到句首作 With 短语、“是…瑰宝”作同位语。`},
 
   {id:`E4`,tag:`E`,
-   stem:`<span class="cn">中文：人形机器人有望成为未来智能社会的重要组成部分。哪个主干立得住？</span>`,
+   stem:`<span class="cn">（第 24 篇 · 文创热）这句中文有几个主语、几个谓语？</span><span class="sen">文创产品一端连接着数千年积淀的历史文明和演进发展的现代文化艺术，一端连接的是今天的生活方式、消费场景和文化心理，汇合形成了强大的文化创新动力。</span>`,
    options:[
-     {t:`Humanoid robots are expected to become an important part of the future intelligent society.`,ok:true},
-     {t:`Humanoid robots expect to become an important part of the future intelligent society.`},
-     {t:`It is expected humanoid robots become an important part ….`},
-     {t:`Humanoid robots are expected becoming an important part ….`}],
-   why:`“有望”= be expected to do，用<b>被动</b>，因为期待的主体不是机器人自己。C 漏了 that/for … to 的结构，D 的 expect 后面只能接 to do，不能接 doing。`},
+     {t:`1 个主语、3 个谓语`,ok:true},
+     {t:`3 个主语、3 个谓语`},
+     {t:`1 个主语、1 个谓语`},
+     {t:`2 个主语、2 个谓语`}],
+   why:`主语始终是<b>文创产品</b>，三个谓语：连接着、连接的是、汇合形成。“一端…一端…”是对举，不是两个主语。`},
 
   {id:`E5`,tag:`E`,
-   stem:`<span class="cn">中文：它通过智能诊断系统辅助医生做出更精准的判断。哪个主干立得住？</span>`,
+   stem:`<span class="cn">（第 6 篇 · 光伏产业）这句中文有几个谓语？</span><span class="sen">中国光伏组件占据全球七成以上的市场份额，覆盖大型地面电站、分布式发电、民用储能等多个应用领域。</span>`,
    options:[
-     {t:`It assists doctors in making more accurate judgments through intelligent diagnostic systems.`,ok:true},
-     {t:`It assists doctors making more accurate judgments.`},
-     {t:`It is assisted doctors in making more accurate judgments.`},
-     {t:`It assists to doctors in making more accurate judgments.`}],
-   why:`固定搭配 <b>assist sb in doing sth</b>。B 丢介词，C 主动写成被动还带宾语，D 多了一个 to。`},
+     {t:`1 个`},
+     {t:`2 个：占据、覆盖`,ok:true},
+     {t:`3 个`},
+     {t:`4 个`}],
+   why:`两个谓语同一个主语“中国光伏组件”。英文保留了“覆盖”作谓语，把“占据”降成 Accounting for …，所以英文只有 1 个谓语——中文几个谓语、英文留几个，是两件事。`},
 
   {id:`E6`,tag:`E`,
-   stem:`<span class="cn">中文：许多城市在减少资源浪费和环境污染方面取得了显著成效。哪个主干立得住？</span>`,
+   stem:`<span class="cn">（第 13 篇 · 循环经济）这句中文的主干是？</span><span class="sen">许多城市在减少资源浪费和环境污染方面取得了显著成效。</span>`,
    options:[
-     {t:`Many cities has achieved remarkable results in reducing the waste of resources …`},
-     {t:`Many cities have achieved remarkable results in reducing the waste of resources and environmental pollution.`,ok:true},
-     {t:`Many cities have been achieved remarkable results in reducing ….`},
-     {t:`Reducing the waste of resources, many cities have achieved remarkable results.`}],
-   why:`主语 <b>many cities</b> 是复数，谓语必须 have。C 把主动写成被动还带宾语；D 的现在分词逻辑主语变成了“城市减少浪费”这件事，说不通。`},
-
-  {id:`E7`,tag:`E`,
-   stem:`<span class="cn">中文：推进新质生产力不仅依赖技术革新，更需要培养高素质人才。哪个主干立得住？</span>`,
-   options:[
-     {t:`Advancing new quality productive forces relies not only on technological innovation but also on cultivating high-quality talents.`,ok:true},
-     {t:`Advancing new quality productive forces relies not only technological innovation but also cultivating talents.`},
-     {t:`Advancing new quality productive forces not only relies on technological innovation but also on cultivating talents.`},
-     {t:`Advancing new quality productive forces relies not only on technological innovation, but also need cultivate talents.`}],
-   why:`not only … but also … 后面要接<b>平行结构</b>：<code>on A but also on B</code>。B 丢了介词，C 把 not only 塞到了动词前面导致后项对不上，D 后半句换了主语和动词。`},
-
-  {id:`E8`,tag:`E`,
-   stem:`<span class="cn">中文：这一历史贸易路线也激发了现代振兴区域旅游的努力。哪个主干立得住？</span>`,
-   options:[
-     {t:`This historic trade route has also inspired modern efforts to revitalize regional tourism.`,ok:true},
-     {t:`This historic trade route has also been inspired modern efforts to revitalize regional tourism.`},
-     {t:`This historic trade route has also inspired to revitalize regional tourism.`},
-     {t:`Modern efforts to revitalize regional tourism have inspired this historic trade route.`}],
-   why:`inspire 的宾语是“努力（efforts）”，<code>to revitalize …</code> 是修饰 efforts 的定语。B 被动混主动，C 少了宾语，D 主宾颠倒（变成努力激发了路线）。`}
+     {t:`许多城市 / 减少 / 资源浪费`},
+     {t:`许多城市 / 取得了 / 显著成效`,ok:true},
+     {t:`资源浪费 / 取得了 / 成效`},
+     {t:`在…方面 / 取得了 / 成效`}],
+   why:`“在…方面”是状语，里面的“减少资源浪费”是状语里的成分（英文落成 in reducing …），不是全句谓语。全句只有“取得了”一个谓语。`}
 ];
-
 
 /* ============ 渲染：26 篇 ============ */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const partCls = l => l.startsWith("主") ? "s" : l.startsWith("谓") ? "v" : l.startsWith("表") ? "t" : "o";
 const listEl = document.getElementById("svolist");
 listEl.innerHTML = SVO.map(x => `
   <article class="svo">
     <div class="svoh"><span class="num">${x.n}</span><b>${esc(x.t)}</b><span class="who">${esc(x.who)}</span></div>
     <p class="zhline">${esc(x.zh)}</p>
     <div class="parts">${x.parts.map(p => `
-      <div class="part"><span class="plab ${p[0] === "S" ? "s" : p[0] === "V" ? "v" : "o"}">${esc(p[0])}</span><span class="ptxt">${esc(p[1])}</span></div>`).join("")}
+      <div class="part"><span class="plab ${partCls(p[0])}">${esc(p[0])}</span><span class="ptxt">${esc(p[1])}</span></div>`).join("")}
     </div>
     <p class="tip">${esc(x.tip)}</p>
+    <p class="enline"><span class="el">英文落法</span>${esc(x.en)}</p>
   </article>`).join("");
 
 /* ============ 渲染：题目 ============ */
