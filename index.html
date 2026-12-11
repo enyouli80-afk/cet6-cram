@@ -535,152 +535,123 @@ function cardHTML(item){
   </article>`;
 }
 
-/* ---- 作文万能模板（梁伟 ＋ 瑞斯拜 合并版） ---- */
+/* ---- 作文模板：小众版（场景—机制） ＋ 示范成文 ---- */
 function slot(s){ return `<span class="slot">【${esc(s)}】</span>`; }
 
 const TMPL = {
   steps: [
-    {
-      h: "① 引题＋立场", fn: "抄题 · 站队 · 预告", w: "约 35 词",
-      en: `${slot("照抄题目首句，一字不差，含标点")}. This statement, from my perspective, can be justified from the following two aspects.`,
-      zh: "抄完题目给的首句，紧接着表态：依我看，这句话可以从以下两方面得到论证。",
-      tip: "这一段只做两件事：抄题、预告。不要加背景句，也不要用第二句把首句换个说法重说一遍——那 20 词等于白送。"
-    },
-    {
-      h: "② 理由一 · 它是……的基石", fn: "价值 ＋ 例证 ＋ 正反对照", w: "约 50 词",
-      en: `First and foremost, ${slot("主题名词")} serves as the cornerstone of ${slot("A")} and ${slot("B")}. For instance, students who ${slot("具体做法")} can ${slot("好处 1")}, ${slot("好处 2")} and ${slot("好处 3")}. By contrast, those who ${slot("相反做法")} tend to ${slot("坏处")}, failing to ${slot("更进一层的坏处")}.`,
-      zh: "首先，……是……的基石。例如，坚持……的学生能够……。相比之下，只……的人往往……，因而无法……。",
-      tip: "力气花在 For instance 后面：必须落到学生能做的具体动作（stick to deep reading / make shopping plans），只堆抽象名词就拿不到内容分。"
-    },
-    {
-      h: "③ 理由二 · 现实必要性", fn: "为什么现在非这样不可", w: "约 45 词",
-      en: `Furthermore, ${slot("主题名词")} plays an indispensable role in ${slot("C")}. Many college students who are faced with ${slot("现实问题")} every day tend to ${slot("症状")}. ${slot("主题名词")} can help them ${slot("缓解或获得")}, thus ${slot("最终结果")}.`,
-      zh: "其次，……在……中起不可或缺的作用。每天面对……的大学生往往……。……能帮他们……，从而……。",
-      tip: "理由一讲“对人有什么好处”，理由二讲“为什么现在非这样不可”，两条不能是同一类，否则像把一句话说了两遍。"
-    },
-    {
-      h: "④ 措施 · 学校＋个人", fn: "两层主体，各一句", w: "约 35 词（可压成一句）",
-      en: `To make sure we get these desirable results, some measures involving both colleges and individuals are needed. At the institutional level, it is advisable for universities to ${slot("学校做法")}. On a personal level, students are supposed to ${slot("个人做法")}.`,
-      zh: "为实现这些良好效果，需要高校与个人共同采取措施。学校层面应当……；个人层面应当……。",
-      tip: "只写一层（学校或个人任选其一）也能收尾；两层都写更稳，但注意别超字数。"
-    },
-    {
-      h: "⑤ 展望", fn: "收束全文，一句到底", w: "约 25 词",
-      en: `It can be envisioned that an increasing number of college students will ${slot("受益点")}, achieving ${slot("结果")} in the foreseeable future.`,
-      zh: "可以预见，越来越多的大学生会……，在未来可预见的时期内实现……。",
-      tip: "梁伟的收束句，比“Admittedly…”让步句更适合正式考试；若字数还剩，可把让步句放段首作缓冲：Admittedly, … may take time and effort, but its long-term benefits are worth it."
-    }
+    { h: "① 场景", fn: "时间＋地点＋一个画面", w: "约 20 词",
+      en: `Walk into any ${slot("场所")} at ${slot("时间")} and you will notice the same thing: ${slot("一个具体画面")}.`,
+      zh: "走进任何……，都能看到同一幕：……",
+      tip: "场景句让人看见画面，而不是听见口号；画面越具体，越不像模板。抄题型的题目先原样抄首句，再接这一句。" },
+    { h: "② 立场", fn: "先让一步，再亮判断", w: "约 20 词",
+      en: `This is not to say that ${slot("对方最合理的点")}; the point is rather that ${slot("你的判断，要能被反驳")}.`,
+      zh: "这并不是说……；关键在于……。",
+      tip: "判断必须可争议。写「有利有弊」等于没立场，阅卷给不了内容分。" },
+    { h: "③ 预告（可省）", fn: "把原因指向机制", w: "约 10 词",
+      en: `The reason lies less in ${slot("表层原因")} than in ${slot("机制或结构")}.`,
+      zh: "原因与其说在……，不如说在……。",
+      tip: "字数紧就删掉，让第 ④ 句的机制句兼任预告。" },
+    { h: "④ 机制", fn: "倒装 / 强调，全文只放一处", w: "约 20 词",
+      en: `Only when ${slot("条件")} can ${slot("主体")} ${slot("结果")}.`,
+      zh: "只有当……，……才能……。",
+      tip: "三个变体换着用：Only when… can…／It is not X but Y that…／Rarely can… without…。全文只放一处，多了显得刻意。" },
+    { h: "⑤⑥⑦ 三层递进", fn: "现象 → 做法 → 观念", w: "约 30 词",
+      en: `At the surface, this looks like ${slot("表层说法")}. It can be traced to ${slot("直接原因")}. Behind it lies ${slot("更深的变量")}.`,
+      zh: "表面上看像……；这可以追溯到……；再往深处，是……。",
+      tip: "三层必须一层比一层抽象。多数人只写到第一层就转折，深度分就在这里。" },
+    { h: "⑧ 例证", fn: "一个人，一个动作", w: "约 25 词",
+      en: `Consider a student who ${slot("具体动作")}: ${slot("结果")}, yet ${slot("反差")}.`,
+      zh: "设想一个学生……：……，却……。",
+      tip: "只写「一个人做一件事」，别写 some people。不要编「最新调查显示 67%」，换成 studies on … consistently find that…。" },
+    { h: "⑨ 扣回", fn: "把例子拉回论点", w: "约 15 词",
+      en: `${slot("抽象名词 A")} has been mistaken for ${slot("抽象名词 B")}.`,
+      zh: "……被误当成了……。",
+      tip: "这一段必须有扣回句，否则例子白举。变体：The point is not that…, but that…／What looks like A is in fact B." },
+    { h: "⑩ 让步", fn: "先承认对方", w: "约 15 词",
+      en: `Admittedly, ${slot("对方合理处")}, and for ${slot("特定情境")} this may be enough.`,
+      zh: "诚然，……；在某些情境下这也许够用。",
+      tip: "让步要给得具体，别写 every coin has two sides。" },
+    { h: "⑪ 边界", fn: "划出条件与代价", w: "约 15 词",
+      en: `Yet where ${slot("条件")}, the cost of ${slot("代价")} is borne by ${slot("谁")}.`,
+      zh: "然而一旦……，……的代价就由……承担。",
+      tip: "边界句是这套模板最像「议论文」的地方：不是全盘否定，而是限定适用范围。" },
+    { h: "⑫ 收束", fn: "换掉 In conclusion", w: "约 20 词",
+      en: `The question, therefore, is not whether ${slot("X")}, but on what terms ${slot("X")}.`,
+      zh: "所以问题不是要不要……，而是以什么条件……。",
+      tip: "把「要不要」换成「以什么条件」，立场立刻显得成熟，而且和 In conclusion 完全不撞。" }
   ],
-  openings: [
-    {
-      h: "引语型（7 篇预测全部是这一类）",
-      en: `${slot("照抄题目首句，含标点")}. This statement, from my perspective, can be justified from the following two aspects.`,
-      zh: "抄完直接接第 ① 段的公式句，不要另起背景句。"
-    },
-    {
-      h: "漫画型",
-      en: `The picture clearly portrays that ${slot("谁在做什么，一个从句写完")}. This phenomenon, as a matter of fact, reflects the significance of ${slot("主题名词")}.`,
-      zh: "第一句把画面描述完（人物＋动作），第二句点出它反映的主题。"
-    },
-    {
-      h: "动态图（有时间轴）",
-      en: `The given chart apparently shows some changes which have taken place in the past years with regard to ${slot("表头")}. Based on the data provided by this chart, the number/percentage of ${slot("事物 1")} surged considerably, rising from ${slot("数据 1")} in ${slot("年份 1")} to ${slot("数据 2")} in ${slot("年份 2")}. Over the same period, a decline could be observed in ${slot("事物 2")}，which decreased to ${slot("最终数据")}.`,
-      zh: "总体趋势一句 → 上升项带起止年份 → 下降项一句收住。"
-    },
-    {
-      h: "静态图（比例、排名，无时间轴）",
-      en: `The given chart obviously shows a set of statistics about ${slot("表头")}. Based on the data provided by this chart, ${slot("事物 1")} ranks first among all categories, accounting for ${slot("数据 1")}, followed by ${slot("事物 2")}（${slot("数据 2")}）, with ${slot("事物 3")} and ${slot("事物 4")} taking up ${slot("数据 3")} and ${slot("数据 4")} respectively.`,
-      zh: "先说第一名，再 followed by 第二，剩下用 with … taking up … respectively 打包。"
-    }
-  ],
-  reasons: [
-    { h: "学习与认知", items: [
-      { en: "build a systematic knowledge framework", zh: "搭建系统的知识体系" },
-      { en: "cultivate critical thinking", zh: "培养批判性思维" },
-      { en: "grasp the underlying logic", zh: "掌握底层逻辑" },
-      { en: "analyze problems independently", zh: "独立分析问题" }
+  bank: [
+    { h: "场景句", list: [
+      "Walk into any 【场所】 and you will notice the same thing: 【画面】",
+      "Ask 【人群】 what 【主题】 means to them, and the answers split.",
+      "It has become routine to 【行为】, and hardly anyone pauses to question it."
     ]},
-    { h: "心理与情绪", items: [
-      { en: "relieve anxiety and exhaustion", zh: "缓解焦虑与疲惫" },
-      { en: "enrich their inner spiritual world", zh: "丰富内在精神世界" },
-      { en: "the positive emotion of achievement can be triggered", zh: "激发成就感" },
-      { en: "report lower stress and better sleep", zh: "压力更小、睡眠更好" }
+    { h: "立场句", list: [
+      "This is not to say that 【合理处】; the point is rather that 【判断】.",
+      "What is at stake here is less 【表层】 than 【本质】."
     ]},
-    { h: "压力与效率", items: [
-      { en: "omnipresent stress", zh: "无处不在的压力" },
-      { en: "focus on one task at a time", zh: "一次只做一件事" },
-      { en: "long-standing pressure can be effectively reduced", zh: "长期压力得到有效缓解" }
+    { h: "机制句", list: [
+      "Only when 【条件】 can 【主体】 【结果】.",
+      "It is not 【X】 but 【Y】 that 【结果】.",
+      "Rarely can 【主体】 【结果】 without 【条件】."
     ]},
-    { h: "品格与成长", items: [
-      { en: "the courage to try unfamiliar things", zh: "尝试陌生事物的勇气" },
-      { en: "accept one small challenge each week", zh: "每周接受一个小挑战" },
-      { en: "guard one quiet hour each day", zh: "每天守住一段安静时光" }
+    { h: "例证与扣回", list: [
+      "Consider a student who 【动作】: 【结果】, yet 【反差】.",
+      "The point is not that 【X】, but that 【Y】.",
+      "【抽象名词 A】 has been mistaken for 【抽象名词 B】.",
+      "What looks like 【A】 is in fact 【B】."
     ]},
-    { h: "时代必要性", items: [
-      { en: "owing to the prosperity of China's economy", zh: "得益于中国经济的繁荣" },
-      { en: "with the increasing awareness of environmental protection", zh: "随着环保意识增强" },
-      { en: "sustainable development", zh: "可持续发展" }
+    { h: "收束句", list: [
+      "The question, therefore, is not whether 【X】, but on what terms 【X】.",
+      "In the end, 【X】 is less a matter of 【手段】 than of 【判断】.",
+      "Whether 【趋势】 turns out well depends less on 【技术】 than on 【选择】."
     ]},
-    { h: "消费与社会", items: [
-      { en: "financial stability", zh: "财务稳定" },
-      { en: "avoid impulsive purchases", zh: "避免冲动消费" },
-      { en: "reduce waste", zh: "减少浪费" },
-      { en: "take part in second-hand exchanges", zh: "参与二手物品交换" }
+    { h: "换素材", list: [
+      "把手机、网络、追星这类用滥的例子，换成生成式 AI、银发经济、City walk、数字游民。",
+      "骨架不动，素材一换，辨识度就下来了。"
     ]}
   ],
-  phrases: [
-    { h: "立论", list: [
-      "is, therefore, of great necessity　因此十分必要",
-      "can be justified from the following two aspects　可从以下两方面论证",
-      "The following factors can account for this issue　以下因素可以解释这一问题"
-    ]},
-    { h: "强调与判断", list: [
-      "do play an important role in　确实发挥重要作用（do 表强调）",
-      "serve as　充当、作为",
-      "spare no efforts to　不遗余力地",
-      "plays an indispensable role in　起不可或缺的作用"
-    ]},
-    { h: "举例与对比", list: [
-      "For instance　例如",
-      "By contrast　相比之下",
-      "those who … tend to …　那些……的人往往……",
-      "failing to …　因而无法……"
-    ]},
-    { h: "因果与递进", list: [
-      "thus　从而",
-      "as a result　结果",
-      "in the long run　从长远看",
-      "Over the same period　同期",
-      "To make sure we get these desirable results　为实现这些良好效果"
-    ]},
-    { h: "让步", list: [
-      "Admittedly, … may take time and effort, but its long-term benefits are worth it.　诚然，……也许费时费力，但长期收益值得。"
-    ]},
-    { h: "建议与展望", list: [
-      "it is advisable for universities to …　高校宜……",
-      "students are supposed to …　学生应当……",
-      "It can be envisioned that …　可以预见……",
-      "in the foreseeable future　在可预见的未来"
-    ]}
+  quotes: [
+    { src: "«六级写译179，两种好用的作文开头模版分享！»（作者 起床了小轩；她自述转引博主「游」，并置顶纠错 thrivial→trivial）",
+      en: "Driven by exam-oriented culture, many students still focus exclusively on gaining higher scores, dismissing the ability to (v+主题词) as trivial, which undermines their resilience and adaptability and hinders long-term achievements.",
+      note: "群体现象法：一个句子同时完成归因、现象、贬抑、后果，可替掉 ④ 或放段首第三句。" },
+    { src: "«小众作文模板来袭！»（正文为图片，仅检索摘要可见）",
+      en: "… manifests as 【表层现象】. This can be attributed to 【简单归因】. Looking further, 【根本变量】.",
+      note: "三层递进的另一种写法，比 At the surface / traced to / Behind it lies 更省字。" },
+    { src: "«小怡的六级作文小众模版»（检索摘要）",
+      en: "Rarely do individuals reach their full potential without a clear sense of focus.",
+      note: "否定倒装，用来替 ④ 的 Only when… 很顺；do 在这里是实义动词。" },
+    { src: "«六级写译190经验帖｜作文篇③»（检索摘要）",
+      en: "Not only does 【A】 【做 X】, but it also 【做 Y】. More importantly, 【更深一层】.",
+      note: "逻辑链延长用，接在三层递进后面；一篇最多用一次。" }
   ],
   essay: {
-    text: "In an era of fragmented information, it is vitally important for college students to develop the habit of deep reading. This statement, from my perspective, can be justified from the following two aspects. First and foremost, deep reading serves as the cornerstone of students’ academic and cognitive development. For instance, those who stick to it can build a systematic knowledge framework, cultivate critical thinking and grasp the underlying logic of their major. By contrast, students who merely browse fragmented online information tend to form superficial cognition. Furthermore, deep reading plays an indispensable role in maintaining mental well-being. Many college students, faced with overwhelming information every day, tend to feel anxious and exhausted; a quiet hour with a book can relieve such anxiety and enrich their inner spiritual world. To make sure we get these desirable results, measures involving both colleges and individuals are needed. Universities may organize classic reading activities, while students are supposed to set aside regular time for reading consciously. It can be envisioned that an increasing number of college students will benefit from deep reading, achieving steady academic progress in the foreseeable future.",
-    zh: "碎片化信息时代，大学生养成深度阅读的习惯至关重要。我看，这一观点可从两方面论证：其一，深度阅读是学业与认知发展的基石——坚持者能搭建系统的知识体系、培养批判性思维、掌握专业的底层逻辑，只看碎片信息者则认知肤浅；其二，它对心理健康不可或缺——面对海量信息的学生易焦虑疲惫，安静读一小时书可缓解焦虑、充实内心。要实现这一效果，需学校组织经典阅读活动、个人主动预留固定时间。可以预见，越来越多学生将从中受益，学业稳步进步。",
-    note: "五段依次 33 / 53 / 42 / 34 / 24 词。换到“明智使用 AI”“深度专注”“理性消费”“走出舒适区”等题目，只替换【】里的名词与动作，骨架不动。"
+    text: "In the age of artificial intelligence, critical thinking has become more valuable than ever. Ask students why they trust an answer, and most point to the screen rather than to the reasoning behind it. This is not to say machines are unreliable; rather, judgment once outsourced is hard to reclaim. Only when we habitually question a conclusion can we tell a plausible answer from a correct one. At the surface, this looks like a study skill. It can be traced to how we read: skimming for conclusions instead of following an argument to its end. Behind it lies a deeper shift — the habit of accepting fluency as truth. Consider a student who asks an AI tool to summarize a paper: she can repeat the conclusion, yet cannot say what would count as evidence against it. Fluency has been mistaken for understanding. Admittedly, not every task demands such scrutiny, and routine work may well be sped up. Yet where a decision affects other people, the cost of an unexamined answer is borne by someone else. The question, therefore, is not whether we should use these tools, but on what terms we let them think for us.",
+    zh: "在人工智能时代，批判性思维比以往任何时候都更有价值。问学生为什么相信某个答案，多数人会指向屏幕，而不是指向答案背后的推理。这并不是说机器不可靠；关键在于，判断一旦外包出去，就很难收回。只有习惯于追问一个结论，我们才能分清「听起来对」和「确实对」。表面上看，这像一个学习技巧问题；它可以追溯到我们如何阅读——只扫结论，不跟着论证走到结尾；再往深处，是一种更深的转变：把「流畅」当成了「真实」。设想一个让学生用 AI 概括论文的场景：她几秒钟就能复述结论，却说不出什么算作反证。「流畅」就这样被误当成了「理解」。诚然，并非每件事都需要这般审视，日常事务完全可以提速；然而一旦某个决定涉及他人，未经审视的答案的代价就由别人承担。所以问题不是我们要不要用这些工具，而是以什么条件让它们替我们思考。",
+    note: "四段依次 55 / 91 / 33 / 21 词，共 200 词；换到「深度专注」「理性消费」「走出舒适区」只需替换场景与例证。"
   },
   plan: [
-    ["0–3 min", "读题；抄首句（含标点，核对一遍）；定下两个理由"],
-    ["3–15 min", "写第 ②③ 段：例证和正反对照最出彩，趁脑子清醒写"],
-    ["15–22 min", "补第 ① 段公式句、第 ④ 段措施、第 ⑤ 段展望"],
-    ["22–27 min", "通读改错：主谓一致、单复数、冠词、时态、拼写"],
-    ["27–30 min", "数字数，目标 180–190；超了先删第 ③ 段第二句"]
+    ["0–3 min", "读题；抄首句；用一句话定一个可被反驳的立场"],
+    ["3–6 min", "草稿上写 ⑤⑥⑦ 三层的中文骨架——这决定深度"],
+    ["6–22 min", "按 ①→⑫ 顺序写；④ 的倒装句一次成型，别反复改"],
+    ["22–27 min", "只查三样：主谓一致、单复数、时态；高级句数一遍（全文 2–3 处）"],
+    ["27–30 min", "数字数；超了砍 ③ 或 ⑥，别砍 ⑦⑫"]
   ],
   traps: [
-    "首句必须与题目引号内文字完全一致（含逗号、句号位置），但不要在第二句把它的意思换个说法再写一遍。",
-    "瑞斯拜 5 篇的第二段几乎是同一段话换动词（压力→情绪→健康），逐字照搬容易被认出套作；至少换掉一个理由，并补上题目专属名词。",
-    "图表、漫画题不要硬接 The following factors can account for this issue，要先读数、再解释原因。",
-    "do play、spare no efforts 这类套话一篇用一次就够；梁伟两篇范文明显超过 200 词上限，整段照搬会写不完。"
+    "开头出现 Nowadays / With the development of / As we all know，就换场景句。",
+    "全文连接词是 First / Second / Finally，就把其中一个段首换成机制句。",
+    "高级句式超过 3 处反而显得刻意——删到 2–3 处。",
+    "例子里没有具体动作和具体对象，就没有细节分。",
+    "结尾是 In conclusion / To sum up，就换成 The question, therefore, is not whether…",
+    "编造百分比最容易被识破，改用 studies on … consistently find that… 或直接删。"
   ]
+};
+
+const TMPL_ESSAY = {
+  text: "In an era of fragmented information, it is vitally important for college students to develop the habit of deep reading. This statement, from my perspective, can be justified from the following two aspects. First and foremost, deep reading serves as the cornerstone of students’ academic and cognitive development. For instance, those who stick to it can build a systematic knowledge framework, cultivate critical thinking and grasp the underlying logic of their major. By contrast, students who merely browse fragmented online information tend to form superficial cognition. Furthermore, deep reading plays an indispensable role in maintaining mental well-being. Many college students, faced with overwhelming information every day, tend to feel anxious and exhausted; a quiet hour with a book can relieve such anxiety and enrich their inner spiritual world. To make sure we get these desirable results, measures involving both colleges and individuals are needed. Universities may organize classic reading activities, while students are supposed to set aside regular time for reading consciously. It can be envisioned that an increasing number of college students will benefit from deep reading, achieving steady academic progress in the foreseeable future.",
+  zh: "碎片化信息时代，大学生养成深度阅读的习惯至关重要。我看，这一观点可从两方面论证：其一，深度阅读是学业与认知发展的基石——坚持者能搭建系统的知识体系、培养批判性思维、掌握专业的底层逻辑，只看碎片信息者则认知肤浅；其二，它对心理健康不可或缺——面对海量信息的学生易焦虑疲惫，安静读一小时书可缓解焦虑、充实内心。要实现这一效果，需学校组织经典阅读活动、个人主动预留固定时间。可以预见，越来越多学生将从中受益，学业稳步进步。",
+  note: "五段依次 33 / 53 / 42 / 34 / 24 词，共 186 词。骨架来自梁伟＋瑞斯拜合并版（Firstly/Moreover 式），留作对照：能看出它和上面的小众版差在哪。"
 };
 
 function tmplHTML(){
@@ -692,75 +663,72 @@ function tmplHTML(){
       <p class="ttip"><b>提示</b>　${esc(s.tip)}</p>
     </div>`).join("");
 
-  const openings = TMPL.openings.map(o => `
-    <div class="topen">
-      <b>${esc(o.h)}</b>
-      <p class="tsent">${o.en}</p>
-      ${o.zh ? `<p class="tzh">${esc(o.zh)}</p>` : ""}
-    </div>`).join("");
-
-  const reasons = TMPL.reasons.map(r => `
-    <div class="treason">
-      <b>${esc(r.h)}</b>
-      <div class="chips">${r.items.map(x => `<span class="chipk"><b>${esc(x.en)}</b><span>${esc(x.zh)}</span></span>`).join("")}</div>
-    </div>`).join("");
-
-  const phrases = TMPL.phrases.map(p => `
+  const bank = TMPL.bank.map(g => `
     <details>
-      <summary>${esc(p.h)}（${p.list.length} 条）</summary>
-      <ul class="phrases">${p.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <summary>${esc(g.h)}（${g.list.length} 条）</summary>
+      <ul class="phrases">${g.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     </details>`).join("");
+
+  const quotes = TMPL.quotes.map(q => `
+    <div class="tstep">
+      <p class="tsent">${esc(q.en)}</p>
+      <p class="tzh">${esc(q.src)}</p>
+      <p class="ttip"><b>用法</b>　${esc(q.note)}</p>
+    </div>`).join("");
 
   const plan = TMPL.plan.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join("");
   const traps = TMPL.traps.map(t => `<li>${esc(t)}</li>`).join("");
 
   return `
-  <details class="card tmplcard" id="tmplBox">
-    <summary>作文万能模板 · 梁伟＋瑞斯拜合并版<span class="tarrow"></span></summary>
-    <p class="tzh" style="margin-top:.55rem">骨架取梁伟（例证与正反对照，实词多），节奏取瑞斯拜（段落短、好背）。目标：30 分钟写 180–190 词。</p>
+  <details class="card tmplcard">
+    <summary>作文模板 · 小众版（场景—机制）<span class="tarrow"></span></summary>
+    <p class="tzh" style="margin-top:.55rem">换掉 Nowadays、Firstly、In conclusion 三样，用句式张力推进；每段闭环，例证落在一个人一个动作上。目标：30 分钟写 190–200 词。</p>
 
     <div class="tsect">
-      <div class="label">一 · 五段通用句式</div>
+      <div class="label">一 · 十二个槽位（三段式）</div>
       ${steps}
     </div>
 
     <div class="tsect">
-      <div class="label">二 · 开头按题型换（其余段落不动）</div>
-      ${openings}
+      <div class="label">二 · 备用句库（每个位置换着用才不撞）</div>
+      ${bank}
     </div>
 
     <div class="tsect">
-      <div class="label">三 · 理由库（挑两个，且必须分属不同类）</div>
-      <div class="treasons">${reasons}</div>
+      <div class="label">三 · 站内实采到的句子（附出处）</div>
+      <p class="tzh">登录后从小红书站内抓到的原句。多数模板笔记是图片或 PDF，正文能提取的只有这几条，其余是从检索摘要里取的，别当成博主原话背。</p>
+      ${quotes}
     </div>
 
     <div class="tsect">
-      <div class="label">四 · 短语与句式库</div>
-      ${phrases}
-    </div>
-
-    <div class="tsect">
-      <div class="label">五 · 示范成文（186 词）</div>
+      <div class="label">四 · 示范成文（200 词）</div>
       <p class="tessay">${esc(TMPL.essay.text)}</p>
       <p class="tzh">${esc(TMPL.essay.zh)}</p>
       <p class="ttip"><b>字数</b>　${esc(TMPL.essay.note)}</p>
     </div>
 
     <div class="tsect">
-      <div class="label">六 · 30 分钟分配</div>
+      <div class="label">五 · 30 分钟分配</div>
       <table class="tplan"><tbody>${plan}</tbody></table>
     </div>
 
     <div class="tsect">
-      <div class="label">七 · 四个最容易踩的坑</div>
+      <div class="label">六 · 撞车自查</div>
       <ol class="ttraps">${traps}</ol>
     </div>
+  </details>
+
+  <details class="card tmplcard">
+    <summary>示范成文 · 深度阅读 186 词（常见骨架，留作对照）<span class="tarrow"></span></summary>
+    <p class="tessay" style="margin-top:.55rem">${esc(TMPL_ESSAY.text)}</p>
+    <p class="tzh">${esc(TMPL_ESSAY.zh)}</p>
+    <p class="ttip"><b>字数</b>　${esc(TMPL_ESSAY.note)}</p>
   </details>`;
 }
 
 function updateSummary(){
   if(state.type === "template"){
-    $("#summary").textContent = `作文模板 · 5 段句式 · 6 类理由库 · 短语库 · 186 词示范`;
+    $("#summary").textContent = `作文模板 · 小众版 12 槽句式 · 实采句 4 条 · 200 词示范 ＋ 186 词对照`;
     return;
   }
   const visible = ITEMS.filter(x =>
@@ -776,8 +744,7 @@ function render(){
   const wrap = document.getElementById("tmplWrap");
   const showTmpl = isTmpl || state.type === "all" || state.type === "essay";
   if(wrap) wrap.innerHTML = showTmpl ? tmplHTML() : "";
-  const box = document.getElementById("tmplBox");
-  if(box) box.open = isTmpl;
+  if(isTmpl) document.querySelectorAll("details.tmplcard").forEach(d => { d.open = true; });
 
   const items = isTmpl ? [] : ITEMS.filter(x =>
     (state.type === "all" || x.kind === state.type) &&
